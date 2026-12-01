@@ -1,5 +1,5 @@
 # Dependabot opens a pull request when a library or GitHub Action we use has an update.
-# Update pull requests go to develop. Docker base images are added with the Dockerfiles.
+# Update pull requests go to develop.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -28,3 +28,19 @@ updates:
       interval: weekly
     commit-message:
       prefix: chore(api)
+
+  - package-ecosystem: docker     # base images in app/Dockerfile
+    directory: /app
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build(app)
+
+  - package-ecosystem: docker     # base images in backend/Dockerfile
+    directory: /backend
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build(api)
