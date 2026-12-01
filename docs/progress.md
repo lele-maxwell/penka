@@ -19,7 +19,7 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [ ] Data model written in `architecture/data-model.md`
 
 ## Phase 1 – Teacher basics (offline)
-- [ ] Set up the Expo app in `app/`
+- [x] Set up the Expo app in `app/` (Expo Router, interface kit, welcome page)
 - [ ] Local SQLite storage
 - [ ] Teacher: tick lessons done against the fiches de progression
 - [ ] Teacher: enter class counts per séquence
