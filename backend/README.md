@@ -5,7 +5,7 @@ No code yet. This file describes how the folder will be organised.
 
 ## Planned folders
 
-```
+```text
 backend/
 ├── src/
 │   ├── main.rs        starts the server

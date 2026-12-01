@@ -28,6 +28,7 @@ sequenceDiagram
 ```
 
 ## What happens in each case
+
 | # | Case | What Penka does |
 |---|---|---|
 | 1 | No internet | Changes wait in the outbox. Screen shows "En attente d'envoi (3)". Nothing is lost. |
