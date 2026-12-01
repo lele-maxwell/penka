@@ -58,7 +58,15 @@ Run both on your computer with `docker compose up --build` (see `docker-compose.
 
 ## Updates
 
-Dependabot (`.github/dependabot.yml`) opens weekly update pull requests against `develop`. It covers GitHub Actions, npm (`app/`, Expo packages grouped) and cargo (`backend/`). and the Docker base images of both Dockerfiles.
+Dependabot (`.github/dependabot.yml`) opens weekly update pull requests against `develop`. It covers GitHub Actions, npm (`app/`), cargo (`backend/`) and the Docker base images of both Dockerfiles. Updates are grouped, so a normal week brings only a few pull requests.
+
+Some versions are pinned in more than one place, so Dependabot leaves them alone and we move them by hand in one pull request:
+
+| Tool | Where it is pinned |
+| --- | --- |
+| Node (major) | `app/.nvmrc` (CI and your computer), `app/Dockerfile` |
+| Rust | `backend/rust-toolchain.toml` (CI and your computer), `backend/Dockerfile` |
+| TypeScript, ESLint, Jest (major) | `app/package.json`; wait until the Expo SDK supports the new major |
 
 ## Next
 

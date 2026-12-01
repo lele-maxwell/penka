@@ -1,5 +1,10 @@
 # Dependabot opens a pull request when a library or GitHub Action we use has an update.
 # Update pull requests go to develop.
+#
+# To keep the list short:
+# - each ecosystem sends at most one grouped PR per week for minor and patch updates;
+# - big (major) version jumps are skipped where they need real work. We move those by hand,
+#   in one PR that changes every place that pins the version (see docs/architecture/ci-cd.md).
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -9,6 +14,9 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+    groups:
+      actions:               # all workflow action updates in one PR
+        patterns: ["*"]
 
   - package-ecosystem: npm
     directory: /app
@@ -20,6 +28,19 @@ updates:
     groups:
       expo:                 # Expo and React Native versions must move together
         patterns: ["expo*", "jest-expo", "eslint-config-expo", "react", "react-dom", "react-native*", "@react-native/*", "@types/react"]
+      dev-tools:            # everything else, minor and patch only
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # Expo decides these versions; take majors only when the Expo SDK supports them.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "jest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/jest"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: cargo
     directory: /backend
@@ -28,7 +49,15 @@ updates:
       interval: weekly
     commit-message:
       prefix: chore(api)
+    groups:
+      crates:               # minor and patch updates in one PR
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
+  # Base images. Node's major version is also in app/.nvmrc and the exact Rust
+  # version is in backend/rust-toolchain.toml, so Dependabot must not move them
+  # alone: it may bump Node within the same major (security fixes), Caddy and
+  # distroless. Node majors and every Rust version are moved by hand.
   - package-ecosystem: docker     # base images in app/Dockerfile
     directory: /app
     target-branch: develop
@@ -36,6 +65,9 @@ updates:
       interval: weekly
     commit-message:
       prefix: build(app)
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker     # base images in backend/Dockerfile
     directory: /backend
@@ -44,3 +76,5 @@ updates:
       interval: weekly
     commit-message:
       prefix: build(api)
+    ignore:
+      - dependency-name: "rust"
