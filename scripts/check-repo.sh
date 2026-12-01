@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Repository safety checks. Runs in CI on every pull request, and you can run it locally:
 #   ./scripts/check-repo.sh            # check tracked files
-#   ./scripts/check-repo.sh origin/main # also check the commits since origin/main
+#   ./scripts/check-repo.sh origin/develop  # also check the commits since origin/develop
 # It fails when the public repository would receive something it must never hold.
 set -euo pipefail
 
