@@ -1,0 +1,58 @@
+# Checks for the backend (backend/). Runs on every pull request to develop or main.
+name: CI Backend
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths: ["backend/**", ".github/workflows/ci-backend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-backend-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    name: Backend Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Installs the exact Rust version from backend/rust-toolchain.toml, with a cache.
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rust-src-dir: backend
+          cache-workspaces: backend
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --locked -- -D warnings   # any warning fails
+
+  test:
+    name: Backend Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rust-src-dir: backend
+          cache-workspaces: backend
+      - run: cargo test --locked
+
+  build:
+    name: Backend Build
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rust-src-dir: backend
+          cache-workspaces: backend
+      - run: cargo build --release --locked

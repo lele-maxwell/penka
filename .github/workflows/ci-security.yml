@@ -1,7 +1,7 @@
 # Security checks for a public repository. Runs on every pull request to develop or main.
 # Blocks secrets, local-only files (prototype/, reference/, documents) and commits
 # that break the commit rules in AGENTS.md section 6.
-# Dependency audits (npm, cargo) and the nightly image scan are added with the app and backend.
+# The nightly scan of published images is added with the Dockerfiles.
 name: CI Security
 
 on:
@@ -37,3 +37,26 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 \
             git /repo --redact --verbose --exit-code 1
+
+  npm-audit:
+    name: Frontend dependencies (npm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.nvmrc
+      # Fails on HIGH or CRITICAL problems in libraries that reach users.
+      - working-directory: app
+        run: npm audit --omit=dev --audit-level=high
+
+  cargo-deny:
+    name: Backend dependencies (cargo-deny)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # RustSec security advisories, licences and crate sources (rules in backend/deny.toml).
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: backend/Cargo.toml
+          command: check advisories licenses sources bans

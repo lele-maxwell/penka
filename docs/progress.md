@@ -12,7 +12,7 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [x] Open Penka to any school and subject: departments (decision 0005)
 - [x] Offline sync rules (latest wins + history; HOD can close a séquence)
 - [x] Safety checks on every pull request (secrets, local-only files, commit rules, docs)
-- [ ] Checks for app and backend on every pull request (CI)
+- [x] Checks for app and backend on every pull request (CI), with tiny starters in `app/` and `backend/`
 - [ ] Dockerfiles, docker-compose, image build and publish (CD)
 - [ ] Protect `main`: changes only through pull requests with green checks
 - [ ] Review backend draft and data model draft with the owner

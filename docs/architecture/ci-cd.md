@@ -18,10 +18,10 @@ flowchart LR
 
 | File | When | What it does |
 |---|---|---|
-| `ci-security.yml` | Pull requests | Files and commits (`scripts/check-repo.sh`), secret scan (gitleaks). Later: npm and cargo dependency audits, nightly scan of published images. |
+| `ci-security.yml` | Pull requests | Files and commits (`scripts/check-repo.sh`), secret scan (gitleaks). npm audit (frontend libraries), cargo-deny (backend crates: advisories, licences, sources). Later: nightly scan of published images. |
 | `ci-docs.yml` | Pull requests touching Markdown | Markdown lint (`.markdownlint-cli2.yaml`), links between repository files. |
-| `ci-frontend.yml` | Pull requests touching `app/` | Lint, type check, unit tests, web build. (Added with the app.) |
-| `ci-backend.yml` | Pull requests touching `backend/` | Format, Clippy, tests, release build. (Added with the backend.) |
+| `ci-frontend.yml` | Pull requests touching `app/` | Lint (ESLint, Prettier), TypeScript, unit tests (Jest), then the PWA build. |
+| `ci-backend.yml` | Pull requests touching `backend/` | Format, Clippy, tests, then the release build. |
 | `ci-docker.yml` | Pull requests touching `app/` or `backend/` | Builds both images, starts them, scans them with Trivy. Never pushes. (Added with the Dockerfiles.) |
 | `publish.yml` | Merge into `main` | Next version from the commit titles, git tag and GitHub Release, then build, scan and push both images to ghcr.io. (Added with the Dockerfiles.) |
 
@@ -47,7 +47,7 @@ Images on ghcr.io (`penka-app`, `penka-api`) get the tags `X.Y.Z`, `X.Y`, `lates
 
 ## Updates
 
-Dependabot (`.github/dependabot.yml`) opens weekly update pull requests against `develop`. npm, cargo and Docker base images are added with the app, the backend and the Dockerfiles.
+Dependabot (`.github/dependabot.yml`) opens weekly update pull requests against `develop`. It covers GitHub Actions, npm (`app/`, Expo packages grouped) and cargo (`backend/`). Docker base images are added with the Dockerfiles.
 
 ## Next
 
