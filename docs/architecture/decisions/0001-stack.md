@@ -5,10 +5,10 @@
 
 ## Decision
 - One repository with `app/` and `backend/`.
-- App: React Native + Expo + TypeScript; web first, Android next; SQLite for offline storage.
+- App: React Native + Expo + TypeScript; shipped first as a PWA for phones and computers (see 0003), native Android later only if needed; SQLite for offline storage.
 - Backend: Rust (owner's choice): Axum, SQLx.
 - Login, database and files: hosted Supabase (see 0002).
-- Hosting: Rust API in Docker on a small server; Supabase hosted by Supabase. Mobile builds: Expo EAS.
+- Hosting: Rust API in Docker on a small server; Supabase hosted by Supabase. Web host for the PWA; Expo EAS only if a native Android app is needed.
 
 ## Why
 - One codebase for web and phone.

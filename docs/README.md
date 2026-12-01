@@ -13,7 +13,7 @@ Start with `progress.md`, then read what you need below.
 | `architecture/frontend.md` | The app: screens, navigation, local storage, web first |
 | `architecture/data-model.md` | What we store (class counts, never student names) |
 | `architecture/offline-sync.md` | How the app works without a connection |
-| `architecture/decisions/` | Important choices, one file each |
+| `architecture/decisions/` | Important choices, one file each (0003: PWA first) |
 | `templates/` | Copy these to write a feature note or a decision |
 
 Earlier proposals (online documents):

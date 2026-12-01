@@ -28,4 +28,5 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 
 ## Phase 4 – Release
 - [ ] Deploy backend with Docker on a VPS
-- [ ] Android build with Expo EAS
+- [ ] Publish the PWA (installable on phones and computers)
+- [ ] Native Android app with Expo EAS (only if needed, see decision 0003)

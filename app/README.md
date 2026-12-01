@@ -1,6 +1,6 @@
 # app/ – the Penka application
 
-Expo + React Native + TypeScript. Runs on the web now; Android builds later through Expo EAS.
+Expo + React Native + TypeScript. Shipped first as a PWA (installable website) for phones and computers. A native Android app through Expo EAS only if needed (see docs/architecture/decisions/0003-pwa-first.md).
 No code yet. This file describes how the folder will be organised.
 
 ## Planned folders

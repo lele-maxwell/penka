@@ -1,13 +1,13 @@
 # Frontend architecture (`app/`)
 
 **Status:** agreed in discussion, 2026-11-24
-**Focus now:** the **web** version. The same code becomes the Android app later.
+**Focus now:** the **web** version, shipped as a **PWA**: installable on phones and computers (see `decisions/0003-pwa-first.md`). A native Android app from the same code comes later, only if needed.
 All users (teachers and HOD) can use either the web or the phone app.
 
 ## 1. Technology
 | Need | Choice | Why |
 |---|---|---|
-| Framework | Expo + React Native + TypeScript | One codebase for web and Android |
+| Framework | Expo + React Native + TypeScript | One codebase: PWA now, native Android later if needed |
 | Navigation | Expo Router | One file = one screen; real web links (`/enseignant/progression`) |
 | Local storage (offline) | SQLite via `expo-sqlite`, queries with Drizzle | Screens work without internet |
 | Login | Supabase client (sign-in only) | See decision 0002 |
@@ -46,7 +46,8 @@ A teacher who opens a `/hod` page is sent back to `/enseignant`. The server also
 
 ## 4. Web-specific points
 - The web version is a static site (HTML + JS) built with `npx expo export --platform web`. No server is needed for the website itself.
-- Offline on the web: `expo-sqlite` on web is newer than on phones and needs two special HTTP headers (COOP/COEP) from the web host. **To verify first** on our Expo version. Fallback if it is not reliable: keep the web online-only at first, and do offline on Android.
+- Offline on the web: `expo-sqlite` on web is newer than on phones and needs two special HTTP headers (COOP/COEP) from the web host. **To verify first** on our Expo version. Fallback if it is not reliable: the PWA is online-only at first, and offline comes with the native Android app.
+- PWA pieces: web app manifest (name, icon, navy colour), service worker (opens offline, quiet updates), HTTPS, install button. Details in `decisions/0003-pwa-first.md`.
 - Login session on the web is kept in browser storage; on the phone, in secure storage.
 - Layout: designed at 360 px wide first, then widened for laptops (sidebar on large screens, top bar on phones).
 

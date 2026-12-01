@@ -10,7 +10,7 @@ The interface is in French. It must work offline.
 
 | Folder | What it holds | Status |
 |---|---|---|
-| `app/` | The application: Expo + React Native + TypeScript. Runs on the web now, Android later. | Empty, planned |
+| `app/` | The application: Expo + React Native + TypeScript. Shipped as an installable web app (PWA) for phones and computers; native Android later if needed. | Empty, planned |
 | `backend/` | The server: Rust (Axum + SQLx + PostgreSQL). | Empty, planned |
 | `docs/` | Everything we decided: product, design rules, architecture, roadmap. **Start here.** | Started |
 | `prototype/` | The clickable demo with fake data. Reference only, never extended. | Frozen |
