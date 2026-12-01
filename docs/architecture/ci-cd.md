@@ -50,7 +50,7 @@ Images on ghcr.io (`penka-app`, `penka-api`) get the tags `X.Y.Z`, `X.Y`, `lates
 | Image | Built from | Inside | Port |
 |---|---|---|---|
 | `ghcr.io/lele-maxwell/penka-app` | `app/Dockerfile` | Caddy (`app/Caddyfile`) serving the PWA files, non-root user | 8080 |
-| `ghcr.io/lele-maxwell/penka-api` | `backend/Dockerfile` | The Rust server in a distroless image (no shell), non-root user | 3000 |
+| `ghcr.io/lele-maxwell/penka-api` | `backend/Dockerfile` | The Rust server as one static binary in a distroless static image (no shell, no OpenSSL), non-root user | 3000 |
 
 Base images are pinned to exact versions in the Dockerfiles. Vulnerabilities we checked and accept go in `.trivyignore`, one per line, with a reason and a review date.
 
