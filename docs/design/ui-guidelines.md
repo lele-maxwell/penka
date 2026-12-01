@@ -1,6 +1,7 @@
 # UI guidelines
 
 ## Colours
+
 | Use | Colour |
 |---|---|
 | Main (sidebar, headings, buttons) | Deep navy `#172440` |

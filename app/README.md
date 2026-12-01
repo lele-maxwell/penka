@@ -5,7 +5,7 @@ No code yet. This file describes how the folder will be organised.
 
 ## Planned folders
 
-```
+```text
 app/
 ├── src/
 │   ├── app/          screens and navigation (Expo Router: one file = one screen)

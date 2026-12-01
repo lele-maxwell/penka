@@ -38,6 +38,7 @@ flowchart TD
 - A native Android app (built from the same code with Expo EAS) comes **later, only if needed**.
 
 ## PWA compared with a native Android app
+
 | | PWA | Native Android app |
 |---|---|---|
 | Installed from | The browser | Play Store or APK file |

@@ -20,5 +20,5 @@ Start with `progress.md`, then read what you need below.
 | `templates/` | Copy these to write a feature note or a decision |
 
 Earlier proposals (online documents):
-- Proposal: https://claude.ai/artifact/CsR2xMVUt5hmPzKQvsvzss
-- First version spec: https://claude.ai/artifact/MyznnjQoevSwJ9WC8aVGxK
+- Proposal: <https://claude.ai/artifact/CsR2xMVUt5hmPzKQvsvzss>
+- First version spec: <https://claude.ai/artifact/MyznnjQoevSwJ9WC8aVGxK>

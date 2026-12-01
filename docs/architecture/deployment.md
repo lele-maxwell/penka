@@ -35,6 +35,7 @@ flowchart LR
 Criteria agreed with the owner: **optimised, efficient, low cost, fast** (fast for users in Cameroon, and quick to deploy).
 
 Options to compare when the time comes:
+
 | Option | What it is | Rough cost | Notes |
 |---|---|---|---|
 | One small VPS + Docker Compose | Rent one server, run both images on it | about $5–10 / month | Cheapest, full control; we maintain the server |
