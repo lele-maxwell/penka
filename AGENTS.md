@@ -13,7 +13,8 @@ Keep it short: if a rule is only about one folder, put it in that folder's `READ
 ## 2. Product rules (never break these)
 
 - **No student names and no individual marks.** Teachers enter class counts per séquence only: number evaluated (girls / boys) and number with a mark ≥ 10 (girls / boys).
-- **Subject scope is SVTEEHB only** for now. Do not generalise to other subjects without a decision note.
+- **Departments never meet.** A department is one school + one subject. Users see only the departments they belong to, even inside the same school. Every query is limited to the user's department (decision 0005).
+- **National fiches only.** Lesson lists come from the national fiches de progression loaded by Penka; users do not invent them.
 - **Offline first.** Every teacher action must work without a connection and sync later.
 - **French interface.** All text shown to users is in French. Code, comments and commit messages are in English.
 

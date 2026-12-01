@@ -9,7 +9,8 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [x] Choose login and database: Supabase (decision 0002)
 - [x] Frontend architecture, PWA first (decision 0003)
 - [x] Packaging: two Docker images (decision 0004)
-- [ ] Architecture talk: backend, data model, offline sync
+- [x] Open Penka to any school and subject: departments (decision 0005)
+- [ ] Architecture talk: backend, data model (draft written), offline sync
 - [ ] Data model written in `architecture/data-model.md`
 
 ## Phase 1 – Teacher basics (offline)
@@ -20,7 +21,8 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 
 ## Phase 2 – Server and sync
 - [ ] Set up the Rust backend in `backend/`
-- [ ] Create the Supabase project; login for teachers and HOD
+- [ ] Create the Supabase project; HOD sign-up, department creation, teacher invitations
+- [ ] Load national fiches (SVTEEHB first)
 - [ ] Sync between app and server
 
 ## Phase 3 – HOD and reports

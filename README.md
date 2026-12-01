@@ -1,6 +1,6 @@
 # Penka
 
-Penka is a facilitator tool for SVTEEHB teachers and heads of department (HOD) in a Cameroonian secondary school.
+Penka is a facilitator tool for heads of department (HOD) and their teachers, in any Cameroonian secondary school and any subject. Each HOD registers, creates their department and invites their teachers; departments never see each other.
 Teachers record their progress through the national *fiches de progression* and enter **class counts** after each séquence.
 The system computes success rates (girls / boys) and prepares the *Rapport du Conseil d'Enseignement*.
 
