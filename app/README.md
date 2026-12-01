@@ -1,7 +1,21 @@
 # app/ – the Penka application
 
 Expo + React Native + TypeScript. Shipped first as a PWA (installable website) for phones and computers. A native Android app through Expo EAS only if needed (see docs/architecture/decisions/0003-pwa-first.md).
-No code yet. This file describes how the folder will be organised.
+For now `app/` holds a one-screen starter (`src/app/Home.tsx`) so the checks and the Docker image have something to run. Real screens come with Phase 1.
+
+## Commands
+
+```sh
+npm ci                # install exactly what package-lock.json lists
+npm run web           # open the app in your browser
+npm run typecheck     # TypeScript
+npm run lint          # ESLint
+npm run format:check  # Prettier (npm run format to fix)
+npm test              # Jest
+npm run build:web     # build the PWA into dist/
+```
+
+Node version: see `.nvmrc`.
 
 ## Planned folders
 

@@ -12,8 +12,8 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [x] Open Penka to any school and subject: departments (decision 0005)
 - [x] Offline sync rules (latest wins + history; HOD can close a séquence)
 - [x] Safety checks on every pull request (secrets, local-only files, commit rules, docs)
-- [ ] Checks for app and backend on every pull request (CI)
-- [ ] Dockerfiles, docker-compose, image build and publish (CD)
+- [x] Checks for app and backend on every pull request (CI), with tiny starters in `app/` and `backend/`
+- [x] Dockerfiles, docker-compose, image build and publish (CD)
 - [ ] Protect `main`: changes only through pull requests with green checks
 - [ ] Review backend draft and data model draft with the owner
 - [ ] Data model written in `architecture/data-model.md`
@@ -36,7 +36,7 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [ ] Generated Rapport du Conseil d'Enseignement
 
 ## Phase 4 – Release
-- [ ] Docker images for app and API, and a docker-compose.yml (decision 0004)
+- [x] Docker images for app and API, and a docker-compose.yml (decision 0004)
 - [ ] Choose hosting (see architecture/deployment.md) and deploy
 - [ ] Publish the PWA (installable on phones and computers)
 - [ ] Native Android app with Expo EAS (only if needed, see decision 0003)
