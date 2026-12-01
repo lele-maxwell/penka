@@ -10,7 +10,8 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [x] Frontend architecture, PWA first (decision 0003)
 - [x] Packaging: two Docker images (decision 0004)
 - [x] Open Penka to any school and subject: departments (decision 0005)
-- [ ] Architecture talk: backend, data model (draft written), offline sync
+- [x] Offline sync rules (latest wins + history; HOD can close a séquence)
+- [ ] Review backend draft and data model draft with the owner
 - [ ] Data model written in `architecture/data-model.md`
 
 ## Phase 1 – Teacher basics (offline)

@@ -29,8 +29,10 @@ erDiagram
 | `classes` | Department, level, name (e.g. "4e A"), teacher in charge |
 | `lesson_progress` | Class, national lesson, date done, entered by |
 | `sequence_results` | Class, séquence number, evaluated G/F, ≥ 10 G/F, optional average, version |
+| `sequence_periods` | Department, séquence number, closed or open, closed by, date (closed séquences refuse edits) |
+| `change_history` | Old value of a record overwritten in a conflict, who changed it, when |
 | `reports` | Department, séquence or period, generated file in Supabase Storage |
 
 Rules:
 - Every department table has `department_id`; every query filters on it.
-- Every row has a UUID created on the device, `updated_at`, and a `deleted` flag (for sync).
+- Every row has a UUID created on the device, a `version`, `updated_at`, a `deleted` flag, and the server change counter used by sync pull.
