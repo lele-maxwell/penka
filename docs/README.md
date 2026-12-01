@@ -15,9 +15,10 @@ Start with `progress.md`, then read what you need below.
 | `architecture/data-model.md` | What we store (class counts, never student names) |
 | `architecture/offline-sync.md` | How the app works without a connection |
 | `architecture/deployment.md` | Docker images, how changes go live, hosting options |
+| `architecture/ci-cd.md` | Automatic checks on pull requests, CI and CD |
 | `architecture/decisions/` | Important choices, one file each (0003: PWA first) |
 | `templates/` | Copy these to write a feature note or a decision |
 
 Earlier proposals (online documents):
-- Proposal: https://claude.ai/artifact/CsR2xMVUt5hmPzKQvsvzss
-- First version spec: https://claude.ai/artifact/MyznnjQoevSwJ9WC8aVGxK
+- Proposal: <https://claude.ai/artifact/CsR2xMVUt5hmPzKQvsvzss>
+- First version spec: <https://claude.ai/artifact/MyznnjQoevSwJ9WC8aVGxK>

@@ -5,6 +5,7 @@
 All users (teachers and HOD) can use either the web or the phone app.
 
 ## 1. Technology
+
 | Need | Choice | Why |
 |---|---|---|
 | Framework | Expo + React Native + TypeScript | One codebase: PWA now, native Android later if needed |
@@ -30,6 +31,7 @@ flowchart LR
 - Login is the only direct call to Supabase.
 
 ## 3. Screens (first version)
+
 | Route | Who | Purpose |
 |---|---|---|
 | `/` | everyone | Welcome page |

@@ -1,11 +1,22 @@
 # backend/ – the Penka server
 
 Rust: Axum (web framework) and SQLx (database access). Database, login and file storage are hosted Supabase (see docs/architecture/decisions/0002-supabase.md). Runs in Docker on a small server.
-No code yet. This file describes how the folder will be organised.
+For now `backend/` holds a starter that answers `GET /health` with `{"status":"ok","version":"..."}`, so the checks and the Docker image have something to run.
+
+## Commands
+
+```sh
+cargo run             # start on http://localhost:3000 (PORT to change it)
+cargo fmt             # format
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+Rust version: see `rust-toolchain.toml`. Dependency rules for the security check: `deny.toml`.
 
 ## Planned folders
 
-```
+```text
 backend/
 ├── src/
 │   ├── main.rs        starts the server

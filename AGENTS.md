@@ -43,7 +43,9 @@ Keep it short: if a rule is only about one folder, put it in that folder's `READ
 
 ## 6. Git
 
-- Branches: `feat/short-name`, `fix/short-name`, `docs/short-name`.
+- Branches: `feat/short-name`, `fix/short-name`, `docs/short-name`, `chore/short-name`, cut from `develop`.
+- Pull requests go to `develop`. Only `develop` goes to `main`, through a pull request; each merge into `main` is a release (see `docs/architecture/ci-cd.md`).
+- Never push directly to `develop` or `main`.
 - Commits use Conventional Commits: `type(scope): what changed`, e.g. `feat(app): add séquence entry screen`.
   Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 - Small pull requests, one topic each, using the PR template.

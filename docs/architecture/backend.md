@@ -10,6 +10,7 @@ The Rust API is the only door to the data. The app never writes to the database 
 4. saves it, and computes rates, coverage and reports.
 
 ## Technology
+
 | Need | Choice |
 |---|---|
 | Web framework | Axum |

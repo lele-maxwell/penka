@@ -22,10 +22,9 @@ flowchart LR
 ```
 
 ## How a change reaches users (planned)
-1. A change is pushed to GitHub.
-2. GitHub Actions builds both images and runs the checks (lint, typecheck, `cargo test`).
-3. The images are stored in GitHub's image registry (GHCR).
-4. The server pulls the new images and restarts them. Users get the new app on their next open.
+1. A pull request to `develop`, then from `develop` to `main`, runs all checks (see [ci-cd.md](ci-cd.md)).
+2. The merge into `main` creates a release `vX.Y.Z` and pushes both images to GitHub's image registry (ghcr.io).
+3. The server pulls the new images and restarts them (to set up once hosting is chosen). Users get the new app on their next open.
 
 ## Local and test runs
 - `docker compose up` starts both images on any computer.
@@ -35,6 +34,7 @@ flowchart LR
 Criteria agreed with the owner: **optimised, efficient, low cost, fast** (fast for users in Cameroon, and quick to deploy).
 
 Options to compare when the time comes:
+
 | Option | What it is | Rough cost | Notes |
 |---|---|---|---|
 | One small VPS + Docker Compose | Rent one server, run both images on it | about $5–10 / month | Cheapest, full control; we maintain the server |

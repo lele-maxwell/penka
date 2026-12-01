@@ -1,0 +1,10 @@
+{
+  "name": "Penka – Suivi pédagogique",
+  "short_name": "Penka",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#172440",
+  "icons": []
+}

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Penka",
+    "slug": "penka",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "web": {
+      "name": "Penka – Suivi pédagogique",
+      "shortName": "Penka",
+      "lang": "fr",
+      "themeColor": "#172440",
+      "backgroundColor": "#FFFFFF",
+      "output": "single"
+    }
+  }
+}
