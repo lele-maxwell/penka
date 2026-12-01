@@ -1,18 +1,18 @@
-# Safety checks for a public repository. Runs on every pull request and on main.
+# Security checks for a public repository. Runs on every pull request to develop or main.
 # Blocks secrets, local-only files (prototype/, reference/, documents) and commits
 # that break the commit rules in AGENTS.md section 6.
-name: safety
+# Dependency audits (npm, cargo) and the nightly image scan are added with the app and backend.
+name: CI Security
 
 on:
   pull_request:
-  push:
-    branches: [main]
+    branches: [develop, main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: safety-${{ github.ref }}
+  group: ci-security-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,15 +24,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check files and commits
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            ./scripts/check-repo.sh "origin/${{ github.base_ref }}"
-          else
-            ./scripts/check-repo.sh
-          fi
+        run: ./scripts/check-repo.sh "origin/${{ github.base_ref }}"
 
   secrets:
-    name: Secret scan
+    name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

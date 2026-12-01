@@ -1,32 +1,54 @@
-# Checks, CI and CD
+# Branches, checks, CI and CD
 
-Every pull request runs automatic checks on GitHub. A pull request can merge only when all of them are green.
+## How a change reaches users
 
-## Safety (`.github/workflows/safety.yml`)
-
-The repository is public, so this runs first and on everything.
-
-| Check | What it blocks |
-|---|---|
-| Files and commits (`scripts/check-repo.sh`) | Files from `prototype/` or `reference/`, PDFs and Office documents, `.env` and key files, files over 1 MB. Commits whose author is not the project owner's identity, AI attribution lines, subjects that are not Conventional Commits. |
-| Secret scan (gitleaks) | Passwords, API keys and tokens anywhere in the history. |
-
-Run the file and commit check on your computer before pushing:
-
-```sh
-./scripts/check-repo.sh origin/main
+```mermaid
+flowchart LR
+  F[feat/... branch] -->|pull request, all CI green| D[develop]
+  D -->|pull request, all CI green| M[main]
+  M -->|publish.yml| R[Release vX.Y.Z + images on ghcr.io]
 ```
 
-## Docs (`.github/workflows/docs.yml`)
+- Work happens on a short branch (`feat/...`, `fix/...`, `docs/...`, `chore/...`) cut from `develop`.
+- Every pull request to `develop` or `main` runs all the CI checks. It merges only when they are green.
+- Nobody pushes directly to `main`. `main` only receives `develop` through a pull request.
+- Each merge into `main` creates a new release and publishes the Docker images. Nothing is pushed to the registry before that.
 
-Runs when a Markdown file changes: Markdown lint (`.markdownlint-cli2.yaml`) and a check that links between repository files are not broken.
+## Workflow files
+
+| File | When | What it does |
+|---|---|---|
+| `ci-security.yml` | Pull requests | Files and commits (`scripts/check-repo.sh`), secret scan (gitleaks). Later: npm and cargo dependency audits, nightly scan of published images. |
+| `ci-docs.yml` | Pull requests touching Markdown | Markdown lint (`.markdownlint-cli2.yaml`), links between repository files. |
+| `ci-frontend.yml` | Pull requests touching `app/` | Lint, type check, unit tests, web build. (Added with the app.) |
+| `ci-backend.yml` | Pull requests touching `backend/` | Format, Clippy, tests, release build. (Added with the backend.) |
+| `ci-docker.yml` | Pull requests touching `app/` or `backend/` | Builds both images, starts them, scans them with Trivy. Never pushes. (Added with the Dockerfiles.) |
+| `publish.yml` | Merge into `main` | Next version from the commit titles, git tag and GitHub Release, then build, scan and push both images to ghcr.io. (Added with the Dockerfiles.) |
+
+## The files and commits check
+
+`scripts/check-repo.sh` blocks files from `prototype/` or `reference/`, PDFs and Office documents, `.env` and key files, files over 1 MB, commits whose author is not the project owner's identity, AI attribution lines, and commit titles that are not Conventional Commits. Run it before pushing:
+
+```sh
+./scripts/check-repo.sh origin/develop
+```
+
+## Versions
+
+Commit titles decide the next version (Semantic Versioning):
+
+| Commits since the last release | Example |
+|---|---|
+| only `fix:`, `chore:`, `docs:` ... | 0.1.0 → 0.1.1 |
+| at least one `feat:` | 0.1.0 → 0.2.0 |
+| `feat!:` or `BREAKING CHANGE` | 0.2.0 → 1.0.0 |
+
+Images on ghcr.io (`penka-app`, `penka-api`) get the tags `X.Y.Z`, `X.Y`, `latest` and `sha-<commit>`. The app and the API of one release always share the same version.
 
 ## Updates
 
-Dependabot (`.github/dependabot.yml`) opens a pull request each week when a GitHub Action we use has a new version. npm and cargo updates are added when `app/` and `backend/` get their package files.
+Dependabot (`.github/dependabot.yml`) opens weekly update pull requests against `develop`. npm, cargo and Docker base images are added with the app, the backend and the Dockerfiles.
 
 ## Next
 
-- CI for `app/` (type check, lint, tests, web build) and `backend/` (fmt, clippy, tests, dependency audit).
-- Docker images built and scanned on every pull request, published to GitHub's image store (ghcr.io) on every merge to `main`.
 - Deploy step, once hosting is chosen (see [deployment.md](deployment.md)).
