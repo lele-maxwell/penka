@@ -7,7 +7,9 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [x] Repository structure and rules
 - [x] Confirm backend stack (decision 0001)
 - [x] Choose login and database: Supabase (decision 0002)
-- [ ] Architecture talk: frontend, backend, data model, offline sync, deployment
+- [x] Frontend architecture, PWA first (decision 0003)
+- [x] Packaging: two Docker images (decision 0004)
+- [ ] Architecture talk: backend, data model, offline sync
 - [ ] Data model written in `architecture/data-model.md`
 
 ## Phase 1 – Teacher basics (offline)
@@ -27,6 +29,7 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [ ] Generated Rapport du Conseil d'Enseignement
 
 ## Phase 4 – Release
-- [ ] Deploy backend with Docker on a VPS
+- [ ] Docker images for app and API, and a docker-compose.yml (decision 0004)
+- [ ] Choose hosting (see architecture/deployment.md) and deploy
 - [ ] Publish the PWA (installable on phones and computers)
 - [ ] Native Android app with Expo EAS (only if needed, see decision 0003)

@@ -8,7 +8,7 @@
 - App: React Native + Expo + TypeScript; shipped first as a PWA for phones and computers (see 0003), native Android later only if needed; SQLite for offline storage.
 - Backend: Rust (owner's choice): Axum, SQLx.
 - Login, database and files: hosted Supabase (see 0002).
-- Hosting: Rust API in Docker on a small server; Supabase hosted by Supabase. Web host for the PWA; Expo EAS only if a native Android app is needed.
+- Packaging: frontend and backend as two Docker images (see 0004); hosting chosen later. Supabase hosted by Supabase. Expo EAS only if a native Android app is needed.
 
 ## Why
 - One codebase for web and phone.

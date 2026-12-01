@@ -54,5 +54,5 @@ flowchart TD
 
 ## Consequences
 - One version to test and deploy at first.
-- The web host must serve HTTPS, the manifest and the service worker, plus two headers (COOP/COEP) needed for offline storage in the browser.
+- The `penka-app` Docker image (decision 0004) must serve HTTPS, the manifest and the service worker, plus two headers (COOP/COEP) needed for offline storage in the browser.
 - See `../offline-sync.md` for how sync behaves in a PWA.
