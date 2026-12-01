@@ -1,0 +1,44 @@
+# Safety checks for a public repository. Runs on every pull request and on main.
+# Blocks secrets, local-only files (prototype/, reference/, documents) and commits
+# that break the commit rules in AGENTS.md section 6.
+name: safety
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safety-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  files-and-commits:
+    name: Files and commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check files and commits
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            ./scripts/check-repo.sh "origin/${{ github.base_ref }}"
+          else
+            ./scripts/check-repo.sh
+          fi
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan history for secrets (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 \
+            git /repo --redact --verbose --exit-code 1

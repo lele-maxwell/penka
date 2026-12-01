@@ -1,0 +1,10 @@
+# Dependabot opens a pull request when a library or GitHub Action we use has an update.
+# npm (app/) and cargo (backend/) are added once those folders have their package files.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
