@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/icons/Icon';
-import { colors, radius } from '@/theme';
+import { colors } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -34,12 +34,12 @@ export function Notice({
         gap: 10,
         alignItems: 'flex-start',
         padding: 12,
-        borderRadius: radius.md,
+        borderRadius: 12,
         backgroundColor: l.bg,
       }}
     >
-      <Icon name={icon ?? l.icon} size={16} color={l.fg} />
-      <AppText style={{ flex: 1, fontSize: 13, lineHeight: 19 }} color={l.fg} weight="medium">
+      <Icon name={icon ?? l.icon} size={15} color={l.fg} />
+      <AppText style={{ flex: 1, fontSize: 13, lineHeight: 19 }} color={l.fg} weight="regular">
         {children}
       </AppText>
     </View>

@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { colors } from '@/theme';
+import { anim, colors } from '@/theme';
 
 type Props = { value: number; marker?: number; color?: string; height?: number };
 
@@ -11,18 +11,22 @@ export function ProgressBar({ value, marker, color = colors.accent, height = 8 }
     <View
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(v) }}
-      style={{ height, borderRadius: height, backgroundColor: colors.mutedBg }}
+      style={{ height, borderRadius: 999, backgroundColor: colors.mutedBg }}
     >
-      <View style={{ width: `${v}%`, height, borderRadius: height, backgroundColor: color }} />
+      <View {...anim('barx')} style={{ width: `${v}%`, height, borderRadius: 999, backgroundColor: color }} />
       {marker !== undefined ? (
         <View
           style={{
             position: 'absolute',
             left: `${Math.max(0, Math.min(100, marker))}%`,
-            top: -3,
-            width: 2,
-            height: height + 6,
+            top: -4,
+            width: 3,
+            marginLeft: -1,
+            height: height + 8,
+            borderRadius: 2,
             backgroundColor: colors.navy,
+            borderWidth: 1,
+            borderColor: colors.white,
           }}
         />
       ) : null}

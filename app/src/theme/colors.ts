@@ -4,6 +4,8 @@ export const colors = {
   navy: '#172440',
   navyDark: '#111B31',
   accent: '#34548F',
+  sky: '#B9C6E0', // light accent on navy
+  light2: '#D9DFEB',
   white: '#FFFFFF',
 
   // Surfaces and text
@@ -19,7 +21,8 @@ export const colors = {
   // Navy sidebar
   sidebarText: '#C9D0DE',
   sidebarMuted: '#8C95AB',
-  sidebarActive: 'rgba(255,255,255,0.10)',
+  sidebarActive: 'rgba(255,255,255,0.08)',
+  sidebarHover: 'rgba(255,255,255,0.05)',
   sidebarBorder: 'rgba(255,255,255,0.08)',
   onNavySoft: '#9DB0D6',
 
@@ -31,6 +34,9 @@ export const colors = {
   amberBg: '#F8EFDC',
   red: '#B3352B',
   redBg: '#F7E8E5',
+  rowHover: '#F4F6FA',
+  tableHead: '#F8FAFC',
+  placeholder: '#9AA2B3',
 
   // Charts (validated pair: colour-blind safe, contrast at least 3:1)
   boys: '#3A5FA8',

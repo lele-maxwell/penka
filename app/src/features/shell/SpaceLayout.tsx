@@ -8,27 +8,33 @@ import { fr } from '@/i18n/fr';
 import { colors } from '@/theme';
 
 import { useSession } from '../auth/SessionProvider';
-import { DepartmentSwitcher } from '../departments/components/DepartmentSwitcher';
+import { DepartmentMenu } from '../departments/components/DepartmentSwitcher';
 import { useDepartments } from '../departments/DepartmentProvider';
 
 import { navFor } from './nav';
+import { SequenceLine, StatusPills, YearCard } from './StatusPills';
 
 export function SpaceLayout() {
   const router = useRouter();
   const { status, user, signOut } = useSession();
-  const { active, loading } = useDepartments();
+  const { active, list, loading } = useDepartments();
 
   if (status === 'signedOut') return <Redirect href="/connexion" />;
   if (status === 'loading' || loading || !user) return <FullPageLoading />;
   if (!active) return <Redirect href="/departements" />;
 
-  const isHod = active.role === 'hod';
+  const d = active.department;
+  const count = list?.length ?? 0;
   return (
     <AppShell
-      sections={navFor(isHod)}
-      sidebarTop={<DepartmentSwitcher />}
+      sections={navFor(active.role === 'hod')}
       user={{ name: user.fullName, subtitle: fr.roles[active.role] }}
-      phoneSubtitle={`${active.department.schoolName} · ${active.department.subjectName}`}
+      subtitle={`${d.subjectName} · ${d.schoolName}`}
+      countLabel={count > 1 ? `${count} départements` : undefined}
+      menu={(close) => <DepartmentMenu close={close} />}
+      status={<StatusPills department={d} />}
+      sidebarFooter={<YearCard department={d} />}
+      accountExtra={<SequenceLine department={d} />}
       onSignOut={async () => {
         await signOut();
         router.replace('/connexion');
