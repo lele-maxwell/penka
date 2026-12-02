@@ -25,9 +25,8 @@ export function ProgressSummary({ title, progress: p, lessons, doneIds, week }: 
   const termGoal = upTo(term);
   const left = Math.max(0, termGoal - p.done);
   const weeksLeft = Math.max(1, term * WEEKS_PER_TERM - week + 1);
-  const box = st.key === 'late' ? colors.redBg : st.key === 'slightlyLate' ? colors.amberBg : colors.light;
-  const ink = st.key === 'late' ? colors.red : st.key === 'slightlyLate' ? colors.amber : colors.navyDark;
-  const bar = st.key === 'late' ? colors.red : st.key === 'slightlyLate' ? '#F59E0B' : colors.navy;
+  const box = colors.background;
+  const ink = st.key === 'late' ? colors.alert : colors.navy;
   const termDone = lessons.filter((l) => l.term <= term && doneIds.has(l.id)).length;
   return (
     <Card i={3} style={{ flex: 1 }}>
@@ -49,7 +48,7 @@ export function ProgressSummary({ title, progress: p, lessons, doneIds, week }: 
         />
       </View>
       <View style={{ marginTop: 20 }}>
-        <ProgressBar value={p.donePct} marker={p.expectedPct} height={14} color={bar} />
+        <ProgressBar value={p.donePct} marker={p.expectedPct} height={14} />
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
           {[1, 2, 3].map((t) => (
             <View key={t}>

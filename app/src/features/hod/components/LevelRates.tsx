@@ -26,7 +26,7 @@ export function LevelRates({ classes, sequence: s }: { classes: ClassOverview[];
         right={
           <Legend
             items={[
-              ...(prev ? [{ color: colors.sky, label: `Séq. ${s - 1}` }] : []),
+              ...(prev ? [{ color: colors.pale, label: `Séq. ${s - 1}` }] : []),
               { color: colors.navy, label: `Séq. ${s}` },
             ]}
           />
@@ -37,7 +37,7 @@ export function LevelRates({ classes, sequence: s }: { classes: ClassOverview[];
         categories={levels}
         threshold={{ value: 30, label: 'Seuil 30 %' }}
         series={[
-          ...(prev ? [{ label: `Séq. ${s - 1}`, color: colors.sky, values: at(s - 1) }] : []),
+          ...(prev ? [{ label: `Séq. ${s - 1}`, color: colors.pale, values: at(s - 1) }] : []),
           { label: `Séq. ${s}`, color: colors.navy, values: at(s) },
         ]}
       />

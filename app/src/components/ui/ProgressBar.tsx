@@ -5,7 +5,9 @@ import { anim, colors } from '@/theme';
 type Props = { value: number; marker?: number; color?: string; height?: number };
 
 // value and marker are percentages (0 to 100). The marker shows where the class should be.
-export function ProgressBar({ value, marker, color = colors.accent, height = 8 }: Props) {
+// The fill is always navy: status is said in words next to the bar, not by its colour.
+export function ProgressBar({ value, marker, height = 8 }: Props) {
+  const color = colors.navy;
   const v = Math.max(0, Math.min(100, value));
   return (
     <View

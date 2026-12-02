@@ -34,7 +34,7 @@ export function ResultsAnalysis({ classes, sequence: s }: Props) {
                   label: c.cls.name,
                   value: m ?? 0,
                   sub: c.results[s] ? (m === null ? 'pas de moyenne' : '') : 'non saisi',
-                  color: (m ?? 0) >= 10 ? colors.navy : (m ?? 0) >= 8 ? colors.amberSolid : colors.red,
+                  color: colors.navy,
                 };
               })}
             />

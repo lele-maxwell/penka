@@ -41,7 +41,7 @@ export function DemoAccounts({ selected, onPick }: Props) {
             style={({ hovered }: State) => ({
               flex: 1,
               borderWidth: 1.5,
-              borderColor: on ? colors.accent : hovered ? '#C9D3F2' : colors.border,
+              borderColor: on ? colors.navy : hovered ? '#C9D3F2' : colors.border,
               backgroundColor: on ? colors.light : colors.white,
               borderRadius: 18,
               padding: 14,
@@ -53,7 +53,7 @@ export function DemoAccounts({ selected, onPick }: Props) {
                   width: 34,
                   height: 34,
                   borderRadius: 9,
-                  backgroundColor: on ? colors.accent : colors.mutedBg,
+                  backgroundColor: on ? colors.navy : colors.mutedBg,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
@@ -66,7 +66,7 @@ export function DemoAccounts({ selected, onPick }: Props) {
                   height: 18,
                   borderRadius: 9,
                   borderWidth: 1.5,
-                  borderColor: on ? colors.accent : '#C9D2DE',
+                  borderColor: on ? colors.navy : '#C9D2DE',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
@@ -74,7 +74,7 @@ export function DemoAccounts({ selected, onPick }: Props) {
                 {on ? (
                   <View
                     {...ds({ a: 'pop' })}
-                    style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent }}
+                    style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.navy }}
                   />
                 ) : null}
               </View>

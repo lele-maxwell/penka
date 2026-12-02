@@ -33,8 +33,8 @@ export function SequencesTab({ periods, current }: { periods: SequencePeriod[]; 
                 flexGrow: 1,
                 flexBasis: 150,
                 borderWidth: 1,
-                borderColor: closed ? '#EED9AE' : colors.border,
-                backgroundColor: closed ? colors.amberBg : future ? colors.background : colors.white,
+                borderColor: colors.border,
+                backgroundColor: closed ? colors.mutedBg : future ? colors.background : colors.white,
                 borderRadius: 14,
                 padding: 12,
                 opacity: future ? 0.6 : 1,
@@ -44,7 +44,7 @@ export function SequencesTab({ periods, current }: { periods: SequencePeriod[]; 
                 <Icon
                   name={closed ? 'lock' : 'unlock'}
                   size={14}
-                  color={closed ? colors.amber : future ? colors.muted : colors.green}
+                  color={closed ? colors.navy : colors.muted}
                 />
                 <AppText
                   weight="bold"
@@ -52,7 +52,7 @@ export function SequencesTab({ periods, current }: { periods: SequencePeriod[]; 
                   style={{ fontSize: 13.5 }}
                 >{`Séquence ${p.sequence}`}</AppText>
               </View>
-              <AppText color={closed ? colors.amber : colors.muted} style={{ fontSize: 12, marginTop: 3 }}>
+              <AppText color={colors.muted} style={{ fontSize: 12, marginTop: 3 }}>
                 {future
                   ? 'À venir'
                   : closed

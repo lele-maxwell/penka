@@ -52,8 +52,8 @@ export function WeakClasses({ classes, sequence: s }: { classes: ClassOverview[]
               <AppText variant="small">{c.teacher?.fullName ?? '—'}</AppText>
             </View>
             {d !== null ? (
-              <AppText variant="small" weight="bold" color={d >= 0 ? colors.green : colors.red}>
-                {`${d >= 0 ? '▲' : '▼'} ${Math.abs(d)} pts`}
+              <AppText variant="small" weight="bold" color={colors.muted}>
+                {`${d >= 0 ? '+' : '−'}${Math.abs(d)} pts vs Séq. ${s - 1}`}
               </AppText>
             ) : null}
             <Badge label={`${r!.rate} %`} tone="red" />

@@ -36,7 +36,7 @@ const look: Record<Kind, { bg: string; fg: string; border: string; hover: string
   secondary: { bg: colors.white, fg: colors.navy, border: colors.border, hover: '#F4F7FB' },
   outline: { bg: colors.white, fg: colors.navy, border: colors.border, hover: '#F4F7FB' },
   white: { bg: colors.white, fg: colors.navy, border: colors.white, hover: '#F1F4FA' },
-  ghost: { bg: 'transparent', fg: colors.accent, border: 'transparent', hover: colors.light },
+  ghost: { bg: 'transparent', fg: colors.navy, border: 'transparent', hover: colors.light },
   danger: { bg: colors.white, fg: colors.red, border: colors.redBg, hover: colors.redBg },
 };
 

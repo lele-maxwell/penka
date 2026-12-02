@@ -2,7 +2,7 @@
 import { useRouter } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
-import { Icon, type IconName } from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/Icon';
 import { AppText, Badge, Card, SectionTitle } from '@/components/ui';
 import { colors, ds } from '@/theme';
 
@@ -70,9 +70,6 @@ export function buildAlerts(o: Overview, base = '/enseignant'): Alert[] {
   return out;
 }
 
-const fg = (t: Tone) => (t === 'red' ? colors.red : t === 'amber' ? colors.amber : colors.accent);
-const bg = (t: Tone) => (t === 'red' ? colors.redBg : t === 'amber' ? colors.amberBg : colors.light);
-
 export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) {
   const router = useRouter();
   const alerts = buildAlerts(overview);
@@ -81,7 +78,7 @@ export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) 
       <SectionTitle
         title="Alertes"
         sub="Générées à partir de vos données"
-        right={<Badge label={`${alerts.length}`} tone={alerts.length ? 'red' : 'green'} />}
+        right={<Badge label={`${alerts.length}`} tone="grey" />}
       />
       {alerts.length === 0 ? <AppText>Aucune alerte. Tout est en ordre.</AppText> : null}
       <View style={{ gap: 10 }}>
@@ -99,21 +96,17 @@ export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) 
               borderRadius: 14,
               borderWidth: 1,
               borderColor: colors.border,
-              backgroundColor: '#FAFBFC',
+              backgroundColor: colors.white,
             }}
           >
             <View
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: 10,
-                backgroundColor: bg(a.tone),
-                alignItems: 'center',
-                justifyContent: 'center',
+                width: 7,
+                height: 7,
+                borderRadius: 4,
+                backgroundColor: a.tone === 'red' ? colors.alert : colors.pale,
               }}
-            >
-              <Icon name={a.icon} size={17} color={fg(a.tone)} />
-            </View>
+            />
             <View style={{ flex: 1 }}>
               <AppText weight="bold" color={colors.text} style={{ fontSize: 14 }}>
                 {a.cls}
@@ -122,18 +115,14 @@ export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) 
                 {a.text}
               </AppText>
             </View>
-            <View
-              style={{
-                backgroundColor: bg(a.tone),
-                borderRadius: 999,
-                paddingHorizontal: 9,
-                paddingVertical: 4,
-              }}
+            <AppText
+              mono
+              weight="semibold"
+              color={a.tone === 'red' ? colors.alert : colors.muted}
+              style={{ fontSize: 12 }}
             >
-              <AppText mono weight="bold" color={fg(a.tone)} style={{ fontSize: 12 }}>
-                {a.tag}
-              </AppText>
-            </View>
+              {a.tag}
+            </AppText>
           </Pressable>
         ))}
       </View>

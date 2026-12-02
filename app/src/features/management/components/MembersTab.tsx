@@ -15,8 +15,8 @@ import { InviteSheet } from './InviteSheet';
 import { MemberSheet } from './MemberSheet';
 
 const ACCESS: Record<Member['status'], { label: string; tone: Tone; dot: string; short: string }> = {
-  active: { label: 'Accès actif', tone: 'green', dot: colors.green, short: '' },
-  invited: { label: 'Invitation envoyée', tone: 'amber', dot: colors.amberSolid, short: ' · En attente' },
+  active: { label: 'Accès actif', tone: 'green', dot: colors.navy, short: '' },
+  invited: { label: 'Invitation envoyée', tone: 'amber', dot: colors.pale, short: ' · En attente' },
   not_invited: { label: 'Non invité', tone: 'grey', dot: colors.total, short: ' · Non invité' },
 };
 
@@ -177,7 +177,7 @@ export function MembersTab({
                       <Pressable accessibilityRole="link" onPress={onAssign} style={{ flexShrink: 1 }}>
                         <AppText
                           weight="semibold"
-                          color={colors.amber}
+                          color={colors.textSoft}
                           style={{ fontSize: 12.5, lineHeight: 18 }}
                         >
                           Aucune classe pour l’instant · Affecter des classes

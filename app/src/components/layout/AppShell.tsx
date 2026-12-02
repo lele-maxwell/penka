@@ -146,7 +146,7 @@ export function AppShell(p: Props) {
                 paddingHorizontal: 14,
                 paddingVertical: 13,
                 borderRadius: 12,
-                backgroundColor: colors.redBg,
+                backgroundColor: colors.background,
                 marginTop: 4,
               }}
             >

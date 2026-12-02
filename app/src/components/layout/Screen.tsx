@@ -40,7 +40,7 @@ export function Screen({ title, sub, eyebrow, actions, children, maxWidth = 1280
         >
           <View style={{ flexShrink: 1 }}>
             {eyebrow ? (
-              <AppText variant="label" color={colors.accent} style={{ marginBottom: 6 }}>
+              <AppText variant="label" color={colors.navy} style={{ marginBottom: 6 }}>
                 {eyebrow}
               </AppText>
             ) : null}

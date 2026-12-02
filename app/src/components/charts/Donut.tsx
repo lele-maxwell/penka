@@ -7,7 +7,7 @@ import { anim, colors } from '@/theme';
 
 type Props = { value: number; size?: number; color?: string; label?: string; sub?: string };
 
-export function Donut({ value, size = 120, color = colors.accent, label, sub }: Props) {
+export function Donut({ value, size = 120, color = colors.navy, label, sub }: Props) {
   const r = size / 2 - 9;
   const c = size / 2;
   const v = Math.max(0, Math.min(100, value));

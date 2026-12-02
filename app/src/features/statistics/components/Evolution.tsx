@@ -27,7 +27,7 @@ export function Evolution({
         right={
           <Legend
             items={[
-              { color: colors.navy, label: 'Total' },
+              { color: colors.total, label: 'Total' },
               { color: colors.girls, label: 'Filles' },
               { color: colors.boys, label: 'Garçons' },
             ]}
@@ -38,7 +38,7 @@ export function Evolution({
         label={title}
         labels={SEQUENCES.map((s) => `S${s}`)}
         series={[
-          { label: 'Total', color: colors.navy, values: per.map((p) => p?.rate ?? null) },
+          { label: 'Total', color: colors.total, values: per.map((p) => p?.rate ?? null) },
           { label: 'Filles', color: colors.girls, values: per.map((p) => p?.rateGirls ?? null) },
           { label: 'Garçons', color: colors.boys, values: per.map((p) => p?.rateBoys ?? null) },
         ]}

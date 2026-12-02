@@ -1,23 +1,26 @@
-// Classes × séquences grid coloured by success rate (navy shades, ochre under 30 %).
+// Classes × séquences grid coloured by success rate (navy shades; under 30 % in muted red text).
 import { Pressable, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { anim, colors, ds } from '@/theme';
 
+// Navy intensity: the higher the rate, the darker. Under 30 %: white cell, muted red text and thin outline.
 const heatBg = (v: number | null) =>
   v === null
     ? '#F1F3F7'
     : v >= 60
       ? '#172440'
       : v >= 50
-        ? '#2E4A7D'
+        ? '#3B4A6B'
         : v >= 40
-          ? '#5F7BB0'
+          ? '#7884A0'
           : v >= 30
-            ? '#B5C3DE'
-            : '#EBD3A0';
-const heatFg = (v: number | null) => (v === null ? colors.total : v >= 40 ? colors.white : colors.text);
+            ? '#C3CAD8'
+            : '#FFFFFF';
+const heatFg = (v: number | null) =>
+  v === null ? colors.total : v < 30 ? colors.alert : v >= 40 ? colors.white : colors.text;
+const heatBorder = (v: number | null) => (v === null ? colors.border : v < 30 ? colors.alert : 'transparent');
 
 const SCALE: [string, number | null][] = [
   ['< 20', 10],
@@ -85,6 +88,8 @@ export function Heatmap({ rows, cols, get, onPressRow }: Props) {
                   height: 32,
                   borderRadius: 6,
                   backgroundColor: heatBg(v),
+                  borderWidth: 1,
+                  borderColor: v === null ? 'transparent' : heatBorder(v),
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
@@ -109,8 +114,8 @@ export function Heatmap({ rows, cols, get, onPressRow }: Props) {
                 height: 10,
                 borderRadius: 3,
                 backgroundColor: heatBg(v),
-                borderWidth: v === null ? 1 : 0,
-                borderColor: colors.border,
+                borderWidth: 1,
+                borderColor: heatBorder(v),
               }}
             />
             <AppText variant="small">{l}</AppText>

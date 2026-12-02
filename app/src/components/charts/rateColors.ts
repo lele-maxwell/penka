@@ -1,5 +1,5 @@
-// Colour of a success rate: green from 50 %, amber from 30 %, red below (same rule as domain/rates).
+// Colour of a success rate: navy, or the muted red under 30 % (a real problem).
 import { colors } from '@/theme';
 
-export const rateColor = (t: number) => (t >= 50 ? colors.green : t >= 30 ? colors.amberSolid : colors.red);
-export const rateText = (t: number) => (t >= 50 ? colors.green : t >= 30 ? colors.amber : colors.red);
+export const rateColor = (t: number) => (t >= 30 ? colors.navy : colors.alert);
+export const rateText = (t: number) => (t >= 30 ? colors.text : colors.alert);

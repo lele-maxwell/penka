@@ -63,7 +63,7 @@ export function TeacherKpis({ overview: o, sequence }: { overview: Overview; seq
         value={late.length}
         unit={`/ ${o.classes.length}`}
         hint={late.length ? late.map((c) => c.cls.name).join(', ') : 'Toutes à jour'}
-        tone={late.length ? 'red' : 'green'}
+        tone={late.some((c) => c.progress.status.key === 'late') ? 'red' : 'grey'}
       />
     </Row>
   );

@@ -1,3 +1,4 @@
+// Small quiet pill. Neutral by default; the 'red' tone (real problems only) has muted red text and a dot.
 import { View, type ViewStyle } from 'react-native';
 
 import { radius } from '@/theme';
@@ -11,6 +12,7 @@ type Props = { label: string; tone?: Tone; dot?: boolean; style?: ViewStyle };
 
 export function Badge({ label, tone = 'navy', dot, style }: Props) {
   const t = toneLook[tone];
+  const showDot = dot && tone === 'red';
   return (
     <View
       style={[
@@ -28,8 +30,8 @@ export function Badge({ label, tone = 'navy', dot, style }: Props) {
         style,
       ]}
     >
-      {dot ? <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: t.fg }} /> : null}
-      <AppText weight="bold" color={t.fg} style={{ fontSize: 11.5, lineHeight: 15 }} numberOfLines={1}>
+      {showDot ? <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: t.fg }} /> : null}
+      <AppText weight="semibold" color={t.fg} style={{ fontSize: 11.5, lineHeight: 15 }} numberOfLines={1}>
         {label}
       </AppText>
     </View>

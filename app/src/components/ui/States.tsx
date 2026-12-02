@@ -46,7 +46,7 @@ export function EmptyState({ icon = 'layers', title, text, action }: EmptyProps)
           justifyContent: 'center',
         }}
       >
-        <Icon name={icon} size={22} color={colors.accent} />
+        <Icon name={icon} size={22} color={colors.navy} />
       </View>
       <AppText variant="h3" align="center">
         {title}

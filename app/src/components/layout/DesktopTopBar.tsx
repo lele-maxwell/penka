@@ -63,10 +63,10 @@ export function DesktopTopBar({ title, subtitle, countLabel, onSubtitle, right }
                 backgroundColor: colors.light,
               }}
             >
-              <AppText weight="bold" color={colors.accent} style={{ fontSize: 10.5, lineHeight: 14 }}>
+              <AppText weight="bold" color={colors.navy} style={{ fontSize: 10.5, lineHeight: 14 }}>
                 {countLabel}
               </AppText>
-              <Icon name="chevronDown" size={12} color={colors.accent} />
+              <Icon name="chevronDown" size={12} color={colors.navy} />
             </View>
           ) : null}
         </Pressable>

@@ -36,7 +36,7 @@ export function HBars({ items, unit = '%', max = 100 }: { items: Item[]; unit?: 
               <AppText
                 mono
                 weight="bold"
-                color={color}
+                color={unit === '%' && !it.color && it.value < 30 ? colors.alert : colors.text}
                 style={{ fontSize: 13 }}
               >{`${it.value}${unit}`}</AppText>
             </View>

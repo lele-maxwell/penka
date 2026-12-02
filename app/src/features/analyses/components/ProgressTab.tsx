@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Legend } from '@/components/charts';
 import { AppText, Badge, Card, ProgressBar, Row, SectionTitle, Tabs } from '@/components/ui';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { isExamLevel } from '@/domain/levels';
@@ -12,7 +11,6 @@ import { colors } from '@/theme';
 import type { ClassOverview } from '../../classes/hooks/useClassOverview';
 import { signed } from '../../teacher/components/format';
 
-const barColor = (k: string) => (k === 'late' ? colors.red : k === 'slightlyLate' ? '#F59E0B' : colors.navy);
 const statusLabel = (c: ClassOverview) =>
   c.progress.status.key === 'onTrack'
     ? c.progress.status.label
@@ -37,21 +35,10 @@ export function ProgressTab({ classes, week }: { classes: ClassOverview[]; week:
           <SectionTitle
             title="Leçons faites et attendues"
             sub={`Semaine ${week} · trait foncé = position attendue aujourd’hui selon la fiche`}
-            right={
-              <Legend
-                items={[
-                  { color: colors.navy, label: 'À jour / avance' },
-                  { color: '#F59E0B', label: 'Léger retard' },
-                  { color: colors.red, label: 'En retard' },
-                ]}
-              />
-            }
           />
           {classes.map((c) => {
             const p = c.progress;
-            const bar = (
-              <ProgressBar value={p.donePct} marker={p.expectedPct} color={barColor(p.status.key)} />
-            );
+            const bar = <ProgressBar value={p.donePct} marker={p.expectedPct} />;
             const count = (
               <AppText
                 mono
@@ -140,7 +127,7 @@ export function ProgressTab({ classes, week }: { classes: ClassOverview[]; week:
                 >{`${p.done}/${p.total} leçons · ${weeksLeft} semaines avant la fin de l’année`}</AppText>
                 <AppText
                   weight="bold"
-                  color={ok ? colors.green : colors.red}
+                  color={ok ? colors.textSoft : colors.alert}
                   style={{ marginTop: 8, fontSize: 13 }}
                 >
                   {`Rythme nécessaire : ${need} leçon(s)/semaine ${ok ? '(tenable)' : '(rattrapage requis)'}`}

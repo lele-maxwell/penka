@@ -72,9 +72,9 @@ export function GroupedBars({
                 left: 0,
                 right: 0,
                 bottom: `${(th.value / max) * 100}%`,
-                borderTopWidth: 1.5,
-                borderStyle: 'dashed',
-                borderColor: colors.red,
+                borderTopWidth: 1,
+                borderStyle: 'dotted',
+                borderColor: colors.muted,
                 zIndex: 3,
               }}
             >
@@ -84,14 +84,10 @@ export function GroupedBars({
                   right: 0,
                   top: -11,
                   backgroundColor: colors.white,
-                  borderWidth: 1,
-                  borderColor: '#E9C9C4',
-                  borderRadius: 5,
-                  paddingHorizontal: 5,
-                  paddingVertical: 1,
+                  paddingHorizontal: 4,
                 }}
               >
-                <AppText weight="bold" color={colors.red} style={{ fontSize: 10, lineHeight: 13 }}>
+                <AppText weight="semibold" color={colors.muted} style={{ fontSize: 10, lineHeight: 13 }}>
                   {th.label}
                 </AppText>
               </View>

@@ -60,7 +60,7 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
                   label: 'Fiches entières',
                   value: cov.ofFiche,
                   sub: `${cov.done}/${cov.total}`,
-                  color: colors.accent,
+                  color: colors.navy,
                 },
                 ...(exams.length
                   ? [
@@ -68,7 +68,7 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
                         label: 'Classes d’examen',
                         value: examCov.rate,
                         sub: `${examCov.done}/${examCov.expected}`,
-                        color: colors.sky,
+                        color: colors.pale,
                       },
                     ]
                   : []),
@@ -94,14 +94,10 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
                       mono
                       variant="small"
                       weight="bold"
-                      color={full ? colors.green : colors.amber}
+                      color={full ? colors.navy : colors.muted}
                     >{`${done}/${own.length}`}</AppText>
                   </View>
-                  <ProgressBar
-                    value={pct(done, own.length)}
-                    height={6}
-                    color={full ? colors.green : '#F59E0B'}
-                  />
+                  <ProgressBar value={pct(done, own.length)} height={6} />
                 </View>
               );
             })}

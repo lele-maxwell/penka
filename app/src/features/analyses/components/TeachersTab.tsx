@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import type { Member } from '@/api';
-import { Donut, rateColor, rateText } from '@/components/charts';
+import { Donut, rateText } from '@/components/charts';
 import { AppText, Badge, Card, Col, ProgressBar, Row, SectionTitle, Table } from '@/components/ui';
 import { rateTone } from '@/domain/rates';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
@@ -218,17 +218,7 @@ export function TeachersTab({ classes, members, sequence: s }: Props) {
                       dot
                     />
                   </View>
-                  <ProgressBar
-                    value={p.donePct}
-                    marker={p.expectedPct}
-                    color={
-                      p.status.key === 'late'
-                        ? colors.red
-                        : p.status.key === 'slightlyLate'
-                          ? '#F59E0B'
-                          : colors.navy
-                    }
-                  />
+                  <ProgressBar value={p.donePct} marker={p.expectedPct} />
                 </View>
               );
             })}
@@ -251,11 +241,11 @@ export function TeachersTab({ classes, members, sequence: s }: Props) {
               <Donut
                 value={cur.a.rate}
                 size={narrow ? 88 : 100}
-                color={rateColor(cur.a.rate)}
+                color={colors.navy}
                 label={`Réussite S${s}`}
               />
               <Donut value={cur.cov.rate} size={narrow ? 88 : 100} label="Couverture" />
-              <Donut value={cur.cov.ofFiche} size={narrow ? 88 : 100} color={colors.sky} label="Fiches" />
+              <Donut value={cur.cov.ofFiche} size={narrow ? 88 : 100} color={colors.pale} label="Fiches" />
             </View>
           </Card>
         </Col>

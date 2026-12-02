@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           >
             <View
               {...ds({ pulse: '1' })}
-              style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#34D399' }}
+              style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.pale }}
             />
             <AppText weight="semibold" color={colors.white} style={{ fontSize: 13.5 }}>
               {text}

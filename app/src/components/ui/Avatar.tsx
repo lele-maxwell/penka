@@ -28,7 +28,7 @@ export function Avatar({
         width: size,
         height: size,
         borderRadius: size / 2,
-        backgroundColor: soft ? colors.light : colors.accent,
+        backgroundColor: soft ? colors.light : '#3B4A6B',
         borderWidth: soft ? 0 : 2,
         borderColor: 'rgba(255,255,255,0.18)',
         alignItems: 'center',

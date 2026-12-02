@@ -17,8 +17,8 @@ export function CoverageCard({ progress: p, lessons, doneIds, week }: Props) {
   const termDone = inTerm.filter((l) => doneIds.has(l.id)).length;
   const rings: [number, string, string, string][] = [
     [Math.min(100, pct(p.done, p.expected || 1)), 'À ce jour', `${p.done}/${p.expected}`, colors.navy],
-    [p.donePct, 'Fiche entière', `${p.done}/${p.total}`, colors.accent],
-    [pct(termDone, inTerm.length), `Trimestre ${term}`, `${termDone}/${inTerm.length}`, colors.sky],
+    [p.donePct, 'Fiche entière', `${p.done}/${p.total}`, colors.pale],
+    [pct(termDone, inTerm.length), `Trimestre ${term}`, `${termDone}/${inTerm.length}`, colors.total],
   ];
   return (
     <Card i={4} style={{ flex: 1 }}>

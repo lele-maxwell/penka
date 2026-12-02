@@ -22,7 +22,7 @@ export function SectionTitle({ title, sub, right, eyebrow }: Props) {
     >
       <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 180, minWidth: 0 }}>
         {eyebrow ? (
-          <AppText variant="label" color={colors.accent} style={{ marginBottom: 4 }}>
+          <AppText variant="label" color={colors.navy} style={{ marginBottom: 4 }}>
             {eyebrow}
           </AppText>
         ) : null}

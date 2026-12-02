@@ -33,7 +33,7 @@ export function SectionEditor({ n, title, text, edited, onSave }: Props) {
             style={{
               minHeight: 140,
               borderWidth: 1,
-              borderColor: colors.accent,
+              borderColor: colors.navy,
               borderRadius: 10,
               padding: 12,
               fontFamily: fontFamily.regular,

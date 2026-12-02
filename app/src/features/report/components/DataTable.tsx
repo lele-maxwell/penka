@@ -13,7 +13,19 @@ import { inCycle, levelsIn } from '../../hod/components/stats';
 const LINE = '#DCE4F0';
 const HEAD = '#C7D5EA';
 
-function Cell({ v, w = 44, bold, bg }: { v: string | number; w?: number; bold?: boolean; bg?: string }) {
+function Cell({
+  v,
+  w = 44,
+  bold,
+  bg,
+  alert,
+}: {
+  v: string | number;
+  w?: number;
+  bold?: boolean;
+  bg?: string;
+  alert?: boolean;
+}) {
   return (
     <View
       style={{
@@ -25,7 +37,12 @@ function Cell({ v, w = 44, bold, bg }: { v: string | number; w?: number; bold?: 
         backgroundColor: bg,
       }}
     >
-      <AppText mono weight={bold ? 'extrabold' : 'medium'} color={colors.text} style={{ fontSize: 11.5 }}>
+      <AppText
+        mono
+        weight={bold ? 'extrabold' : 'medium'}
+        color={alert ? colors.alert : colors.text}
+        style={{ fontSize: 11.5 }}
+      >
         {v}
       </AppText>
     </View>
@@ -73,7 +90,7 @@ function Line({ label, list, s, bold }: { label: string; list: ClassOverview[]; 
       <Cell v={v(r.passed)} bold={bold} bg={bg} />
       <Cell v={v(r.rateBoys)} w={40} bold bg={bg} />
       <Cell v={v(r.rateGirls)} w={40} bold bg={bg} />
-      <Cell v={v(r.rate)} bold bg={n && r.rate < 30 ? '#FEE2E2' : bg} />
+      <Cell v={v(r.rate)} bold bg={bg} alert={n && r.rate < 30} />
     </View>
   );
 }

@@ -28,7 +28,7 @@ export function SubjectPicker({ subjects, value, onChange }: Props) {
               paddingVertical: 11,
               borderRadius: 14,
               borderWidth: 1.5,
-              borderColor: on ? colors.accent : colors.border,
+              borderColor: on ? colors.navy : colors.border,
               backgroundColor: on ? colors.light : colors.white,
               opacity: s.fichesAvailable || on ? 1 : 0.8,
             }}
@@ -39,13 +39,13 @@ export function SubjectPicker({ subjects, value, onChange }: Props) {
                 height: 18,
                 borderRadius: 9,
                 borderWidth: 1.5,
-                borderColor: on ? colors.accent : '#C9D2DE',
+                borderColor: on ? colors.navy : '#C9D2DE',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
               {on ? (
-                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent }} />
+                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.navy }} />
               ) : null}
             </View>
             <AppText weight="semibold" color={colors.text} style={{ flex: 1, fontSize: 14 }}>

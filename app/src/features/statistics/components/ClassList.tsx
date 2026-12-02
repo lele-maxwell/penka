@@ -13,13 +13,6 @@ import { rateOf, signed } from '../../teacher/components/format';
 
 type Props = { classes: ClassOverview[]; sequence: number; progressHref?: string; i?: number };
 
-const barColor = {
-  late: colors.red,
-  slightlyLate: colors.amberSolid,
-  onTrack: colors.navy,
-  ahead: colors.navy,
-};
-
 export function ClassList({ classes, sequence, progressHref = '/enseignant/progression', i = 5 }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState<string | null>(null);
@@ -75,12 +68,7 @@ export function ClassList({ classes, sequence, progressHref = '/enseignant/progr
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 9 }}>
                   <View style={{ flex: 1, maxWidth: 260 }}>
-                    <ProgressBar
-                      value={p.donePct}
-                      marker={p.expectedPct}
-                      color={barColor[st.key]}
-                      height={6}
-                    />
+                    <ProgressBar value={p.donePct} marker={p.expectedPct} height={6} />
                   </View>
                   <AppText
                     mono

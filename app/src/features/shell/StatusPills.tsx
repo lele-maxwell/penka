@@ -26,8 +26,8 @@ export function StatusPills({ department: d }: { department: Department }) {
           alignItems: 'center',
           gap: 6,
           borderWidth: 1,
-          borderColor: '#C9EBDA',
-          backgroundColor: colors.greenBg,
+          borderColor: colors.border,
+          backgroundColor: colors.white,
           borderRadius: 999,
           paddingHorizontal: 10,
           paddingVertical: 5,
@@ -35,9 +35,9 @@ export function StatusPills({ department: d }: { department: Department }) {
       >
         <View
           {...ds({ pulse: '1' })}
-          style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.green }}
+          style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.navy }}
         />
-        <AppText weight="bold" color={colors.green} style={{ fontSize: 11.5, lineHeight: 15 }}>
+        <AppText weight="semibold" color={colors.textSoft} style={{ fontSize: 11.5, lineHeight: 15 }}>
           En ligne
         </AppText>
       </View>
@@ -47,19 +47,14 @@ export function StatusPills({ department: d }: { department: Department }) {
           alignItems: 'center',
           gap: 6,
           borderWidth: 1,
-          borderColor: closed ? '#EBD9B4' : colors.border,
-          backgroundColor: closed ? colors.amberBg : 'transparent',
+          borderColor: colors.border,
+          backgroundColor: colors.white,
           borderRadius: 8,
           paddingHorizontal: 10,
           paddingVertical: 6,
         }}
       >
-        <Icon name={closed ? 'lock' : 'clock'} size={14} color={closed ? colors.amber : colors.accent} />
-        <AppText
-          weight="semibold"
-          color={closed ? colors.amber : colors.textSoft}
-          style={{ fontSize: 12, lineHeight: 16 }}
-        >
+        <AppText weight="semibold" color={colors.textSoft} style={{ fontSize: 12, lineHeight: 16 }}>
           {`Séquence ${d.currentSequence} · ${closed ? 'clôturée' : `Trim. ${term}`}`}
         </AppText>
       </View>
@@ -120,8 +115,8 @@ export function SequenceLine({ department: d }: { department: Department }) {
         borderColor: colors.border,
       }}
     >
-      <Icon name={closed ? 'lock' : 'clock'} size={18} color={closed ? colors.amber : colors.textSoft} />
-      <AppText color={closed ? colors.amber : colors.text} style={{ flex: 1, fontSize: 14 }}>
+      <Icon name={closed ? 'lock' : 'clock'} size={18} color={colors.textSoft} />
+      <AppText color={colors.text} style={{ flex: 1, fontSize: 14 }}>
         {`Séquence ${d.currentSequence} · ${closed ? 'clôturée' : `Trimestre ${term}`}`}
       </AppText>
     </View>

@@ -1,35 +1,27 @@
-// A key number on a dashboard: icon in a tinted square, label, big value, coloured hint pill.
+// A key number: label, big value, one quiet line under it. No icon, no coloured pill.
+// tone 'red' (a real problem) only turns the line under the number muted red.
 import { View } from 'react-native';
 
-import { Icon, type IconName } from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/Icon';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors, ds, shadows } from '@/theme';
 
 import { AppText } from './AppText';
-import { toneLook, type Tone } from './tones';
+import type { Tone } from './tones';
 
 type Props = {
   label: string;
   value: string | number;
   unit?: string;
   hint?: string;
+  /** Kept for older screens; not drawn any more. */
   icon?: IconName;
   tone?: Tone;
   color?: string;
   i?: number;
 };
 
-export function StatCard({
-  label,
-  value,
-  unit,
-  hint,
-  icon,
-  tone = 'blue',
-  color = colors.text,
-  i = 0,
-}: Props) {
-  const t = toneLook[tone];
+export function StatCard({ label, value, unit, hint, tone, color = colors.text, i = 0 }: Props) {
   const { isPhone: n } = useBreakpoint();
   return (
     <View
@@ -40,7 +32,7 @@ export function StatCard({
           borderRadius: n ? 16 : 18,
           borderWidth: 1,
           borderColor: colors.border,
-          padding: n ? 14 : 16,
+          padding: n ? 14 : 18,
           flexGrow: 1,
           flexBasis: n ? 140 : 170,
           minWidth: n ? 130 : 140,
@@ -49,31 +41,15 @@ export function StatCard({
         shadows.card,
       ]}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: n ? 8 : 10 }}>
-        {icon ? (
-          <View
-            style={{
-              width: n ? 28 : 34,
-              height: n ? 28 : 34,
-              borderRadius: n ? 9 : 11,
-              backgroundColor: t.bg,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Icon name={icon} size={n ? 14 : 16} color={t.fg} />
-          </View>
-        ) : null}
-        <AppText
-          weight="semibold"
-          color={colors.textSoft}
-          style={{ flex: 1, fontSize: n ? 12 : 12.5, lineHeight: n ? 15 : 17 }}
-          numberOfLines={n ? 2 : 3}
-        >
-          {label}
-        </AppText>
-      </View>
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: n ? 10 : 14 }}>
+      <AppText
+        weight="semibold"
+        color={colors.muted}
+        style={{ fontSize: n ? 12 : 12.5, lineHeight: n ? 15 : 17 }}
+        numberOfLines={2}
+      >
+        {label}
+      </AppText>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: n ? 8 : 10 }}>
         <AppText
           mono
           weight="extrabold"
@@ -94,26 +70,13 @@ export function StatCard({
         ) : null}
       </View>
       {hint ? (
-        <View
-          style={{
-            marginTop: n ? 6 : 8,
-            alignSelf: 'flex-start',
-            backgroundColor: t.bg,
-            borderRadius: n ? 8 : 999,
-            paddingHorizontal: 8,
-            paddingVertical: 3,
-            maxWidth: '100%',
-          }}
+        <AppText
+          color={tone === 'red' ? colors.alert : colors.muted}
+          style={{ marginTop: n ? 4 : 6, fontSize: n ? 11.5 : 12, lineHeight: 16 }}
+          numberOfLines={2}
         >
-          <AppText
-            weight="bold"
-            color={t.fg}
-            style={{ fontSize: n ? 11 : 11.5, lineHeight: 15 }}
-            numberOfLines={2}
-          >
-            {hint}
-          </AppText>
-        </View>
+          {hint}
+        </AppText>
       ) : null}
     </View>
   );
