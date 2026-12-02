@@ -1,6 +1,7 @@
 // Top of the home page: badge, big title, text, two buttons, three key numbers,
-// and a picture of the teacher dashboard (made from the invented demo data) in a browser frame.
+// and a picture of the teacher dashboard in a browser frame.
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Image, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
@@ -10,7 +11,7 @@ import { anim, colors, ds, shadows } from '@/theme';
 
 import { Inner } from './Section';
 
-// Picture of the teacher dashboard with the demo data (see assets/README.md to remake it).
+// Picture of the teacher dashboard with the invented demo data (see assets/README.md).
 const HERO = require('../../../../assets/hero-dashboard.webp');
 const HERO_RATIO = 1840 / 781;
 
@@ -158,6 +159,8 @@ export function Hero() {
 }
 
 function Preview({ wide }: { wide: boolean }) {
+  // The picture is sized from the frame's measured width (the web ignores aspectRatio on images).
+  const [w, setW] = useState(0);
   return (
     <View
       {...anim('panel')}
@@ -211,11 +214,12 @@ function Preview({ wide }: { wide: boolean }) {
             </AppText>
           </View>
         </View>
+        <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ width: '100%' }} />
         <Image
           source={HERO}
-          accessibilityLabel="Tableau de bord d’un enseignant dans Penka (données inventées)"
+          accessibilityLabel="Tableau de bord d’une enseignante dans Penka"
           resizeMode="cover"
-          style={{ width: '100%', aspectRatio: HERO_RATIO }}
+          style={{ width: '100%', height: w ? w / HERO_RATIO : undefined, aspectRatio: HERO_RATIO }}
         />
       </View>
       <View
