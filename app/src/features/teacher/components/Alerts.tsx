@@ -75,11 +75,7 @@ export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) 
   const alerts = buildAlerts(overview);
   return (
     <Card i={i} style={{ flex: 1 }}>
-      <SectionTitle
-        title="Alertes"
-        sub="Générées à partir de vos données"
-        right={<Badge label={`${alerts.length}`} tone="grey" />}
-      />
+      <SectionTitle title="Alertes" right={<Badge label={`${alerts.length}`} tone="grey" />} />
       {alerts.length === 0 ? <AppText>Aucune alerte. Tout est en ordre.</AppText> : null}
       <View style={{ gap: 10 }}>
         {alerts.slice(0, 6).map((a, k) => (

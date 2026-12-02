@@ -27,9 +27,9 @@ export function HodDashboardScreen() {
   return (
     <Screen
       title={`Département ${department.subjectName}`}
-      sub={
+      details={
         o && p
-          ? `${department.schoolName} · ${o.classes.length} classes · ${teachers} enseignants · ${p.boys + p.girls} élèves`
+          ? `${o.classes.length} classes · ${teachers} enseignants · ${p.boys + p.girls} élèves`
           : undefined
       }
       actions={

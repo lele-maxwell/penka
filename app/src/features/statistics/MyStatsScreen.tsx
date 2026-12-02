@@ -22,7 +22,7 @@ export function MyStatsScreen() {
   return (
     <Screen
       title="Analyses et statistiques"
-      sub={o ? `Séquence ${seq} · ${o.classes.length} classes · ${pupils} élèves` : undefined}
+      details={o ? `${o.classes.length} classes · ${pupils} élèves` : undefined}
     >
       <QueryGate query={query}>
         {(ov) => {

@@ -23,10 +23,7 @@ export function ManagementScreen() {
   const ready = members.data && classes.data && periods.data;
 
   return (
-    <Screen
-      title="Gestion du département"
-      sub={`${department.subjectName} · ${department.schoolName}. Chaque enseignant peut avoir autant de classes que nécessaire.`}
-    >
+    <Screen title="Gestion du département">
       <Tabs<Tab>
         tabs={[
           { key: 'ens', label: `Enseignants${members.data ? ` (${members.data.length})` : ''}` },

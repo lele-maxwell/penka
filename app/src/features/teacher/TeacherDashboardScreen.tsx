@@ -24,7 +24,7 @@ export function TeacherDashboardScreen() {
   return (
     <Screen
       title={`Bonjour, ${first}`}
-      sub={
+      details={
         o
           ? `${todayLabel()} · Semaine ${o.week} · ${o.classes.length} classe${o.classes.length > 1 ? 's' : ''}`
           : undefined

@@ -1,5 +1,6 @@
 // Segmented tabs (e.g. "Enseignants / Classes"): grey track, the chosen tab is a white raised pill.
-import { Pressable, ScrollView, View } from 'react-native';
+// They wrap on phones (no sideways scrolling).
+import { Pressable, View } from 'react-native';
 
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors, ds, shadows } from '@/theme';
@@ -17,8 +18,9 @@ export function Tabs<K extends string>({ tabs, value, onChange }: Props<K>) {
       accessibilityRole="tablist"
       style={{
         flexDirection: 'row',
+        flexWrap: 'wrap',
         gap: 2,
-        alignSelf: 'flex-start',
+        alignSelf: isPhone ? 'stretch' : 'flex-start',
         backgroundColor: colors.mutedBg,
         borderWidth: 1,
         borderColor: colors.border,
@@ -36,7 +38,8 @@ export function Tabs<K extends string>({ tabs, value, onChange }: Props<K>) {
             accessibilityState={{ selected: on }}
             onPress={() => onChange(t.key)}
             style={[
-              { paddingHorizontal: 13, paddingVertical: isPhone ? 9 : 7, borderRadius: 8 },
+              { paddingHorizontal: 13, paddingVertical: isPhone ? 10 : 7, borderRadius: 8 },
+              isPhone ? { flexGrow: 1, alignItems: 'center' } : null,
               on ? [{ backgroundColor: colors.white }, shadows.card] : null,
             ]}
           >
@@ -52,10 +55,6 @@ export function Tabs<K extends string>({ tabs, value, onChange }: Props<K>) {
       })}
     </View>
   );
-  if (!isPhone) return track;
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}>
-      {track}
-    </ScrollView>
-  );
+  // Phones: the tabs wrap onto a second line instead of scrolling sideways.
+  return track;
 }

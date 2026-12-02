@@ -54,7 +54,6 @@ export function ReportScreen() {
   return (
     <Screen
       title="Rapport du Conseil d’Enseignement"
-      sub={`Séquence ${seq} · même structure que le rapport du département`}
       actions={
         <>
           {edited ? (
@@ -97,7 +96,7 @@ export function ReportScreen() {
               <Card i={2} style={{ backgroundColor: colors.background }}>
                 <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
                   <AppText color={colors.textSoft} style={{ flex: 1 }}>
-                    {`Les tableaux sont remplis à partir des saisies. Les rubriques sont rédigées par le système à partir des chiffres, puis relues par vous.${missing ? ` ${missing} classe(s) sans résultats ne sont pas comptées.` : ''}${o.closed.has(seq) ? '' : ' La séquence est encore ouverte : les chiffres peuvent changer jusqu’à sa clôture.'}`}
+                    {`Rédigé par le système, à relire.${missing ? ` ${missing} classe(s) sans résultats.` : ''}${o.closed.has(seq) ? '' : ' Séquence encore ouverte.'}`}
                   </AppText>
                 </View>
               </Card>

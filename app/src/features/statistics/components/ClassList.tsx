@@ -22,9 +22,6 @@ export function ClassList({ classes, sequence, progressHref = '/enseignant/progr
         <AppText weight="bold" color={colors.text} style={{ fontSize: 16 }}>
           Mes classes
         </AppText>
-        <AppText color={colors.muted} style={{ fontSize: 12.5, marginTop: 2 }}>
-          Touchez une classe pour voir le détail
-        </AppText>
       </View>
       {classes.map((c) => {
         const p = c.progress;

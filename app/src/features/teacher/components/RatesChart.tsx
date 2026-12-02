@@ -19,11 +19,7 @@ export function RatesChart({ classes, sequence, title = 'Taux de réussite par c
   const rates = classes.map((c) => rateOf(c.results[sequence]));
   return (
     <Card i={i}>
-      <SectionTitle
-        title={title}
-        sub={sub ?? `Séquence ${sequence} · élèves ayant 10/20 ou plus`}
-        right={<Legend items={SEX_LEGEND} />}
-      />
+      <SectionTitle title={title} right={<Legend items={SEX_LEGEND} />} />
       <GroupedBars
         label={`${title}, séquence ${sequence}`}
         categories={classes.map((c) => shortClass(c.cls.name))}

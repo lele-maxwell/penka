@@ -33,13 +33,15 @@ export function LinkCard({ title, text, cta, onPress, i = 7 }: Props) {
         <AppText weight="bold" color={colors.text} style={{ fontSize: n ? 15 : 15.5 }}>
           {title}
         </AppText>
-        <AppText
-          style={{ fontSize: 13, lineHeight: 18, marginTop: 3 }}
-          color={colors.muted}
-          numberOfLines={n ? 2 : undefined}
-        >
-          {text}
-        </AppText>
+        {n ? null : (
+          <AppText
+            style={{ fontSize: 13, lineHeight: 18, marginTop: 3 }}
+            color={colors.muted}
+            numberOfLines={1}
+          >
+            {text}
+          </AppText>
+        )}
       </View>
       {n ? (
         <View

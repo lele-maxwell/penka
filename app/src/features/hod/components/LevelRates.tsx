@@ -22,7 +22,6 @@ export function LevelRates({ classes, sequence: s }: { classes: ClassOverview[];
     <Card i={5}>
       <SectionTitle
         title="Taux de réussite par niveau"
-        sub={prev ? `Séquence ${s - 1} et séquence ${s}` : `Séquence ${s}`}
         right={
           <Legend
             items={[

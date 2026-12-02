@@ -24,7 +24,7 @@ export function TeacherKpis({ overview: o, sequence }: { overview: Overview; seq
       <StatCard
         i={1}
         icon="target"
-        label={`Taux de réussite (Séq. ${sequence})`}
+        label="Taux de réussite"
         value={cur.length ? a.rate : '—'}
         unit={cur.length ? '%' : undefined}
         hint={
@@ -39,7 +39,7 @@ export function TeacherKpis({ overview: o, sequence }: { overview: Overview; seq
       <StatCard
         i={2}
         icon="route"
-        label="Couverture du programme"
+        label="Couverture"
         value={Math.min(cov, 999)}
         unit="%"
         hint={`${done} / ${expected} leçons prévues à ce jour`}
@@ -48,7 +48,7 @@ export function TeacherKpis({ overview: o, sequence }: { overview: Overview; seq
       <StatCard
         i={3}
         icon="edit"
-        label={`Résultats saisis (Séq. ${sequence})`}
+        label="Résultats saisis"
         value={cur.length}
         unit={`/ ${o.classes.length}`}
         hint={

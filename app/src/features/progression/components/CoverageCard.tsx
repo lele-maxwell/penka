@@ -22,7 +22,7 @@ export function CoverageCard({ progress: p, lessons, doneIds, week }: Props) {
   ];
   return (
     <Card i={4} style={{ flex: 1 }}>
-      <SectionTitle title="Couverture" sub={`Semaine ${week}`} />
+      <SectionTitle title="Couverture" />
       <View style={{ flexDirection: 'row', justifyContent: 'space-around', flexWrap: 'wrap', rowGap: 16 }}>
         {rings.map(([v, l, s, c]) => (
           <View key={l} style={{ flexBasis: '46%', flexGrow: 1, alignItems: 'center' }}>

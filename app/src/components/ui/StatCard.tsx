@@ -1,8 +1,9 @@
-// A key number: label, big value, one quiet line under it. No icon, no coloured pill.
-// tone 'red' (a real problem) only turns the line under the number muted red.
-import { View } from 'react-native';
+// A key number: short label and big value. The detail line opens on tap (progressive disclosure);
+// it shows straight away only for a real problem (tone 'red'). Two tiles per row on phones.
+import { useState } from 'react';
+import { Pressable, View } from 'react-native';
 
-import type { IconName } from '@/components/icons/Icon';
+import { Icon, type IconName } from '@/components/icons/Icon';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors, ds, shadows } from '@/theme';
 
@@ -23,9 +24,17 @@ type Props = {
 
 export function StatCard({ label, value, unit, hint, tone, color = colors.text, i = 0 }: Props) {
   const { isPhone: n } = useBreakpoint();
+  const alert = tone === 'red';
+  const [open, setOpen] = useState(false);
+  const shown = !!hint && (open || alert);
   return (
-    <View
+    <Pressable
       {...ds({ a: 'up', d: String(i), lift: '1' })}
+      accessibilityRole={hint ? 'button' : undefined}
+      accessibilityLabel={`${label} : ${value}${unit ? ` ${unit}` : ''}${hint ? `. ${hint}` : ''}`}
+      accessibilityState={hint ? { expanded: shown } : undefined}
+      disabled={!hint || alert}
+      onPress={() => setOpen(!open)}
       style={[
         {
           backgroundColor: colors.card,
@@ -34,22 +43,29 @@ export function StatCard({ label, value, unit, hint, tone, color = colors.text, 
           borderColor: colors.border,
           padding: n ? 14 : 18,
           flexGrow: 1,
-          flexBasis: n ? 140 : 170,
-          minWidth: n ? 130 : 140,
+          flexBasis: n ? '40%' : 170,
+          minWidth: n ? 0 : 140,
           overflow: 'hidden',
         },
         shadows.card,
       ]}
     >
-      <AppText
-        weight="semibold"
-        color={colors.muted}
-        style={{ fontSize: n ? 12 : 12.5, lineHeight: n ? 15 : 17 }}
-        numberOfLines={2}
-      >
-        {label}
-      </AppText>
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: n ? 8 : 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+        <AppText
+          weight="semibold"
+          color={colors.muted}
+          style={{ flex: 1, fontSize: n ? 12 : 12.5, lineHeight: 16 }}
+          numberOfLines={1}
+        >
+          {label}
+        </AppText>
+        {hint && !alert ? (
+          <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
+            <Icon name="chevronDown" size={14} color={colors.muted} />
+          </View>
+        ) : null}
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: n ? 6 : 10 }}>
         <AppText
           mono
           weight="extrabold"
@@ -69,15 +85,15 @@ export function StatCard({ label, value, unit, hint, tone, color = colors.text, 
           </AppText>
         ) : null}
       </View>
-      {hint ? (
+      {shown ? (
         <AppText
-          color={tone === 'red' ? colors.alert : colors.muted}
+          {...ds({ a: 'fade' })}
+          color={alert ? colors.alert : colors.muted}
           style={{ marginTop: n ? 4 : 6, fontSize: n ? 11.5 : 12, lineHeight: 16 }}
-          numberOfLines={2}
         >
           {hint}
         </AppText>
       ) : null}
-    </View>
+    </Pressable>
   );
 }

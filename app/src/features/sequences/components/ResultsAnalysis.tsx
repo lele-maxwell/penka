@@ -1,6 +1,6 @@
 // "Analyse" view of Résultats: rates per class, class averages, and the Conseil d'Enseignement table.
 import { HBars } from '@/components/charts';
-import { AppText, Badge, Card, Col, Row, SectionTitle, Table } from '@/components/ui';
+import { Badge, Card, Col, Row, SectionTitle, Table } from '@/components/ui';
 import { rateTone } from '@/domain/rates';
 import { colors } from '@/theme';
 
@@ -24,7 +24,7 @@ export function ResultsAnalysis({ classes, sequence: s }: Props) {
         </Col>
         <Col min={300}>
           <Card i={6} style={{ flex: 1 }}>
-            <SectionTitle title="Moyenne de classe" sub={`Séquence ${s}, sur 20`} />
+            <SectionTitle title="Moyenne de classe" />
             <HBars
               max={20}
               unit=""
@@ -42,7 +42,7 @@ export function ResultsAnalysis({ classes, sequence: s }: Props) {
         </Col>
       </Row>
       <Card i={7}>
-        <SectionTitle title="Tableau statistique" sub={`Séquence ${s} · format du Conseil d’Enseignement`} />
+        <SectionTitle title="Tableau statistique" />
         <Table
           head={[
             'Classe',
@@ -86,9 +86,6 @@ export function ResultsAnalysis({ classes, sequence: s }: Props) {
             ];
           })}
         />
-        <AppText variant="small" style={{ marginTop: 12 }}>
-          Taux = élèves ayant 10/20 ou plus ÷ élèves évalués. Les totaux sont calculés par Penka.
-        </AppText>
       </Card>
     </>
   );

@@ -21,7 +21,7 @@ export function ProgressionScreen() {
   const toggle = useToggleLesson();
 
   return (
-    <Screen title="Ma progression" sub="Comparée à la fiche de progression harmonisée nationale">
+    <Screen title="Ma progression">
       <QueryGate query={query}>
         {(o) => {
           if (!o.classes.length) {
@@ -46,7 +46,6 @@ export function ProgressionScreen() {
               <Row>
                 <Col grow={2} min={420}>
                   <ProgressSummary
-                    title={`${c.cls.name} · ${o.department.subjectName} · ${c.cls.hoursPerWeek} h/semaine`}
                     progress={c.progress}
                     lessons={c.lessons}
                     doneIds={c.doneIds}

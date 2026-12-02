@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { AppText, Tabs } from '@/components/ui';
+import { AppText, Table, Tabs } from '@/components/ui';
 import { pct, summarize } from '@/domain/rates';
+import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors } from '@/theme';
 
 import type { ClassOverview } from '../../classes/hooks/useClassOverview';
@@ -96,6 +97,7 @@ function Line({ label, list, s, bold }: { label: string; list: ClassOverview[]; 
 }
 
 export function DataTable({ classes, sequence: s }: { classes: ClassOverview[]; sequence: number }) {
+  const { isPhone } = useBreakpoint();
   const [group, setGroup] = useState<'inter' | 'exam'>('inter');
   const list = classes.filter((c) => inCycle(c, group));
   return (
@@ -112,6 +114,8 @@ export function DataTable({ classes, sequence: s }: { classes: ClassOverview[]; 
       </View>
       {list.length === 0 ? (
         <AppText variant="small">Aucune classe dans ce groupe.</AppText>
+      ) : isPhone ? (
+        <PhoneTable list={list} s={s} />
       ) : (
         <ScrollView horizontal>
           <View style={{ borderWidth: 1, borderColor: HEAD }}>
@@ -150,5 +154,46 @@ export function DataTable({ classes, sequence: s }: { classes: ClassOverview[]; 
         LP/LF : leçons prévues à ce jour / faites · T : taux · G/F : garçons/filles
       </AppText>
     </View>
+  );
+}
+
+// Phones: one line per class and per level synthesis (name and rate); tap a line for the other numbers.
+function PhoneTable({ list, s }: { list: ClassOverview[]; s: number }) {
+  const line = (label: string, cls: ClassOverview[]) => {
+    const r = summarize(cls.map((c) => c.results[s]).filter((x) => x !== undefined));
+    const lp = cls.reduce((a, c) => a + c.progress.expected, 0);
+    const lf = cls.reduce((a, c) => a + c.progress.done, 0);
+    const n = r.classes > 0;
+    return [
+      label,
+      `${lf}/${lp}`,
+      n ? r.evaluated : '—',
+      n ? r.passed : '—',
+      n ? `${r.rateBoys}%` : '—',
+      n ? `${r.rateGirls}%` : '—',
+      n ? (
+        <AppText
+          key="t"
+          mono
+          weight="bold"
+          color={r.rate < 30 ? colors.alert : colors.text}
+          style={{ fontSize: 13 }}
+        >
+          {`${r.rate}%`}
+        </AppText>
+      ) : (
+        '—'
+      ),
+    ];
+  };
+  const rows = levelsIn(list).flatMap((l) => {
+    const lv = list.filter((c) => c.cls.level === l);
+    return [...lv.map((c) => line(c.cls.name, [c])), line(`Synthèse ${l}`, lv)];
+  });
+  return (
+    <Table
+      head={['Classe', 'Leçons', 'Évalués', '≥ 10', 'Taux G', 'Taux F', 'Taux']}
+      rows={[...rows, line('Total', list)]}
+    />
   );
 }

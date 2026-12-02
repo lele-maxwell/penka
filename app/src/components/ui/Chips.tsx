@@ -1,5 +1,5 @@
-// A row of choice chips (e.g. levels 6e … Tle). Wraps on computers, scrolls sideways on phones.
-import { Pressable, ScrollView, View, type PressableStateCallbackType } from 'react-native';
+// A row of choice chips (e.g. levels 6e … Tle). Wraps onto new lines when needed.
+import { Pressable, View, type PressableStateCallbackType } from 'react-native';
 
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors, ds } from '@/theme';
@@ -38,15 +38,6 @@ export function Chips<K extends string>({ items, value, onChange }: Props<K>) {
       </Pressable>
     );
   });
-  if (!n) return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{chips}</View>;
-  return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      style={{ marginHorizontal: -16, flexGrow: 0 }}
-      contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
-    >
-      {chips}
-    </ScrollView>
-  );
+  // Wraps on every screen size (no sideways scrolling on phones).
+  return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{chips}</View>;
 }

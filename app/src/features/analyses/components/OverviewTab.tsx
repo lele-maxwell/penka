@@ -25,7 +25,7 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
       <Row>
         <Col min={300}>
           <Card i={5} style={{ flex: 1 }}>
-            <SectionTitle title="Garçons et filles" sub={`Effectifs et réussite · Séq. ${s}`} />
+            <SectionTitle title="Garçons et filles" />
             <SplitBar boys={p.boys} girls={p.girls} />
             <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginTop: 18 }}>
               <Donut
@@ -47,7 +47,7 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
         </Col>
         <Col min={300}>
           <Card i={6} style={{ flex: 1 }}>
-            <SectionTitle title="Couverture des programmes" sub="Département, à ce jour" />
+            <SectionTitle title="Couverture des programmes" />
             <HBars
               items={[
                 {
@@ -78,7 +78,7 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
         </Col>
         <Col min={300}>
           <Card i={7} style={{ flex: 1 }}>
-            <SectionTitle title="Statut des saisies" sub={`Séquence ${s}`} />
+            <SectionTitle title="Statut des saisies" />
             {members.map((m) => {
               const own = classes.filter((c) => c.cls.teacherId === m.id);
               if (!own.length) return null;

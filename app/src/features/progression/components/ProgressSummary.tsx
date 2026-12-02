@@ -1,6 +1,7 @@
 // Big card at the top of "Ma progression": lessons done, bar with the expected marker, term marks,
 // and a sentence saying how far ahead or behind the class is.
-import { View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, View } from 'react-native';
 
 import type { NationalLesson } from '@/api';
 import { AppText, Badge, Card, ProgressBar } from '@/components/ui';
@@ -11,14 +12,14 @@ import { colors } from '@/theme';
 import { signed } from '../../teacher/components/format';
 
 type Props = {
-  title: string;
   progress: ClassProgress;
   lessons: NationalLesson[];
   doneIds: Set<string>;
   week: number;
 };
 
-export function ProgressSummary({ title, progress: p, lessons, doneIds, week }: Props) {
+export function ProgressSummary({ progress: p, lessons, doneIds, week }: Props) {
+  const [more, setMore] = useState(false);
   const st = p.status;
   const term = termOfWeek(week);
   const upTo = (t: number) => lessons.filter((l) => l.term <= t).length;
@@ -32,7 +33,6 @@ export function ProgressSummary({ title, progress: p, lessons, doneIds, week }: 
     <Card i={3} style={{ flex: 1 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 }}>
         <View>
-          <AppText variant="small">{title}</AppText>
           <AppText
             weight="extrabold"
             color={colors.text}
@@ -66,11 +66,23 @@ export function ProgressSummary({ title, progress: p, lessons, doneIds, week }: 
               ? `Vous avez ${st.gap} leçon${st.gap > 1 ? 's' : ''} d’avance.`
               : 'Vous êtes dans les temps.'}
         </AppText>
-        <AppText style={{ marginTop: 4 }}>
-          {left > 0
-            ? `Il reste ${left} leçon${left > 1 ? 's' : ''} pour atteindre l’objectif du trimestre ${term} (${termGoal}) en ${weeksLeft} semaine${weeksLeft > 1 ? 's' : ''}. ${termDone < termGoal - weeksLeft * 2 ? 'Prévoyez des séances de rattrapage.' : 'Le rythme actuel suffit.'}`
-            : `Objectif du trimestre ${term} atteint (${termGoal} leçons).`}
-        </AppText>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: more }}
+          onPress={() => setMore(!more)}
+          style={{ marginTop: 4, minHeight: 28, justifyContent: 'center' }}
+        >
+          <AppText weight="semibold" color={colors.muted} style={{ fontSize: 12.5 }}>
+            {more ? 'Masquer' : 'Voir le détail'}
+          </AppText>
+        </Pressable>
+        {more ? (
+          <AppText style={{ marginTop: 2 }}>
+            {left > 0
+              ? `Il reste ${left} leçon${left > 1 ? 's' : ''} pour atteindre l’objectif du trimestre ${term} (${termGoal}) en ${weeksLeft} semaine${weeksLeft > 1 ? 's' : ''}. ${termDone < termGoal - weeksLeft * 2 ? 'Prévoyez des séances de rattrapage.' : 'Le rythme actuel suffit.'}`
+              : `Objectif du trimestre ${term} atteint (${termGoal} leçons).`}
+          </AppText>
+        ) : null}
       </View>
     </Card>
   );

@@ -22,7 +22,7 @@ export function SexCard({
   const a = summarize(classes.map((c) => c.results[sequence]).filter((r) => r !== undefined));
   return (
     <Card i={i} style={{ flex: 1 }}>
-      <SectionTitle title="Garçons et filles" sub={`Séquence ${sequence} · élèves ayant 10/20 ou plus`} />
+      <SectionTitle title="Garçons et filles" />
       <SplitBar boys={boys} girls={girls} />
       <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginTop: 20 }}>
         <Donut

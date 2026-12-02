@@ -18,7 +18,6 @@ export function WeakClasses({ classes, sequence: s }: { classes: ClassOverview[]
     <Card i={6} style={{ flex: 1 }}>
       <SectionTitle
         title="Classes en difficulté"
-        sub={`Taux de réussite sous 30 % · Séq. ${s}`}
         right={
           <Pressable
             accessibilityRole="link"
@@ -53,7 +52,7 @@ export function WeakClasses({ classes, sequence: s }: { classes: ClassOverview[]
             </View>
             {d !== null ? (
               <AppText variant="small" weight="bold" color={colors.muted}>
-                {`${d >= 0 ? '+' : '−'}${Math.abs(d)} pts vs Séq. ${s - 1}`}
+                {`${d >= 0 ? '+' : '−'}${Math.abs(d)} pts`}
               </AppText>
             ) : null}
             <Badge label={`${r!.rate} %`} tone="red" />

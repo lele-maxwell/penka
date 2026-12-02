@@ -21,7 +21,7 @@ export function HodKpis({ classes, sequence: s }: { classes: ClassOverview[]; se
       <StatCard
         i={1}
         icon="target"
-        label={`Taux de réussite (Séq. ${s})`}
+        label="Taux de réussite"
         value={a.classes ? a.rate : '—'}
         unit={a.classes ? '%' : undefined}
         hint={
@@ -36,7 +36,7 @@ export function HodKpis({ classes, sequence: s }: { classes: ClassOverview[]; se
       <StatCard
         i={2}
         icon="route"
-        label="Couverture des programmes"
+        label="Couverture"
         value={cov.rate}
         unit="%"
         hint={`${cov.done} / ${cov.expected} leçons prévues à ce jour`}
@@ -61,7 +61,7 @@ export function HodKpis({ classes, sequence: s }: { classes: ClassOverview[]; se
       <StatCard
         i={4}
         icon="edit"
-        label={`Saisies séquence ${s}`}
+        label="Résultats saisis"
         value={entered}
         unit={`/ ${classes.length}`}
         hint={missing ? `${missing} en attente` : 'Complet'}

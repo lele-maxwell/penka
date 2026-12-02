@@ -32,10 +32,7 @@ export function ProgressTab({ classes, week }: { classes: ClassOverview[]; week:
       />
       {view === 'classes' ? (
         <Card i={3}>
-          <SectionTitle
-            title="Leçons faites et attendues"
-            sub={`Semaine ${week} · trait foncé = position attendue aujourd’hui selon la fiche`}
-          />
+          <SectionTitle title="Leçons faites et attendues" />
           {classes.map((c) => {
             const p = c.progress;
             const bar = <ProgressBar value={p.donePct} marker={p.expectedPct} />;

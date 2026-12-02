@@ -23,7 +23,6 @@ export function Evolution({
     <Card i={i} style={{ flex: 1 }}>
       <SectionTitle
         title={title}
-        sub={sub}
         right={
           <Legend
             items={[

@@ -33,11 +33,7 @@ export function AnalysesScreen() {
   return (
     <Screen
       title="Analyses et statistiques"
-      sub={
-        o && p
-          ? `Département ${o.department.subjectName} · ${o.classes.length} classes · ${p.boys + p.girls} élèves`
-          : undefined
-      }
+      details={o && p ? `${o.classes.length} classes · ${p.boys + p.girls} élèves` : undefined}
       actions={
         <Tabs<Vue>
           tabs={[

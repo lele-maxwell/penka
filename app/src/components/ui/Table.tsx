@@ -1,7 +1,8 @@
 // Simple data table: grey header row, hover on rows, numbers lined up. Scrolls sideways on phones.
-import type { ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { Pressable, View } from 'react-native';
 
+import { Icon } from '@/components/icons/Icon';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors, ds } from '@/theme';
 
@@ -80,20 +81,73 @@ export function Table({ head, rows, flex, align, minWidth }: Props) {
       ))}
     </View>
   );
-  if (!isPhone || !mw) return body;
+  if (!isPhone || head.length <= 3) return body;
+  // Phones: no sideways scrolling. Each row shows its first and last cell; tap it for the rest.
   return (
     <View>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={{ marginHorizontal: -16 }}
-        contentContainerStyle={{ paddingHorizontal: 16, minWidth: '100%' }}
-      >
-        {body}
-      </ScrollView>
-      <AppText variant="small" align="right" style={{ fontSize: 11.5, marginTop: 8 }}>
-        Faites glisser le tableau →
+      {rows.map((r, ri) => (
+        <PhoneRow key={ri} head={head} row={r} first={ri === 0} />
+      ))}
+    </View>
+  );
+}
+
+function PhoneRow({ head, row, first }: { head: string[]; row: Cell[]; first: boolean }) {
+  const [open, setOpen] = useState(false);
+  const show = (v: Cell) =>
+    typeof v === 'string' || typeof v === 'number' ? (
+      <AppText mono={typeof v === 'number'} color={colors.text} style={{ fontSize: 13 }}>
+        {v}
       </AppText>
+    ) : (
+      v
+    );
+  const last = row.length - 1;
+  return (
+    <View style={{ borderTopWidth: first ? 0 : 1, borderColor: '#EDF1F6' }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        onPress={() => setOpen(!open)}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 4 }}
+      >
+        <View style={{ flex: 1, minWidth: 0 }}>
+          {typeof row[0] === 'string' || typeof row[0] === 'number' ? (
+            <AppText weight="semibold" color={colors.text} numberOfLines={1}>
+              {row[0]}
+            </AppText>
+          ) : (
+            row[0]
+          )}
+        </View>
+        {show(row[last])}
+        <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
+          <Icon name="chevronDown" size={14} color={colors.muted} />
+        </View>
+      </Pressable>
+      {open ? (
+        <View
+          style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 4, paddingBottom: 12 }}
+        >
+          {row.slice(1, last).map((v, i) => (
+            <View
+              key={i}
+              style={{
+                flexBasis: '30%',
+                flexGrow: 1,
+                backgroundColor: colors.background,
+                borderRadius: 8,
+                padding: 8,
+              }}
+            >
+              <AppText variant="small" style={{ fontSize: 11 }}>
+                {head[i + 1]}
+              </AppText>
+              {show(v)}
+            </View>
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }

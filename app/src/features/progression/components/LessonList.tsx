@@ -30,9 +30,6 @@ export function LessonList({ lessons, doneIds, expected, level, onToggle, busy }
           gap: 8,
         }}
       >
-        <AppText variant="small">
-          Cochez une leçon après l’avoir faite. Le statut se met à jour aussitôt.
-        </AppText>
         {next ? (
           <Badge label={`Prochaine : leçon ${next.order}`} />
         ) : (
@@ -119,12 +116,6 @@ export function LessonList({ lessons, doneIds, expected, level, onToggle, busy }
           </View>
         );
       })}
-      <View style={{ padding: 14, borderTopWidth: 1, borderColor: '#EEF2F7' }}>
-        <AppText
-          variant="small"
-          align="center"
-        >{`Fiche de progression harmonisée nationale · ${level} · ${lessons.length} leçons`}</AppText>
-      </View>
     </Card>
   );
 }

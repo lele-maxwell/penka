@@ -184,10 +184,7 @@ export function TeachersTab({ classes, members, sequence: s }: Props) {
       <Row>
         <Col grow={2} min={420}>
           <Card i={4}>
-            <SectionTitle
-              title={`Classes de ${t.fullName}`}
-              sub="Progression par rapport à l’attendu (trait foncé = attendu aujourd’hui)"
-            />
+            <SectionTitle title={`Classes de ${t.fullName}`} />
             {cur.own.map((c) => {
               const p = c.progress;
               return (
@@ -226,10 +223,7 @@ export function TeachersTab({ classes, members, sequence: s }: Props) {
         </Col>
         <Col min={300}>
           <Card i={5} style={{ flex: 1 }}>
-            <SectionTitle
-              title="Synthèse"
-              sub={`${t.grade} · ${cur.own.length} classe${cur.own.length > 1 ? 's' : ''}`}
-            />
+            <SectionTitle title="Synthèse" />
             <View
               style={{
                 flexDirection: 'row',

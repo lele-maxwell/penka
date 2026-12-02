@@ -43,10 +43,7 @@ export function ResultsTab({ classes, sequence: s }: { classes: ClassOverview[];
       </View>
       {view === 'carte' ? (
         <Card i={3}>
-          <SectionTitle
-            title="Carte des résultats"
-            sub="Taux de réussite par classe et par séquence. Une baisse ou une remontée se voit d’un coup d’œil."
-          />
+          <SectionTitle title="Carte des résultats" />
           <Heatmap
             rows={list.map((c) => ({ key: c.cls.id, label: c.cls.name, sub: c.teacher?.fullName }))}
             cols={SEQUENCES.map((n) => `Séq. ${n}`)}
@@ -56,7 +53,7 @@ export function ResultsTab({ classes, sequence: s }: { classes: ClassOverview[];
       ) : null}
       {view === 'classement' ? (
         <Card i={3}>
-          <SectionTitle title={`Classement des classes · Séquence ${s}`} sub="Du plus faible au plus élevé" />
+          <SectionTitle title={`Classement des classes · Séquence ${s}`} />
           <HBars
             items={[...list]
               .sort((a, b) => (rateOf(a.results[s])?.rate ?? -1) - (rateOf(b.results[s])?.rate ?? -1))
@@ -93,7 +90,6 @@ function GenderView({ list, s }: { list: ClassOverview[]; s: number }) {
         <Card i={3}>
           <SectionTitle
             title="Taux de réussite filles et garçons par niveau"
-            sub={`Séquence ${s}`}
             right={
               <Legend
                 items={[
@@ -123,7 +119,7 @@ function GenderView({ list, s }: { list: ClassOverview[]; s: number }) {
       </Col>
       <Col min={300}>
         <Card i={4} style={{ flex: 1 }}>
-          <SectionTitle title="Plus grands écarts" sub="Différence filles − garçons, en points" />
+          <SectionTitle title="Plus grands écarts" />
           {gaps.map(({ c, r }) => {
             const d = r!.rateGirls - r!.rateBoys;
             return (
@@ -205,9 +201,6 @@ function CeTable({ list, s }: { list: ClassOverview[]; s: number }) {
           ],
         ]}
       />
-      <AppText variant="small" style={{ padding: 12 }}>
-        Les synthèses sont des sommes ; les taux sont recalculés à partir des sommes, jamais moyennés.
-      </AppText>
     </Card>
   );
 }

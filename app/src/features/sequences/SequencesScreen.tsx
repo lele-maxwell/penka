@@ -28,7 +28,6 @@ export function SequencesScreen() {
   return (
     <Screen
       title="Résultats"
-      sub="Effectifs par classe uniquement. Aucun nom ni note d’élève."
       actions={
         <Tabs<Mode>
           tabs={[
@@ -69,11 +68,11 @@ export function SequencesScreen() {
                 <>
                   {closed ? (
                     <InfoCard tone="amber" icon="lock">
-                      {`Séquence ${seq} clôturée par le chef de département. Les résultats sont en lecture seule. Demandez-lui de la rouvrir pour corriger un chiffre.`}
+                      {`Séquence ${seq} clôturée : lecture seule.`}
                     </InfoCard>
                   ) : null}
                   <InfoCard tone="blue" icon="shield">
-                    {`Séquence ${seq} · Saisissez 4 nombres par classe. Les totaux, les taux et les synthèses sont calculés par Penka. Les incohérences sont signalées avant l’envoi.`}
+                    {'4 nombres par classe. Penka calcule les taux.'}
                   </InfoCard>
                   <Row>
                     {ov.classes.map((c, k) => (

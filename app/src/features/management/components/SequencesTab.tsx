@@ -17,10 +17,7 @@ export function SequencesTab({ periods, current }: { periods: SequencePeriod[]; 
   const toast = useToast();
   return (
     <Card i={3}>
-      <SectionTitle
-        title="Clôture des séquences"
-        sub="Une séquence clôturée n’accepte plus de modification des enseignants. Les changements envoyés en retard sont refusés."
-      />
+      <SectionTitle title="Clôture des séquences" />
       {action.error ? <Notice tone="error">{action.error}</Notice> : null}
       <Row gap={10}>
         {periods.map((p) => {
