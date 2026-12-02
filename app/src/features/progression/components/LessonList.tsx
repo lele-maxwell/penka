@@ -1,67 +1,98 @@
-// The class's national fiche, term by term. Each lesson can be ticked when it has been taught.
-import { View } from 'react-native';
+// The class's national fiche: one row per lesson, a square to tick it, "En retard" when it should be done.
+import { Pressable, View, type PressableStateCallbackType } from 'react-native';
 
 import type { NationalLesson } from '@/api';
-import { AppText, Card, Checkbox } from '@/components/ui';
+import { Icon } from '@/components/icons/Icon';
+import { AppText, Badge, Card } from '@/components/ui';
 import { colors } from '@/theme';
 
 type Props = {
   lessons: NationalLesson[];
   doneIds: Set<string>;
   expected: number;
+  level: string;
   onToggle: (lessonId: string, done: boolean) => void;
   busy?: boolean;
 };
+type State = PressableStateCallbackType & { hovered?: boolean };
 
-export function LessonList({ lessons, doneIds, expected, onToggle, busy }: Props) {
+export function LessonList({ lessons, doneIds, expected, level, onToggle, busy }: Props) {
+  const next = lessons.find((l) => !doneIds.has(l.id));
   return (
-    <View style={{ gap: 16 }}>
+    <Card i={5} pad={0}>
+      <View style={{ padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+        <AppText variant="small">Cochez une leçon après l’avoir faite. Le statut se met à jour aussitôt.</AppText>
+        {next ? <Badge label={`Prochaine : leçon ${next.order}`} /> : <Badge label="Fiche terminée" tone="green" />}
+      </View>
       {([1, 2, 3] as const).map((term) => {
         const list = lessons.filter((l) => l.term === term);
         if (!list.length) return null;
         const done = list.filter((l) => doneIds.has(l.id)).length;
         return (
-          <Card key={term} pad={16}>
-            <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 6 }}>
-              <AppText
-                variant="h3"
-                style={{ flex: 1 }}
-                accessibilityRole="header"
-              >{`Trimestre ${term}`}</AppText>
-              <AppText variant="small">{`${done} / ${list.length}`}</AppText>
+          <View key={term}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 8, backgroundColor: colors.tableHead, borderTopWidth: 1, borderColor: '#EEF2F7' }}>
+              <AppText variant="label" style={{ flex: 1 }} accessibilityRole="header">{`Trimestre ${term}`}</AppText>
+              <AppText mono variant="small">{`${done} / ${list.length}`}</AppText>
             </View>
-            {list.map((l) => (
-              <View
-                key={l.id}
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 8,
-                  borderTopWidth: 1,
-                  borderColor: colors.border,
-                }}
-              >
-                <AppText
-                  variant="small"
-                  style={{ width: 26 }}
-                  color={l.order <= expected ? colors.navy : colors.muted}
-                  weight="bold"
+            {list.map((l) => {
+              const isDone = doneIds.has(l.id);
+              const due = !isDone && l.order <= expected;
+              const integ = /intégration/i.test(l.title);
+              return (
+                <Pressable
+                  key={l.id}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: isDone, disabled: busy }}
+                  accessibilityLabel={l.title}
+                  disabled={busy}
+                  onPress={() => onToggle(l.id, !isDone)}
+                  style={({ hovered }: State) => ({
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 12,
+                    paddingHorizontal: 16,
+                    paddingVertical: 12,
+                    minHeight: 52,
+                    borderTopWidth: 1,
+                    borderColor: '#EEF2F7',
+                    backgroundColor: hovered ? '#F8FAFD' : 'transparent',
+                  })}
                 >
-                  {l.order}
-                </AppText>
-                <View style={{ flex: 1 }}>
-                  <Checkbox
-                    label={l.title}
-                    checked={doneIds.has(l.id)}
-                    disabled={busy}
-                    onChange={(v) => onToggle(l.id, v)}
-                  />
-                </View>
-              </View>
-            ))}
-          </Card>
+                  <View
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: 7,
+                      borderWidth: 2,
+                      borderColor: isDone ? colors.navy : due ? colors.red : colors.border,
+                      backgroundColor: isDone ? colors.navy : colors.white,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    {isDone ? <Icon name="check" size={15} color={colors.white} /> : null}
+                  </View>
+                  <AppText mono weight="bold" color={colors.muted} style={{ width: 24, fontSize: 13 }}>
+                    {l.order}
+                  </AppText>
+                  <AppText
+                    weight={integ ? 'bold' : 'medium'}
+                    color={isDone ? colors.muted : colors.text}
+                    style={{ flex: 1, fontSize: 14, lineHeight: 19 }}
+                    numberOfLines={3}
+                  >
+                    {l.title}
+                  </AppText>
+                  {due ? <Badge label="En retard" tone="red" /> : null}
+                </Pressable>
+              );
+            })}
+          </View>
         );
       })}
-    </View>
+      <View style={{ padding: 14, borderTopWidth: 1, borderColor: '#EEF2F7' }}>
+        <AppText variant="small" align="center">{`Fiche de progression harmonisée nationale · ${level} · ${lessons.length} leçons`}</AppText>
+      </View>
+    </Card>
   );
 }

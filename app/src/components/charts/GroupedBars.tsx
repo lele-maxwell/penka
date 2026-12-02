@@ -1,93 +1,146 @@
-// Bars side by side per category (e.g. boys / girls / total for each class). Values are percentages.
-import { ScrollView, View } from 'react-native';
-import Svg, { G, Line, Rect, Text as SvgText } from 'react-native-svg';
+// Bars side by side per category (boys / girls / total for each class). Values are percentages; null = not entered.
+// Bars are plain Views so the web build can grow them from the baseline; hover (or tap) shows the value.
+import { useState } from 'react';
+import { Pressable, View } from 'react-native';
 
-import { colors, fontFamily } from '@/theme';
+import { AppText } from '@/components/ui/AppText';
+import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { anim, colors, ds } from '@/theme';
 
-import { Legend } from './Legend';
 import type { Series } from './types';
-import { useChartWidth } from './useChartWidth';
 
-type Props = { categories: string[]; series: Series[]; height?: number; threshold?: number; label: string };
+type Props = {
+  categories: string[];
+  series: Series[];
+  height?: number;
+  max?: number;
+  unit?: string;
+  /** Dashed red line, e.g. { value: 30, label: 'Seuil 30 %' }. A number gives the default label. */
+  threshold?: number | { value: number; label: string };
+  label: string;
+};
 
-const LEFT = 30;
-const BOTTOM = 34;
+const TICKS = [0, 25, 50, 75, 100];
 
-export function GroupedBars({ categories, series, height = 220, threshold, label }: Props) {
-  const [width, onLayout] = useChartWidth();
-  const groupW = Math.max(36, series.length * 14 + 14);
-  const chartW = Math.max(width, LEFT + categories.length * groupW + 8);
-  const plotH = height - BOTTOM - 8;
-  const step = (chartW - LEFT - 8) / Math.max(categories.length, 1);
-  const barW = Math.min(18, (step - 10) / series.length);
-  const y = (v: number) => 8 + plotH - (Math.max(0, Math.min(100, v)) / 100) * plotH;
-
+export function GroupedBars({ categories, series, height = 240, max = 100, unit = '%', threshold, label }: Props) {
+  const [hover, setHover] = useState<string | null>(null);
+  const { isPhone: narrow } = useBreakpoint();
+  const plotH = height - 30;
+  const barW = narrow ? (series.length >= 3 ? 7 : 10) : series.length >= 3 ? 12 : 16;
+  const th = typeof threshold === 'number' ? { value: threshold, label: `Seuil ${threshold} %` } : threshold;
   return (
-    <View style={{ gap: 10 }} onLayout={onLayout} accessibilityLabel={label}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <Svg width={chartW} height={height}>
-          {[0, 25, 50, 75, 100].map((t) => (
-            <Line key={t} x1={LEFT} x2={chartW} y1={y(t)} y2={y(t)} stroke={colors.border} strokeWidth={1} />
+    <View accessibilityLabel={label} style={{ height, flexDirection: 'row' }}>
+      <View style={{ width: 30, height: plotH, justifyContent: 'space-between' }}>
+        {[...TICKS].reverse().map((t) => (
+          <AppText key={t} mono color={colors.muted} style={{ fontSize: 10, lineHeight: 12, textAlign: 'right', paddingRight: 6, marginTop: -6 }}>
+            {Math.round((t * max) / 100)}
+          </AppText>
+        ))}
+      </View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <View style={{ height: plotH }}>
+          {TICKS.map((t) => (
+            <View key={t} style={{ position: 'absolute', left: 0, right: 0, bottom: `${t}%`, height: 1, backgroundColor: t === 0 ? '#CBD4E1' : '#EEF2F7' }} />
           ))}
-          {[0, 50, 100].map((t) => (
-            <SvgText
-              key={t}
-              x={LEFT - 6}
-              y={y(t) + 4}
-              fontSize={10}
-              fill={colors.muted}
-              textAnchor="end"
-              fontFamily={fontFamily.medium}
+          {th ? (
+            <View
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: `${(th.value / max) * 100}%`,
+                borderTopWidth: 1.5,
+                borderStyle: 'dashed',
+                borderColor: colors.red,
+                zIndex: 3,
+              }}
             >
-              {`${t}`}
-            </SvgText>
-          ))}
-          {threshold !== undefined ? (
-            <Line
-              x1={LEFT}
-              x2={chartW}
-              y1={y(threshold)}
-              y2={y(threshold)}
-              stroke={colors.navy}
-              strokeDasharray="4 4"
-              strokeWidth={1}
-            />
+              <View
+                style={{
+                  position: 'absolute',
+                  right: 0,
+                  top: -11,
+                  backgroundColor: colors.white,
+                  borderWidth: 1,
+                  borderColor: '#E9C9C4',
+                  borderRadius: 5,
+                  paddingHorizontal: 5,
+                  paddingVertical: 1,
+                }}
+              >
+                <AppText weight="bold" color={colors.red} style={{ fontSize: 10, lineHeight: 13 }}>
+                  {th.label}
+                </AppText>
+              </View>
+            </View>
           ) : null}
-          {categories.map((cat, i) => {
-            const x0 = LEFT + i * step + (step - barW * series.length) / 2;
-            return (
-              <G key={cat}>
-                {series.map((s, j) => {
-                  const v = s.values[i];
-                  if (v === null || v === undefined) return null;
+          <View style={{ flexDirection: 'row', height: '100%', alignItems: 'flex-end' }}>
+            {categories.map((cat, ci) => (
+              <View
+                key={cat + ci}
+                style={{ flex: 1, minWidth: 0, height: '100%', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: narrow ? 2 : 3 }}
+              >
+                {series.map((s, si) => {
+                  const v = s.values[ci];
+                  const key = `${ci}-${si}`;
+                  if (v === null || v === undefined) {
+                    return (
+                      <View key={si} style={{ width: barW, height: '100%', justifyContent: 'flex-end' }}>
+                        <View style={{ height: 2, backgroundColor: colors.border }} />
+                      </View>
+                    );
+                  }
                   return (
-                    <Rect
-                      key={s.label}
-                      x={x0 + j * barW}
-                      y={y(v)}
-                      width={barW - 2}
-                      height={y(0) - y(v)}
-                      rx={3}
-                      fill={s.color}
-                    />
+                    <Pressable
+                      key={si}
+                      accessibilityLabel={`${cat}, ${s.label} : ${v}${unit}`}
+                      onHoverIn={() => setHover(key)}
+                      onHoverOut={() => setHover(null)}
+                      onPress={() => setHover(hover === key ? null : key)}
+                      style={{ width: barW, height: `${Math.max(0.8, (v / max) * 100)}%` }}
+                    >
+                      <View
+                        {...ds({ a: 'bar', d: String(Math.min(10, ci + 1)), barHover: '1' })}
+                        style={{
+                          flex: 1,
+                          backgroundColor: s.color,
+                          borderTopLeftRadius: 4,
+                          borderTopRightRadius: 4,
+                          opacity: hover && hover !== key ? 0.45 : 1,
+                        }}
+                      />
+                      {hover === key ? (
+                        <View
+                          {...anim('pop')}
+                          style={{ position: 'absolute', bottom: '100%', left: -60, width: barW + 120, alignItems: 'center', marginBottom: 6, zIndex: 10 }}
+                        >
+                          <View style={{ backgroundColor: colors.navy, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 6 }}>
+                            <AppText weight="semibold" color="#9FB3D1" style={{ fontSize: 10, lineHeight: 13 }}>{`${cat} · ${s.label}`}</AppText>
+                            <AppText mono weight="bold" color={colors.white} style={{ fontSize: 13, lineHeight: 17 }}>{`${v}${unit}`}</AppText>
+                          </View>
+                        </View>
+                      ) : null}
+                    </Pressable>
                   );
                 })}
-                <SvgText
-                  x={LEFT + i * step + step / 2}
-                  y={height - 14}
-                  fontSize={10.5}
-                  fill={colors.textSoft}
-                  textAnchor="middle"
-                  fontFamily={fontFamily.semibold}
-                >
-                  {cat.length > 12 ? cat.slice(0, 11) + '…' : cat}
-                </SvgText>
-              </G>
-            );
-          })}
-        </Svg>
-      </ScrollView>
-      <Legend items={series} />
+              </View>
+            ))}
+          </View>
+        </View>
+        <View style={{ flexDirection: 'row', marginTop: 8 }}>
+          {categories.map((cat, ci) => (
+            <AppText
+              key={cat + ci}
+              numberOfLines={1}
+              weight="medium"
+              color={colors.textSoft}
+              style={{ flex: 1, minWidth: 0, textAlign: 'center', fontSize: narrow ? 9.5 : 11 }}
+            >
+              {cat}
+            </AppText>
+          ))}
+        </View>
+      </View>
     </View>
   );
 }
