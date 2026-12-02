@@ -1,5 +1,1 @@
-import { NextStepScreen } from '@/features/shell/NextStepScreen';
-
-export default function Page() {
-  return <NextStepScreen title="Tableau de bord du département" />;
-}
+export { HodDashboardScreen as default } from '@/features/hod/HodDashboardScreen';

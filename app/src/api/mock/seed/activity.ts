@@ -1,5 +1,7 @@
 // Demo activity: lessons ticked and séquence results, made up with repeatable random numbers.
 import type { Department, LessonProgress, NationalLesson, SchoolClass, SequenceResult } from '../../types';
+import { expectedLessons } from '@/domain/progress';
+
 import { between, seededRandom } from '../random';
 
 const WEEK_MS = 7 * 24 * 3600 * 1000;
@@ -13,9 +15,8 @@ export function buildProgress(
   return classes.flatMap((cls) => {
     const rnd = seededRandom(cls.id);
     const list = lessons.filter((l) => l.level === cls.level).sort((a, b) => a.order - b.order);
-    const termOne = list.filter((l) => l.term === 1).length;
-    const expected = Math.round((termOne * Math.min(weeksDone, 11)) / 11);
-    const done = Math.max(0, Math.min(list.length, expected + between(rnd, -5, 2)));
+    const expected = expectedLessons(list, weeksDone);
+    const done = Math.max(0, Math.min(list.length, expected + between(rnd, -4, 2)));
     return list.slice(0, done).map((l, i) => ({
       classId: cls.id,
       lessonId: l.id,
