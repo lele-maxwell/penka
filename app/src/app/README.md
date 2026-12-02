@@ -9,3 +9,11 @@ Folders in brackets, like `(espace)`, group screens without changing the address
 | ---------------- | ------------------- | ------------------ |
 | `index.tsx`      | `/`                 | Welcome page       |
 | `+not-found.tsx` | any unknown address | "Page introuvable" |
+| `connexion.tsx` | `/connexion` | Sign in |
+| `inscription.tsx` | `/inscription` | HOD sign-up (3 steps) |
+| `invitation/[code].tsx` | `/invitation/<code>` | A teacher accepts an invitation |
+| `departements.tsx` | `/departements` | Pick or create a department |
+| `(espace)/_layout.tsx` | – | Signed-in space: checks sign-in and department, shows the sidebar |
+| `(espace)/enseignant/*` | `/enseignant/...` | Teacher pages (HODs can open them too) |
+| `(espace)/hod/_layout.tsx` | – | Sends teachers back to `/enseignant` |
+| `(espace)/hod/*` | `/hod/...` | HOD pages |

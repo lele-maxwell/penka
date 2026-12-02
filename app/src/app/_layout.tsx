@@ -12,6 +12,8 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@/components/feedback/Toast';
+import { SessionProvider } from '@/features/auth/SessionProvider';
+import { DepartmentProvider } from '@/features/departments/DepartmentProvider';
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -25,9 +27,13 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <ToastProvider>
-        <Slot />
-      </ToastProvider>
+      <SessionProvider>
+        <DepartmentProvider>
+          <ToastProvider>
+            <Slot />
+          </ToastProvider>
+        </DepartmentProvider>
+      </SessionProvider>
       <StatusBar style="light" />
     </SafeAreaProvider>
   );
