@@ -96,3 +96,17 @@ test('an invited teacher activates their access with the link', async () => {
   expect(mine[0].role).toBe('teacher');
   await expect(api.auth.getInvitation('DEMO-KAMGA')).rejects.toMatchObject({ code: 'not_found' });
 });
+
+test('the HOD cannot remove a teacher who still has classes', async () => {
+  await signIn('hod@penka.demo');
+  await expect(api.members.remove('d-collines', 'm-fotso')).rejects.toThrow(
+    'Cet enseignant a encore des classes',
+  );
+});
+
+test('closing a séquence moves the current séquence forward', async () => {
+  await signIn('hod@penka.demo');
+  await api.sequences.setClosed('d-collines', 2, true);
+  const mine = await api.departments.listMine();
+  expect(mine.find((d) => d.department.id === 'd-collines')?.department.currentSequence).toBe(3);
+});

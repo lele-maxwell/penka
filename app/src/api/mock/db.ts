@@ -15,7 +15,7 @@ import type {
 
 import { storage } from '../storage';
 
-import { buildSeed } from './seed';
+import { buildSeed, DB_VERSION } from './seed';
 
 export type DbUser = User & { password: string };
 export type DbMember = Member & { departmentId: string };
@@ -35,7 +35,6 @@ export type Db = {
   periods: DbPeriod[];
 };
 
-export const DB_VERSION = 1;
 const KEY = 'penka.mockdb';
 
 function load(): Db {

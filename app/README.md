@@ -1,7 +1,7 @@
 # app/ – the Penka application
 
 Expo + React Native + TypeScript. Shipped first as a PWA (installable website) for phones and computers. A native Android app through Expo EAS only if needed (see docs/architecture/decisions/0003-pwa-first.md).
-Screens are described in `docs/features/app-first-version.md`. Until the backend exists the app runs on a mock API with fake data.
+Screens are described in `docs/features/app-first-version.md`. Until the backend exists the app runs on a mock API with invented demo data (see `src/api/README.md` for the demo accounts).
 
 ## Commands
 

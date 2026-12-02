@@ -32,9 +32,9 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [ ] Sync between app and server
 
 ## Phase 3 – HOD and reports
-- [ ] HOD dashboard
-- [ ] "Analyses et statistiques" tab
-- [ ] Generated Rapport du Conseil d'Enseignement
+- [x] HOD dashboard (app, on the mock API; server part comes with the backend)
+- [x] "Analyses et statistiques" tab (app, on the mock API; server part comes with the backend)
+- [x] Generated Rapport du Conseil d'Enseignement (app, on the mock API; server part comes with the backend)
 
 ## Phase 4 – Release
 - [x] Docker images for app and API, and a docker-compose.yml (decision 0004)
