@@ -9,6 +9,9 @@ features/<name>/
 └── hooks/             data access for this feature (they call src/api/, never the screen)
 ```
 
-| Feature    | What it does                        |
-| ---------- | ----------------------------------- |
-| `landing/` | Welcome page and "page introuvable" |
+| Feature        | What it does                                                           |
+| -------------- | ---------------------------------------------------------------------- |
+| `landing/`     | Welcome page and "page introuvable"                                    |
+| `auth/`        | Sign in, HOD sign-up, invitation, who is signed in (`SessionProvider`) |
+| `departments/` | The person's departments, the active one, the switcher                 |
+| `shell/`       | The signed-in frame: guards, menu per role                             |

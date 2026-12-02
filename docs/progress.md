@@ -25,6 +25,7 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 - [ ] Teacher: enter class counts per séquence
 
 ## Phase 2 – Server and sync
+- [x] App: sign-in, HOD sign-up, invitations and department switcher on a mock API (`app/src/api/mock/`)
 - [ ] Set up the Rust backend in `backend/`
 - [ ] Create the Supabase project; HOD sign-up, department creation, teacher invitations
 - [ ] Load national fiches (SVTEEHB first)
