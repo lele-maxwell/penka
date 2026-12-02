@@ -33,14 +33,14 @@ type Props = {
 const look: Record<Kind, { bg: string; fg: string; border: string; hover: string }> = {
   primary: { bg: colors.navy, fg: colors.white, border: colors.navy, hover: '#22355C' },
   accent: { bg: colors.accent, fg: colors.white, border: colors.accent, hover: '#2C4778' },
-  secondary: { bg: colors.white, fg: colors.navy, border: colors.border, hover: '#F4F7FB' },
-  outline: { bg: colors.white, fg: colors.navy, border: colors.border, hover: '#F4F7FB' },
+  secondary: { bg: colors.white, fg: colors.navy, border: colors.navy, hover: colors.light },
+  outline: { bg: colors.white, fg: colors.navy, border: colors.navy, hover: colors.light },
   white: { bg: colors.white, fg: colors.navy, border: colors.white, hover: '#F1F4FA' },
   ghost: { bg: 'transparent', fg: colors.navy, border: 'transparent', hover: colors.light },
   danger: { bg: colors.white, fg: colors.red, border: colors.redBg, hover: colors.redBg },
 };
 
-type State = PressableStateCallbackType & { hovered?: boolean };
+type State = PressableStateCallbackType & { hovered?: boolean; focused?: boolean };
 
 export function Button({
   label,
@@ -68,11 +68,11 @@ export function Button({
       accessibilityState={{ disabled: !!off, busy: !!loading }}
       disabled={!!off}
       onPress={onPress}
-      style={({ hovered }: State) => [
+      style={({ hovered, focused }: State) => [
         {
           paddingHorizontal: small ? 12 : big ? 22 : 18,
           paddingVertical: small ? 8 : big ? 14 : 12,
-          minHeight: isPhone ? (small ? 38 : 44) : undefined,
+          minHeight: isPhone ? 44 : small ? 36 : 44,
           borderRadius: radius.pill,
           borderWidth: 1,
           justifyContent: 'center',
@@ -83,6 +83,8 @@ export function Button({
           opacity: off ? 0.55 : 1,
         },
         solid ? shadows.button : null,
+        // Keyboard focus: a steel-blue ring around the button.
+        focused ? { borderColor: colors.accent, borderWidth: 2 } : null,
         style,
       ]}
     >

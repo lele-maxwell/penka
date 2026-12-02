@@ -12,6 +12,7 @@ import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors, ds } from '@/theme';
 
 import { BottomTabs, moreItems } from './BottomTabs';
+import { DeptSelector } from './DeptSelector';
 import { DesktopTopBar } from './DesktopTopBar';
 import { MobileTopBar } from './MobileTopBar';
 import { Popover } from './Popover';
@@ -22,14 +23,12 @@ type Props = {
   sections: NavSection[];
   user: ShellUser;
   onSignOut: () => void;
-  /** Department line under the page title, e.g. "SVTEEHB · Lycée de …". */
-  subtitle: string;
-  /** "2 départements" when the person has several. */
-  countLabel?: string;
+  /** The department in use and its school, shown in the selector. */
+  department: { name: string; school: string };
+  /** True when the person has several departments (the selector shows ▾). */
+  canSwitch: boolean;
   /** Content of the department menu. `close` hides it. */
   menu: (close: () => void) => ReactNode;
-  /** Pills on the right of the computer top bar. */
-  status?: ReactNode;
   /** Small card at the bottom of the sidebar. */
   sidebarFooter?: ReactNode;
   /** Extra lines in the phone account panel (above "Se déconnecter"). */
@@ -53,8 +52,6 @@ export function AppShell(p: Props) {
 
   const items = p.sections.flatMap((s) => s.items);
   const isActive = (h: string) => isActivePath(pathname, h);
-  const current = items.find((it) => isActive(it.href));
-  const title = current?.label ?? 'Penka';
   const close = () => setOpen(null);
   const go = (href: string) => {
     close();
@@ -76,15 +73,19 @@ export function AppShell(p: Props) {
         />
         <View style={{ flex: 1 }}>
           <DesktopTopBar
-            title={title}
-            subtitle={p.subtitle}
-            countLabel={p.countLabel}
-            onSubtitle={() => setOpen(open === 'dept' ? null : 'dept')}
-            right={p.status}
+            selector={
+              <DeptSelector
+                department={p.department.name}
+                school={p.department.school}
+                canSwitch={p.canSwitch}
+                open={open === 'dept'}
+                onPress={() => setOpen(open === 'dept' ? null : 'dept')}
+              />
+            }
           />
           <View style={{ flex: 1 }}>{p.children}</View>
           {open === 'dept' ? (
-            <Popover onClose={close} style={{ top: 56, left: 24, width: 340 }}>
+            <Popover onClose={close} style={{ top: 58, left: 24, width: 360 }}>
               {p.menu(close)}
             </Popover>
           ) : null}
@@ -96,10 +97,11 @@ export function AppShell(p: Props) {
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.navy }}>
       <MobileTopBar
-        title={current?.short && title.length > 26 ? current.short : title}
-        subtitle={p.subtitle}
+        department={p.department.name}
+        school={p.department.school}
+        canSwitch={p.canSwitch}
         userName={p.user.name}
-        onAccount={() => setOpen(open === 'account' ? null : 'account')}
+        onOpen={() => setOpen(open === 'account' ? null : 'account')}
       />
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         {p.children}

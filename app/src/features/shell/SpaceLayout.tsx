@@ -12,7 +12,7 @@ import { DepartmentMenu } from '../departments/components/DepartmentSwitcher';
 import { useDepartments } from '../departments/DepartmentProvider';
 
 import { navFor } from './nav';
-import { SequenceLine, StatusPills, YearCard } from './StatusPills';
+import { SequenceLine, YearCard } from './StatusPills';
 
 export function SpaceLayout() {
   const router = useRouter();
@@ -29,10 +29,9 @@ export function SpaceLayout() {
     <AppShell
       sections={navFor(active.role === 'hod')}
       user={{ name: user.fullName, subtitle: fr.roles[active.role] }}
-      subtitle={`${d.subjectName} · ${d.schoolName}`}
-      countLabel={count > 1 ? `${count} départements` : undefined}
+      department={{ name: d.subjectName, school: d.schoolName }}
+      canSwitch={count > 1}
       menu={(close) => <DepartmentMenu close={close} />}
-      status={<StatusPills department={d} />}
       sidebarFooter={<YearCard department={d} />}
       accountExtra={<SequenceLine department={d} />}
       onSignOut={async () => {

@@ -1,7 +1,8 @@
 // Page body: scrolls, keeps a readable width on big screens, shows the page title and actions.
-import type { ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
 
+import { Icon } from '@/components/icons/Icon';
 import { AppText } from '@/components/ui/AppText';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { anim, colors } from '@/theme';
@@ -9,13 +10,16 @@ import { anim, colors } from '@/theme';
 type Props = {
   title: string;
   sub?: string;
+  /** Secondary facts (counts, dates), hidden behind a small "Détails" toggle. */
+  details?: string;
   eyebrow?: string;
   actions?: ReactNode;
   children: ReactNode;
   maxWidth?: number;
 };
 
-export function Screen({ title, sub, eyebrow, actions, children, maxWidth = 1280 }: Props) {
+export function Screen({ title, sub, details, eyebrow, actions, children, maxWidth = 1280 }: Props) {
+  const [more, setMore] = useState(false);
   const { isPhone: n, isDesktop } = useBreakpoint();
   return (
     <ScrollView
@@ -59,6 +63,28 @@ export function Screen({ title, sub, eyebrow, actions, children, maxWidth = 1280
               >
                 {sub}
               </AppText>
+            ) : null}
+            {details ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ expanded: more }}
+                onPress={() => setMore(!more)}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 4,
+                  marginTop: 6,
+                  minHeight: 28,
+                  alignSelf: 'flex-start',
+                }}
+              >
+                <AppText weight="semibold" color={colors.muted} style={{ fontSize: 12.5 }}>
+                  {more ? details : 'Détails'}
+                </AppText>
+                <View style={{ transform: [{ rotate: more ? '180deg' : '0deg' }] }}>
+                  <Icon name="chevronDown" size={14} color={colors.muted} />
+                </View>
+              </Pressable>
             ) : null}
           </View>
           {actions ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{actions}</View> : null}

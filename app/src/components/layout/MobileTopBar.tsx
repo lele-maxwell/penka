@@ -1,52 +1,65 @@
-// Navy bar on phones and tablets: logo, page title, department line, and the account button.
+// Navy bar on phones and tablets: the department in use (school small below) opens the menu,
+// the round avatar on the right too.
 import { Pressable, View } from 'react-native';
 
 import { LogoMark } from '@/components/brand/Logo';
+import { Icon } from '@/components/icons/Icon';
 import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
 import { colors, ds } from '@/theme';
 
-type Props = { title: string; subtitle: string; userName: string; onAccount: () => void };
+type Props = { department: string; school: string; canSwitch: boolean; userName: string; onOpen: () => void };
 
-export function MobileTopBar({ title, subtitle, userName, onAccount }: Props) {
+export function MobileTopBar({ department, school, canSwitch, userName, onOpen }: Props) {
   return (
     <View
       style={{
-        height: 58,
+        height: 60,
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 14,
+        gap: 10,
+        paddingHorizontal: 12,
         backgroundColor: colors.navy,
         zIndex: 30,
       }}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1, minWidth: 0 }}>
-        <LogoMark size={32} onNavy />
-        <View style={{ flexShrink: 1, minWidth: 0 }}>
+      <LogoMark size={30} onNavy />
+      <Pressable
+        {...ds({ press: '1' })}
+        accessibilityRole="button"
+        accessibilityLabel={`Département ${department}, ${school}`}
+        onPress={onOpen}
+        style={{
+          flex: 1,
+          minWidth: 0,
+          minHeight: 44,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 8,
+          paddingHorizontal: 12,
+          borderRadius: 12,
+          backgroundColor: 'rgba(255,255,255,0.10)',
+        }}
+      >
+        <View style={{ flex: 1, minWidth: 0 }}>
           <AppText
-            weight="extrabold"
+            weight="bold"
             color={colors.white}
-            style={{ fontSize: 15.5, lineHeight: 20, letterSpacing: -0.2 }}
+            style={{ fontSize: 14, lineHeight: 18 }}
             numberOfLines={1}
           >
-            {title}
+            {department}
           </AppText>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View
-              {...ds({ pulse: '1' })}
-              style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: colors.pale }}
-            />
-            <AppText color={colors.sidebarMuted} style={{ fontSize: 11.5, lineHeight: 15 }} numberOfLines={1}>
-              {subtitle}
-            </AppText>
-          </View>
+          <AppText color={colors.sidebarMuted} style={{ fontSize: 11, lineHeight: 14 }} numberOfLines={1}>
+            {school}
+          </AppText>
         </View>
-      </View>
+        {canSwitch ? <Icon name="chevronDown" size={16} color={colors.white} /> : null}
+      </Pressable>
       <Pressable
         {...ds({ press: '1' })}
         accessibilityLabel="Mon compte"
-        onPress={onAccount}
+        onPress={onOpen}
         style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
       >
         <Avatar name={userName} size={34} />

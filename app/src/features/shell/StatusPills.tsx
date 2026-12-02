@@ -1,12 +1,11 @@
-// Pills on the right of the computer top bar, the sidebar card, and the phone account line:
-// the current séquence (or "clôturée") and the connection state.
+// The sidebar card and the phone account line: the current séquence (or "clôturée").
 import { View } from 'react-native';
 
 import type { Department } from '@/api';
 import { Icon } from '@/components/icons/Icon';
 import { AppText } from '@/components/ui';
 import { schoolWeek, termOfSequence, YEAR_WEEKS } from '@/domain/school-year';
-import { anim, colors, ds } from '@/theme';
+import { anim, colors } from '@/theme';
 
 import { usePeriods } from '../classes/hooks/queries';
 
@@ -14,52 +13,6 @@ function useSequenceState(d: Department) {
   const periods = usePeriods();
   const closed = !!periods.data?.find((p) => p.sequence === d.currentSequence)?.closed;
   return { closed, term: termOfSequence(d.currentSequence) };
-}
-
-export function StatusPills({ department: d }: { department: Department }) {
-  const { closed, term } = useSequenceState(d);
-  return (
-    <>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 6,
-          borderWidth: 1,
-          borderColor: colors.border,
-          backgroundColor: colors.white,
-          borderRadius: 999,
-          paddingHorizontal: 10,
-          paddingVertical: 5,
-        }}
-      >
-        <View
-          {...ds({ pulse: '1' })}
-          style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.navy }}
-        />
-        <AppText weight="semibold" color={colors.textSoft} style={{ fontSize: 11.5, lineHeight: 15 }}>
-          En ligne
-        </AppText>
-      </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 6,
-          borderWidth: 1,
-          borderColor: colors.border,
-          backgroundColor: colors.white,
-          borderRadius: 8,
-          paddingHorizontal: 10,
-          paddingVertical: 6,
-        }}
-      >
-        <AppText weight="semibold" color={colors.textSoft} style={{ fontSize: 12, lineHeight: 16 }}>
-          {`Séquence ${d.currentSequence} · ${closed ? 'clôturée' : `Trim. ${term}`}`}
-        </AppText>
-      </View>
-    </>
-  );
 }
 
 /** Card at the bottom of the navy sidebar: school week and how far the year has gone. */
