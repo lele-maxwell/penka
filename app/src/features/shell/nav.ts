@@ -29,7 +29,7 @@ export function navFor(isHod: boolean): NavSection[] {
     },
     {
       title: fr.nav.myClasses,
-      items: [teacher.home(fr.nav.myDashboard), teacher.progression, teacher.results, teacher.stats],
+      items: [teacher.home(fr.nav.myDashboard), teacher.progression, teacher.results, { ...teacher.stats, label: 'Mes statistiques' }],
     },
   ];
 }

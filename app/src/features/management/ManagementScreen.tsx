@@ -24,8 +24,8 @@ export function ManagementScreen() {
 
   return (
     <Screen
-      title="Gestion"
-      sub={`${department.schoolName} – ${department.subjectName} · ${department.schoolYear}`}
+      title="Gestion du département"
+      sub={`${department.subjectName} · ${department.schoolName}. Chaque enseignant peut avoir autant de classes que nécessaire.`}
     >
       <Tabs<Tab>
         tabs={[
@@ -40,7 +40,7 @@ export function ManagementScreen() {
         <ErrorState message={failed} onRetry={() => [members, classes, periods].forEach((q) => q.reload())} />
       ) : null}
       {!ready && !failed ? <LoadingState /> : null}
-      {ready && tab === 'ens' ? <MembersTab members={members.data!} classes={classes.data!} /> : null}
+      {ready && tab === 'ens' ? <MembersTab members={members.data!} classes={classes.data!} onAssign={() => setTab('cls')} /> : null}
       {ready && tab === 'cls' ? <ClassesTab classes={classes.data!} members={members.data!} /> : null}
       {ready && tab === 'seq' ? (
         <SequencesTab periods={periods.data!} current={department.currentSequence} />
