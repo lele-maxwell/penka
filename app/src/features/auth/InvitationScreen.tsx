@@ -3,7 +3,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
 import { AppText, Button, ErrorState, LoadingState, Notice } from '@/components/ui';
 import { accountSchema, fieldErrors } from '@/domain/forms';
 import { anim, colors } from '@/theme';
@@ -63,18 +62,6 @@ export function InvitationScreen() {
           {...anim('fade')}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 18 }}
         >
-          <View
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 11,
-              backgroundColor: colors.light,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Icon name="mail" size={18} color={colors.navy} />
-          </View>
           <AppText variant="small" style={{ flex: 1 }}>{`Invitation envoyée à ${inv.contact}`}</AppText>
         </View>
       }
@@ -91,18 +78,6 @@ export function InvitationScreen() {
           alignItems: 'center',
         }}
       >
-        <View
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: 11,
-            backgroundColor: colors.navy,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Icon name="building" size={18} color={colors.white} />
-        </View>
         <View style={{ flex: 1 }}>
           <AppText
             weight="bold"
@@ -113,7 +88,7 @@ export function InvitationScreen() {
             {`${inv.department.schoolName}, ${inv.department.town} · ${inv.department.schoolYear}`}
           </AppText>
         </View>
-        <AppText weight="bold" color={colors.accent} style={{ fontSize: 12 }}>
+        <AppText weight="bold" color={colors.navy} style={{ fontSize: 12 }}>
           Enseignant
         </AppText>
       </View>

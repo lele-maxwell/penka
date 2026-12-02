@@ -45,18 +45,6 @@ export function DepartmentMenu({ close }: { close: () => void }) {
               backgroundColor: on ? colors.light : hovered ? '#F6F7FA' : 'transparent',
             })}
           >
-            <View
-              style={{
-                width: 34,
-                height: 34,
-                borderRadius: 9,
-                backgroundColor: on ? colors.navy : colors.mutedBg,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Icon name="building" size={17} color={on ? colors.white : colors.textSoft} />
-            </View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <AppText weight="bold" color={colors.text} style={{ fontSize: 13.5 }} numberOfLines={1}>
                 {`${d.department.subjectName} · ${d.department.schoolName}`}
@@ -65,7 +53,7 @@ export function DepartmentMenu({ close }: { close: () => void }) {
                 {roleLabel(d.role)}
               </AppText>
             </View>
-            {on ? <Icon name="check" size={16} color={colors.accent} /> : null}
+            {on ? <Icon name="check" size={16} color={colors.navy} /> : null}
           </Pressable>
         );
       })}
@@ -86,8 +74,7 @@ export function DepartmentMenu({ close }: { close: () => void }) {
           backgroundColor: hovered ? '#F6F7FA' : 'transparent',
         })}
       >
-        <Icon name="plus" size={16} color={colors.accent} />
-        <AppText weight="semibold" color={colors.accent} style={{ fontSize: 13 }}>
+        <AppText weight="semibold" color={colors.navy} style={{ fontSize: 13 }}>
           Tous mes départements
         </AppText>
       </Pressable>
@@ -104,7 +91,6 @@ export function DepartmentMenu({ close }: { close: () => void }) {
           borderColor: colors.border,
         }}
       >
-        <Icon name="shield" size={14} color={colors.muted} />
         <AppText color={colors.muted} style={{ flex: 1, fontSize: 11.5, lineHeight: 16 }}>
           Chaque département est privé. Ses données ne sont jamais visibles depuis un autre.
         </AppText>

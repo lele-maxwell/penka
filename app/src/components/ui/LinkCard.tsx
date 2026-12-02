@@ -7,10 +7,11 @@ import { colors, ds } from '@/theme';
 
 import { AppText } from './AppText';
 
-type Props = { title: string; text: string; cta: string; icon: IconName; onPress: () => void; i?: number };
+/** `icon` is kept for older callers; it is not drawn any more. */
+type Props = { title: string; text: string; cta: string; icon?: IconName; onPress: () => void; i?: number };
 type State = PressableStateCallbackType & { hovered?: boolean };
 
-export function LinkCard({ title, text, cta, icon, onPress, i = 7 }: Props) {
+export function LinkCard({ title, text, cta, onPress, i = 7 }: Props) {
   const { isPhone: n } = useBreakpoint();
   return (
     <Pressable
@@ -24,22 +25,10 @@ export function LinkCard({ title, text, cta, icon, onPress, i = 7 }: Props) {
         padding: n ? 16 : 18,
         borderRadius: n ? 16 : 18,
         borderWidth: 1,
-        borderColor: hovered ? colors.sky : colors.border,
+        borderColor: hovered ? colors.light2 : colors.border,
         backgroundColor: colors.white,
       })}
     >
-      <View
-        style={{
-          width: n ? 40 : 44,
-          height: n ? 40 : 44,
-          borderRadius: 12,
-          backgroundColor: colors.light,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <Icon name={icon} size={20} color={colors.accent} />
-      </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <AppText weight="bold" color={colors.text} style={{ fontSize: n ? 15 : 15.5 }}>
           {title}

@@ -6,7 +6,6 @@ import { TextInput, View } from 'react-native';
 import type { SchoolClass, SequenceResult } from '@/api';
 import { rateColor } from '@/components/charts';
 import { useToast } from '@/components/feedback/Toast';
-import { Icon } from '@/components/icons/Icon';
 import { AppText, Badge, Button, Card } from '@/components/ui';
 import { pct } from '@/domain/rates';
 import { parseCounts, toInput, type CountsInput } from '@/domain/sequence-form';
@@ -118,7 +117,6 @@ export function EntryCard({ cls, sequence, existing, closed, i = 5 }: Props) {
       </View>
       {[...errors, ...(save.error ? [save.error] : [])].map((e) => (
         <View key={e} style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 10 }}>
-          <Icon name="alert" size={15} color={colors.red} />
           <AppText weight="semibold" color={colors.red} style={{ fontSize: 13, flex: 1 }}>
             {e}
           </AppText>

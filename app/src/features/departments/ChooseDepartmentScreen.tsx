@@ -3,9 +3,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
 import { AppText, Button, EmptyState, ErrorState, LoadingState } from '@/components/ui';
-import { colors } from '@/theme';
 
 import { AuthLayout } from '../auth/components/AuthLayout';
 import { useSession } from '../auth/SessionProvider';
@@ -70,7 +68,6 @@ export function ChooseDepartmentScreen() {
       </View>
       <View style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-          <Icon name="shield" size={14} color={colors.muted} />
           <AppText variant="small" style={{ flex: 1 }}>
             Chaque département est privé. Ses données ne sont jamais visibles depuis un autre, même dans le
             même établissement.

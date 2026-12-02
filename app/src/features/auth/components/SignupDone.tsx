@@ -27,7 +27,7 @@ export function SignupDone({ title, invites, onOpen }: Props) {
             width: 56,
             height: 56,
             borderRadius: 28,
-            backgroundColor: colors.greenBg,
+            backgroundColor: colors.mutedBg,
             alignItems: 'center',
             justifyContent: 'center',
           }}
@@ -60,7 +60,6 @@ export function SignupDone({ title, invites, onOpen }: Props) {
               backgroundColor: colors.background,
             }}
           >
-            <Icon name={icon} size={17} color={colors.navy} />
             <AppText color={colors.textSoft} style={{ fontSize: 13.5, flex: 1 }}>
               {t}
             </AppText>

@@ -32,22 +32,10 @@ export function DepartmentCard({
         padding: 14,
         borderRadius: 16,
         borderWidth: 1.5,
-        borderColor: active ? colors.accent : hovered ? colors.sky : colors.border,
+        borderColor: active ? colors.navy : hovered ? colors.light2 : colors.border,
         backgroundColor: active ? colors.light : colors.white,
       })}
     >
-      <View
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: 11,
-          backgroundColor: active ? colors.navy : colors.mutedBg,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <Icon name="building" size={18} color={active ? colors.white : colors.textSoft} />
-      </View>
       <View style={{ flex: 1, gap: 2 }}>
         <AppText
           weight="bold"

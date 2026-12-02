@@ -4,7 +4,6 @@ import { Platform, View } from 'react-native';
 
 import { QueryGate } from '@/components/feedback/QueryGate';
 import { useToast } from '@/components/feedback/Toast';
-import { Icon } from '@/components/icons/Icon';
 import { Screen } from '@/components/layout';
 import { AppText, Button, Card, Chips } from '@/components/ui';
 import { buildReport } from '@/domain/report';
@@ -95,10 +94,9 @@ export function ReportScreen() {
                 value={String(seq)}
                 onChange={(k) => setPicked(Number(k))}
               />
-              <Card i={2} style={{ backgroundColor: colors.light, borderColor: colors.light2 }}>
+              <Card i={2} style={{ backgroundColor: colors.background }}>
                 <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
-                  <Icon name="sparkle" color={colors.navy} />
-                  <AppText color={colors.navy} style={{ flex: 1 }}>
+                  <AppText color={colors.textSoft} style={{ flex: 1 }}>
                     {`Les tableaux sont remplis à partir des saisies. Les rubriques sont rédigées par le système à partir des chiffres, puis relues par vous.${missing ? ` ${missing} classe(s) sans résultats ne sont pas comptées.` : ''}${o.closed.has(seq) ? '' : ' La séquence est encore ouverte : les chiffres peuvent changer jusqu’à sa clôture.'}`}
                   </AppText>
                 </View>

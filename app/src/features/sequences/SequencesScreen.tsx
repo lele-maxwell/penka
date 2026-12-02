@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { QueryGate } from '@/components/feedback/QueryGate';
-import { Icon } from '@/components/icons/Icon';
 import { Screen } from '@/components/layout';
 import { AppText, Card, Chips, EmptyState, Row, Tabs } from '@/components/ui';
 import { SEQUENCES } from '@/domain/school-year';
@@ -107,17 +106,16 @@ function InfoCard({
   icon: 'lock' | 'shield';
   children: string;
 }) {
-  const fg = tone === 'amber' ? colors.amber : colors.navy;
+  const fg = colors.textSoft;
   return (
     <Card
       i={2}
       style={{
-        backgroundColor: tone === 'amber' ? colors.amberBg : colors.light,
-        borderColor: tone === 'amber' ? '#EED9AE' : colors.light2,
+        backgroundColor: tone === 'amber' ? colors.white : colors.background,
+        borderColor: colors.border,
       }}
     >
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
-        <Icon name={icon} color={fg} />
         <AppText color={fg} style={{ flex: 1 }}>
           {children}
         </AppText>

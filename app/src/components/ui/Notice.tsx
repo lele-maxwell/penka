@@ -10,10 +10,10 @@ import { AppText } from './AppText';
 type Tone = 'info' | 'warning' | 'success' | 'error';
 
 const look: Record<Tone, { bg: string; fg: string; icon: IconName }> = {
-  info: { bg: colors.light, fg: colors.accent, icon: 'shield' },
-  warning: { bg: colors.amberBg, fg: colors.amber, icon: 'alert' },
-  success: { bg: colors.greenBg, fg: colors.green, icon: 'check' },
-  error: { bg: colors.redBg, fg: colors.red, icon: 'alert' },
+  info: { bg: colors.background, fg: colors.textSoft, icon: 'shield' },
+  warning: { bg: colors.background, fg: colors.textSoft, icon: 'alert' },
+  success: { bg: colors.background, fg: colors.navy, icon: 'check' },
+  error: { bg: colors.white, fg: colors.alert, icon: 'alert' },
 };
 
 export function Notice({
@@ -38,7 +38,7 @@ export function Notice({
         backgroundColor: l.bg,
       }}
     >
-      <Icon name={icon ?? l.icon} size={15} color={l.fg} />
+      {tone === 'error' ? <Icon name={icon ?? l.icon} size={15} color={l.fg} /> : null}
       <AppText style={{ flex: 1, fontSize: 13, lineHeight: 19 }} color={l.fg} weight="regular">
         {children}
       </AppText>
