@@ -22,7 +22,9 @@ RUN xcaddy build v2.11.9 \
 # 3. Serve them. Only Caddy and the built files end up in the final image.
 FROM caddy:2.11.9-alpine
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
-RUN addgroup -S penka && adduser -S -G penka penka \
+# Take the latest Alpine security fixes (busybox, openssl) published after the base image.
+RUN apk upgrade --no-cache \
+ && addgroup -S penka && adduser -S -G penka penka \
  && mkdir -p /data /config && chown -R penka:penka /data /config
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/dist /srv
