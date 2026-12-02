@@ -17,13 +17,18 @@ import { AccountFields, type AccountValue } from './components/AccountFields';
 import { AuthLayout } from './components/AuthLayout';
 import { DepartmentFields } from './components/DepartmentFields';
 import { InviteFields, type InviteRow } from './components/InviteFields';
+import { SignupDone } from './components/SignupDone';
 import { Stepper } from './components/Stepper';
 import { useHodSignUp, useSubjects } from './hooks/useAuthActions';
 
-const STEPS = ['Votre compte', 'Votre département', 'Vos enseignants'];
-const TITLES = ['Créez votre compte', 'Créez votre département', 'Invitez vos enseignants'];
+const STEPS = ['Compte', 'Département', 'Enseignants'];
+const TITLES: [string, string | undefined][] = [
+  ['Créer mon', 'département'],
+  ['Votre département', undefined],
+  ['Invitez vos enseignants', undefined],
+];
 const SUBS = [
-  'Vous serez le chef de ce département.',
+  'Pour les chefs de département, de toute matière et de tout établissement.',
   'Un département = un établissement + une matière. Ses données ne sont visibles que par ses membres.',
   'Chacun reçoit un lien pour choisir son mot de passe. Vous pourrez en inviter d’autres plus tard.',
 ];
@@ -60,12 +65,25 @@ export function SignupScreen() {
     setShowErrors(false);
     if (step < 2) return setStep(step + 1);
     const ok = await run({ ...account, department: dep, invites: filled });
-    if (ok) router.replace('/hod');
+    if (ok) setStep(3);
   };
 
+  if (step === 3) {
+    const subject = subjects.data?.find((s) => s.id === dep.subjectId)?.name ?? '';
+    return (
+      <AuthLayout title="" back={{ label: 'Accueil', href: '/' }}>
+        <SignupDone title={`${subject} · ${dep.schoolName}, ${dep.town}`} invites={filled.length} onOpen={() => router.replace('/hod')} />
+      </AuthLayout>
+    );
+  }
+
   return (
-    <AuthLayout title={TITLES[step]} sub={SUBS[step]} wide>
-      <Stepper steps={STEPS} current={step} />
+    <AuthLayout
+      title={TITLES[step][0]}
+      accent={TITLES[step][1]}
+      sub={SUBS[step]}
+      top={<Stepper steps={STEPS} current={step} />}
+    >
       {step === 0 ? (
         <AccountFields value={account} onChange={setAccount} errors={showErrors ? accountErrors : {}} />
       ) : null}
@@ -85,18 +103,15 @@ export function SignupScreen() {
         <InviteFields rows={invites} onChange={setInvites} errors={showErrors ? inviteErrors : {}} />
       ) : null}
       {error ? <Notice tone="error">{error}</Notice> : null}
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-        <Button
-          label={step === 0 ? 'Annuler' : 'Retour'}
-          kind="secondary"
-          icon={step === 0 ? undefined : 'arrowLeft'}
-          onPress={() => (step === 0 ? router.replace('/') : setStep(step - 1))}
-        />
+      <View style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
+        {step > 0 ? <Button label="Retour" kind="outline" big onPress={() => setStep(step - 1)} /> : null}
         <Button
           label={step < 2 ? 'Continuer' : filled.length ? 'Envoyer et terminer' : 'Terminer sans inviter'}
-          iconRight={step < 2 ? 'arrowRight' : 'check'}
+          icon="arrowRight"
+          big
           loading={busy}
           onPress={next}
+          style={{ flex: 1, alignSelf: 'stretch' }}
         />
       </View>
     </AuthLayout>
