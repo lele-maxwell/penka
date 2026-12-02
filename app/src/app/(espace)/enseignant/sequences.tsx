@@ -1,5 +1,1 @@
-import { NextStepScreen } from '@/features/shell/NextStepScreen';
-
-export default function Page() {
-  return <NextStepScreen title="Séquences" />;
-}
+export { SequencesScreen as default } from '@/features/sequences/SequencesScreen';
