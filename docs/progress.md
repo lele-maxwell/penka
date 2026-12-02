@@ -20,9 +20,9 @@ Work on the first unchecked item. Tick it (`[x]`) when it is done.
 
 ## Phase 1 – Teacher basics (offline)
 - [x] Set up the Expo app in `app/` (Expo Router, interface kit, welcome page)
-- [ ] Local SQLite storage
-- [ ] Teacher: tick lessons done against the fiches de progression
-- [ ] Teacher: enter class counts per séquence
+- [ ] Local SQLite storage (deferred to near the end)
+- [x] Teacher: tick lessons done against the fiches de progression (app, on the mock API)
+- [x] Teacher: enter class counts per séquence (app, on the mock API)
 
 ## Phase 2 – Server and sync
 - [x] App: sign-in, HOD sign-up, invitations and department switcher on a mock API (`app/src/api/mock/`)

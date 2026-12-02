@@ -1,5 +1,1 @@
-import { NextStepScreen } from '@/features/shell/NextStepScreen';
-
-export default function Page() {
-  return <NextStepScreen title="Progression" />;
-}
+export { ProgressionScreen as default } from '@/features/progression/ProgressionScreen';

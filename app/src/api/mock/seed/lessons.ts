@@ -1,8 +1,8 @@
+import { LEVELS } from '@/domain/levels';
+
 import type { Level, NationalLesson, Term } from '../../types';
 
 import { SVTEEHB_TERMS, SVTEEHB_TITLES } from './fiches-svteehb';
-
-export const LEVELS: Level[] = ['6e', '5e', '4e', '3e', '2nde', '1ère', 'Tle'];
 
 // 2nd cycle titles are not loaded yet: the demo uses numbered lessons for them.
 const SECOND_CYCLE: Partial<Record<Level, number>> = { '2nde': 30, '1ère': 48, Tle: 50 };

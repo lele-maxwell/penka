@@ -5,7 +5,7 @@ import { requireClass, requireMember, visibleClassIds } from '../guards';
 import { newId } from '../random';
 import { check, clean } from '../validate';
 
-import { LEVELS } from '../seed/lessons';
+import { LEVELS } from '@/domain/levels';
 
 function checkClass(departmentId: string, input: NewClass) {
   check(clean(input.name).length >= 2, 'Indiquez le nom de la classe.');
