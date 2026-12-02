@@ -11,7 +11,13 @@
       "lang": "fr",
       "themeColor": "#172440",
       "backgroundColor": "#FFFFFF",
-      "output": "single"
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": ["expo-router", "expo-font"],
+    "scheme": "penka",
+    "experiments": {
+      "typedRoutes": false
     }
   }
 }
