@@ -1,6 +1,12 @@
 // Pill button. Kinds follow the prototype: navy (primary), steel blue (accent), white outline,
 // white on navy (white), plain link (ghost), and red text (danger).
-import { ActivityIndicator, Pressable, View, type PressableStateCallbackType, type ViewStyle } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  View,
+  type PressableStateCallbackType,
+  type ViewStyle,
+} from 'react-native';
 
 import { Icon, type IconName } from '@/components/icons/Icon';
 import { useBreakpoint } from '@/hooks/useBreakpoint';

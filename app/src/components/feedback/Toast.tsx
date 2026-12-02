@@ -29,7 +29,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {text ? (
         <View
           pointerEvents="none"
-          style={{ position: 'absolute', left: 16, right: 16, bottom: isDesktop ? 28 : 92, alignItems: 'center', zIndex: 50 }}
+          style={{
+            position: 'absolute',
+            left: 16,
+            right: 16,
+            bottom: isDesktop ? 28 : 92,
+            alignItems: 'center',
+            zIndex: 50,
+          }}
         >
           <View
             key={text}
@@ -51,7 +58,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               shadowOffset: { width: 0, height: 10 },
             }}
           >
-            <View {...ds({ pulse: '1' })} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#34D399' }} />
+            <View
+              {...ds({ pulse: '1' })}
+              style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#34D399' }}
+            />
             <AppText weight="semibold" color={colors.white} style={{ fontSize: 13.5 }}>
               {text}
             </AppText>

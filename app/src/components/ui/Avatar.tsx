@@ -11,7 +11,16 @@ export function initialsOf(name: string) {
 }
 
 /** Steel-blue circle with initials. `soft` is the light version used in lists. */
-export function Avatar({ name, size = 34, soft }: { name: string; size?: number; soft?: boolean; onNavy?: boolean }) {
+export function Avatar({
+  name,
+  size = 34,
+  soft,
+}: {
+  name: string;
+  size?: number;
+  soft?: boolean;
+  onNavy?: boolean;
+}) {
   return (
     <View
       accessibilityLabel={name}

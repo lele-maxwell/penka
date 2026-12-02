@@ -6,7 +6,13 @@ import { colors, ds, shadows } from '@/theme';
 
 import { toneLook, type Tone } from './tones';
 
-type Props = ViewProps & { pad?: number; tone?: 'white' | 'navy' | 'soft'; edge?: Tone; lift?: boolean; i?: number };
+type Props = ViewProps & {
+  pad?: number;
+  tone?: 'white' | 'navy' | 'soft';
+  edge?: Tone;
+  lift?: boolean;
+  i?: number;
+};
 
 const bg = { white: colors.card, navy: colors.navy, soft: colors.light };
 

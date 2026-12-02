@@ -20,9 +20,24 @@ export function LessonList({ lessons, doneIds, expected, level, onToggle, busy }
   const next = lessons.find((l) => !doneIds.has(l.id));
   return (
     <Card i={5} pad={0}>
-      <View style={{ padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <AppText variant="small">Cochez une leçon après l’avoir faite. Le statut se met à jour aussitôt.</AppText>
-        {next ? <Badge label={`Prochaine : leçon ${next.order}`} /> : <Badge label="Fiche terminée" tone="green" />}
+      <View
+        style={{
+          padding: 16,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 8,
+        }}
+      >
+        <AppText variant="small">
+          Cochez une leçon après l’avoir faite. Le statut se met à jour aussitôt.
+        </AppText>
+        {next ? (
+          <Badge label={`Prochaine : leçon ${next.order}`} />
+        ) : (
+          <Badge label="Fiche terminée" tone="green" />
+        )}
       </View>
       {([1, 2, 3] as const).map((term) => {
         const list = lessons.filter((l) => l.term === term);
@@ -30,8 +45,22 @@ export function LessonList({ lessons, doneIds, expected, level, onToggle, busy }
         const done = list.filter((l) => doneIds.has(l.id)).length;
         return (
           <View key={term}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 8, backgroundColor: colors.tableHead, borderTopWidth: 1, borderColor: '#EEF2F7' }}>
-              <AppText variant="label" style={{ flex: 1 }} accessibilityRole="header">{`Trimestre ${term}`}</AppText>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                paddingHorizontal: 16,
+                paddingVertical: 8,
+                backgroundColor: colors.tableHead,
+                borderTopWidth: 1,
+                borderColor: '#EEF2F7',
+              }}
+            >
+              <AppText
+                variant="label"
+                style={{ flex: 1 }}
+                accessibilityRole="header"
+              >{`Trimestre ${term}`}</AppText>
               <AppText mono variant="small">{`${done} / ${list.length}`}</AppText>
             </View>
             {list.map((l) => {
@@ -91,7 +120,10 @@ export function LessonList({ lessons, doneIds, expected, level, onToggle, busy }
         );
       })}
       <View style={{ padding: 14, borderTopWidth: 1, borderColor: '#EEF2F7' }}>
-        <AppText variant="small" align="center">{`Fiche de progression harmonisée nationale · ${level} · ${lessons.length} leçons`}</AppText>
+        <AppText
+          variant="small"
+          align="center"
+        >{`Fiche de progression harmonisée nationale · ${level} · ${lessons.length} leçons`}</AppText>
       </View>
     </Card>
   );

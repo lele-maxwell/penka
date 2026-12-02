@@ -13,7 +13,12 @@ import { rateOf, signed } from '../../teacher/components/format';
 
 type Props = { classes: ClassOverview[]; sequence: number; progressHref?: string; i?: number };
 
-const barColor = { late: colors.red, slightlyLate: colors.amberSolid, onTrack: colors.navy, ahead: colors.navy };
+const barColor = {
+  late: colors.red,
+  slightlyLate: colors.amberSolid,
+  onTrack: colors.navy,
+  ahead: colors.navy,
+};
 
 export function ClassList({ classes, sequence, progressHref = '/enseignant/progression', i = 5 }: Props) {
   const router = useRouter();
@@ -48,24 +53,49 @@ export function ClassList({ classes, sequence, progressHref = '/enseignant/progr
               accessibilityRole="button"
               accessibilityState={{ expanded: on }}
               onPress={() => setOpen(on ? null : c.cls.id)}
-              style={{ paddingHorizontal: 18, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: on ? '#F7F8FB' : colors.white }}
+              style={{
+                paddingHorizontal: 18,
+                paddingVertical: 14,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 14,
+                backgroundColor: on ? '#F7F8FB' : colors.white,
+              }}
             >
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <AppText weight="bold" color={colors.text} style={{ fontSize: 15.5 }}>
                     {c.cls.name}
                   </AppText>
-                  <Badge label={st.key === 'onTrack' ? st.label : `${st.label} · ${signed(st.gap)}`} tone={st.tone} dot />
+                  <Badge
+                    label={st.key === 'onTrack' ? st.label : `${st.label} · ${signed(st.gap)}`}
+                    tone={st.tone}
+                    dot
+                  />
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 9 }}>
                   <View style={{ flex: 1, maxWidth: 260 }}>
-                    <ProgressBar value={p.donePct} marker={p.expectedPct} color={barColor[st.key]} height={6} />
+                    <ProgressBar
+                      value={p.donePct}
+                      marker={p.expectedPct}
+                      color={barColor[st.key]}
+                      height={6}
+                    />
                   </View>
-                  <AppText mono color={colors.muted} style={{ fontSize: 12 }}>{`${p.done}/${p.total}`}</AppText>
+                  <AppText
+                    mono
+                    color={colors.muted}
+                    style={{ fontSize: 12 }}
+                  >{`${p.done}/${p.total}`}</AppText>
                 </View>
               </View>
               <View style={{ alignItems: 'flex-end', minWidth: 58 }}>
-                <AppText mono weight="extrabold" color={r ? rateText(r.rate) : colors.muted} style={{ fontSize: 22, lineHeight: 28 }}>
+                <AppText
+                  mono
+                  weight="extrabold"
+                  color={r ? rateText(r.rate) : colors.muted}
+                  style={{ fontSize: 22, lineHeight: 28 }}
+                >
                   {r ? `${r.rate}%` : '—'}
                 </AppText>
                 <AppText color={colors.muted} style={{ fontSize: 11 }}>
@@ -77,14 +107,33 @@ export function ClassList({ classes, sequence, progressHref = '/enseignant/progr
               </View>
             </Pressable>
             {on ? (
-              <View {...ds({ a: 'fade' })} style={{ paddingHorizontal: 18, paddingBottom: 18, backgroundColor: '#F7F8FB' }}>
+              <View
+                {...ds({ a: 'fade' })}
+                style={{ paddingHorizontal: 18, paddingBottom: 18, backgroundColor: '#F7F8FB' }}
+              >
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                   {tiles.map(([l, v, sub]) => (
-                    <View key={l} style={{ flexGrow: 1, flexBasis: 140, backgroundColor: colors.white, borderRadius: 12, borderWidth: 1, borderColor: colors.border, padding: 12 }}>
+                    <View
+                      key={l}
+                      style={{
+                        flexGrow: 1,
+                        flexBasis: 140,
+                        backgroundColor: colors.white,
+                        borderRadius: 12,
+                        borderWidth: 1,
+                        borderColor: colors.border,
+                        padding: 12,
+                      }}
+                    >
                       <AppText color={colors.muted} style={{ fontSize: 12 }}>
                         {l}
                       </AppText>
-                      <AppText mono weight="extrabold" color={colors.text} style={{ fontSize: 18, marginTop: 3 }}>
+                      <AppText
+                        mono
+                        weight="extrabold"
+                        color={colors.text}
+                        style={{ fontSize: 18, marginTop: 3 }}
+                      >
                         {v}
                       </AppText>
                       <AppText color={colors.muted} style={{ fontSize: 11.5, marginTop: 1 }}>

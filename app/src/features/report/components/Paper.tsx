@@ -16,7 +16,17 @@ const SOURCE: Record<Source, [string, 'blue' | 'amber' | 'grey' | 'green']> = {
   hod: ['Saisi par le chef de département', 'grey'],
 };
 
-export function Heading({ n, title, source, edited }: { n?: string; title: string; source: Source; edited?: boolean }) {
+export function Heading({
+  n,
+  title,
+  source,
+  edited,
+}: {
+  n?: string;
+  title: string;
+  source: Source;
+  edited?: boolean;
+}) {
   const [label, tone] = edited ? (['Modifié par vous', 'green'] as const) : SOURCE[source];
   return (
     <View
@@ -72,10 +82,18 @@ export function Paper({ department: d, sequence, hodName, children }: Props) {
           <AppText weight="bold" color={colors.textSoft} style={{ fontSize: 11 }}>
             SERVICE DE LA PÉDAGOGIE / THE PEDAGOGY SERVICE
           </AppText>
-          <AppText color={colors.textSoft} style={{ fontSize: 11 }}>{`ANNÉE SCOLAIRE ${d.schoolYear}`}</AppText>
+          <AppText
+            color={colors.textSoft}
+            style={{ fontSize: 11 }}
+          >{`ANNÉE SCOLAIRE ${d.schoolYear}`}</AppText>
         </View>
       </View>
-      <AppText weight="extrabold" color={colors.navy} align="center" style={{ fontSize: wide ? 20 : 17, marginTop: 26 }}>
+      <AppText
+        weight="extrabold"
+        color={colors.navy}
+        align="center"
+        style={{ fontSize: wide ? 20 : 17, marginTop: 26 }}
+      >
         RAPPORT DU CONSEIL D’ENSEIGNEMENT
       </AppText>
       <AppText weight="bold" color={colors.navy} align="center" style={{ fontSize: 15 }}>
@@ -85,7 +103,15 @@ export function Paper({ department: d, sequence, hodName, children }: Props) {
         {`Séquence ${sequence} / Trimestre ${termOfSequence(sequence)}`}
       </AppText>
       {children}
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 40, flexWrap: 'wrap', gap: 16 }}>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          marginTop: 40,
+          flexWrap: 'wrap',
+          gap: 16,
+        }}
+      >
         {['LE CHEF DE DÉPARTEMENT', 'LE CENSEUR', 'LE CHEF D’ÉTABLISSEMENT'].map((s, k) => (
           <View key={s} style={{ alignItems: 'center', minWidth: 160 }}>
             <AppText weight="extrabold" color={colors.textSoft} style={{ fontSize: 11 }}>

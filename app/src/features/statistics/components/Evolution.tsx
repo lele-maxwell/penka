@@ -9,7 +9,12 @@ import type { ClassOverview } from '../../classes/hooks/useClassOverview';
 
 type Props = { classes: ClassOverview[]; upTo: number; title?: string; sub?: string; i?: number };
 
-export function Evolution({ classes, title = 'Évolution du taux de réussite', sub = 'Par séquence, toutes mes classes', i = 7 }: Props) {
+export function Evolution({
+  classes,
+  title = 'Évolution du taux de réussite',
+  sub = 'Par séquence, toutes mes classes',
+  i = 7,
+}: Props) {
   const per = SEQUENCES.map((s) => {
     const rows = classes.map((c) => c.results[s]).filter((r) => r !== undefined);
     return rows.length ? summarize(rows) : null;

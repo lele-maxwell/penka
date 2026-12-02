@@ -46,7 +46,10 @@ export function SequencesScreen() {
           if (!ov.classes.length) {
             return (
               <Card>
-                <EmptyState title="Aucune classe pour l’instant" text="Votre chef de département vous affectera vos classes." />
+                <EmptyState
+                  title="Aucune classe pour l’instant"
+                  text="Votre chef de département vous affectera vos classes."
+                />
               </Card>
             );
           }
@@ -95,10 +98,24 @@ export function SequencesScreen() {
   );
 }
 
-function InfoCard({ tone, icon, children }: { tone: 'amber' | 'blue'; icon: 'lock' | 'shield'; children: string }) {
+function InfoCard({
+  tone,
+  icon,
+  children,
+}: {
+  tone: 'amber' | 'blue';
+  icon: 'lock' | 'shield';
+  children: string;
+}) {
   const fg = tone === 'amber' ? colors.amber : colors.navy;
   return (
-    <Card i={2} style={{ backgroundColor: tone === 'amber' ? colors.amberBg : colors.light, borderColor: tone === 'amber' ? '#EED9AE' : colors.light2 }}>
+    <Card
+      i={2}
+      style={{
+        backgroundColor: tone === 'amber' ? colors.amberBg : colors.light,
+        borderColor: tone === 'amber' ? '#EED9AE' : colors.light2,
+      }}
+    >
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
         <Icon name={icon} color={fg} />
         <AppText color={fg} style={{ flex: 1 }}>

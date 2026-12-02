@@ -24,11 +24,19 @@ export function MobileTopBar({ title, subtitle, userName, onAccount }: Props) {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1, minWidth: 0 }}>
         <LogoMark size={32} onNavy />
         <View style={{ flexShrink: 1, minWidth: 0 }}>
-          <AppText weight="extrabold" color={colors.white} style={{ fontSize: 15.5, lineHeight: 20, letterSpacing: -0.2 }} numberOfLines={1}>
+          <AppText
+            weight="extrabold"
+            color={colors.white}
+            style={{ fontSize: 15.5, lineHeight: 20, letterSpacing: -0.2 }}
+            numberOfLines={1}
+          >
             {title}
           </AppText>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View {...ds({ pulse: '1' })} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: '#4ADE80' }} />
+            <View
+              {...ds({ pulse: '1' })}
+              style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: '#4ADE80' }}
+            />
             <AppText color={colors.sidebarMuted} style={{ fontSize: 11.5, lineHeight: 15 }} numberOfLines={1}>
               {subtitle}
             </AppText>

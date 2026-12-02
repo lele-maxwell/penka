@@ -40,7 +40,11 @@ export function Tabs<K extends string>({ tabs, value, onChange }: Props<K>) {
               on ? [{ backgroundColor: colors.white }, shadows.card] : null,
             ]}
           >
-            <AppText weight={on ? 'bold' : 'medium'} color={on ? colors.text : colors.muted} style={{ fontSize: 13 }}>
+            <AppText
+              weight={on ? 'bold' : 'medium'}
+              color={on ? colors.text : colors.muted}
+              style={{ fontSize: 13 }}
+            >
               {t.label}
             </AppText>
           </Pressable>

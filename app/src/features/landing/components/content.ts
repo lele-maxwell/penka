@@ -27,10 +27,26 @@ export const FEATURES: Item[] = [
 ];
 
 export const GUARANTEES: Item[] = [
-  { icon: 'shield', title: 'Aucune donnée d’élève', text: 'Seuls des effectifs par classe sont saisis. Aucun nom, aucune note individuelle.' },
-  { icon: 'wifiOff', title: 'Hors connexion', text: 'Cochez une séance sans réseau. La synchronisation se fait au retour de la connexion.' },
-  { icon: 'check', title: 'Contrôles avant envoi', text: 'Évalués ≤ effectif, admis ≤ évalués. Les incohérences sont bloquées à la saisie.' },
-  { icon: 'file', title: 'Format officiel', text: 'Le rapport reprend la structure du rapport du CE, exportable en Word et PDF.' },
+  {
+    icon: 'shield',
+    title: 'Aucune donnée d’élève',
+    text: 'Seuls des effectifs par classe sont saisis. Aucun nom, aucune note individuelle.',
+  },
+  {
+    icon: 'wifiOff',
+    title: 'Hors connexion',
+    text: 'Cochez une séance sans réseau. La synchronisation se fait au retour de la connexion.',
+  },
+  {
+    icon: 'check',
+    title: 'Contrôles avant envoi',
+    text: 'Évalués ≤ effectif, admis ≤ évalués. Les incohérences sont bloquées à la saisie.',
+  },
+  {
+    icon: 'file',
+    title: 'Format officiel',
+    text: 'Le rapport reprend la structure du rapport du CE, exportable en Word et PDF.',
+  },
   {
     icon: 'book',
     title: 'Programme national',
@@ -49,7 +65,11 @@ export const GUARANTEES: Item[] = [
 ];
 
 export const STEPS: Item[] = [
-  { icon: 'mail', title: 'Le chef de département s’inscrit', text: 'Il crée son compte avec son adresse e-mail.' },
+  {
+    icon: 'mail',
+    title: 'Le chef de département s’inscrit',
+    text: 'Il crée son compte avec son adresse e-mail.',
+  },
   {
     icon: 'building',
     title: 'Il crée son département',

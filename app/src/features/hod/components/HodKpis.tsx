@@ -24,7 +24,13 @@ export function HodKpis({ classes, sequence: s }: { classes: ClassOverview[]; se
         label={`Taux de réussite (Séq. ${s})`}
         value={a.classes ? a.rate : '—'}
         unit={a.classes ? '%' : undefined}
-        hint={!a.classes ? 'Aucun résultat saisi' : !b.classes ? 'Première séquence' : `${signed(a.rate - b.rate)} pts vs Séq. ${s - 1} (${b.rate} %)`}
+        hint={
+          !a.classes
+            ? 'Aucun résultat saisi'
+            : !b.classes
+              ? 'Première séquence'
+              : `${signed(a.rate - b.rate)} pts vs Séq. ${s - 1} (${b.rate} %)`
+        }
         tone={!a.classes ? 'grey' : !b.classes || a.rate >= b.rate ? 'green' : 'red'}
       />
       <StatCard
@@ -42,7 +48,14 @@ export function HodKpis({ classes, sequence: s }: { classes: ClassOverview[]; se
         label="Classes sous 30 %"
         value={weak.length}
         unit={`/ ${classes.length}`}
-        hint={weak.length ? weak.slice(0, 3).map((x) => x.c.cls.name).join(', ') : 'Aucune'}
+        hint={
+          weak.length
+            ? weak
+                .slice(0, 3)
+                .map((x) => x.c.cls.name)
+                .join(', ')
+            : 'Aucune'
+        }
         tone={weak.length ? 'red' : 'green'}
       />
       <StatCard

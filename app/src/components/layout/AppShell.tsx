@@ -104,8 +104,22 @@ export function AppShell(p: Props) {
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         {p.children}
         {open === 'account' ? (
-          <Popover dim onClose={close} style={{ right: 10, top: 6, width: 330, maxWidth: '94%', borderRadius: 18, padding: 8 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderBottomWidth: 1, borderColor: colors.border, marginBottom: 6 }}>
+          <Popover
+            dim
+            onClose={close}
+            style={{ right: 10, top: 6, width: 330, maxWidth: '94%', borderRadius: 18, padding: 8 }}
+          >
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 12,
+                padding: 12,
+                borderBottomWidth: 1,
+                borderColor: colors.border,
+                marginBottom: 6,
+              }}
+            >
               <Avatar name={p.user.name} size={40} />
               <View style={{ flex: 1, minWidth: 0 }}>
                 <AppText weight="extrabold" color={colors.text} style={{ fontSize: 14.5 }} numberOfLines={1}>
@@ -125,7 +139,16 @@ export function AppShell(p: Props) {
                 close();
                 p.onSignOut();
               }}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderRadius: 12, backgroundColor: colors.redBg, marginTop: 4 }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 12,
+                paddingHorizontal: 14,
+                paddingVertical: 13,
+                borderRadius: 12,
+                backgroundColor: colors.redBg,
+                marginTop: 4,
+              }}
             >
               <Icon name="logout" size={18} color={colors.red} />
               <AppText weight="bold" color={colors.red} style={{ flex: 1, fontSize: 14.5 }}>
@@ -135,7 +158,11 @@ export function AppShell(p: Props) {
           </Popover>
         ) : null}
         {open === 'more' ? (
-          <Popover dim onClose={close} style={{ left: 10, right: 10, bottom: 82, borderRadius: 20, padding: 8 }}>
+          <Popover
+            dim
+            onClose={close}
+            style={{ left: 10, right: 10, bottom: 82, borderRadius: 20, padding: 8 }}
+          >
             {moreItems(items).map((n) => {
               const on = isActive(n.href);
               return (
@@ -143,10 +170,22 @@ export function AppShell(p: Props) {
                   key={n.href}
                   {...ds({ press: '1' })}
                   onPress={() => go(n.href)}
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderRadius: 14, backgroundColor: on ? colors.light : 'transparent' }}
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 12,
+                    paddingHorizontal: 14,
+                    paddingVertical: 13,
+                    borderRadius: 14,
+                    backgroundColor: on ? colors.light : 'transparent',
+                  }}
                 >
                   <Icon name={n.icon} size={19} color={on ? colors.navy : colors.textSoft} />
-                  <AppText weight={on ? 'bold' : 'medium'} color={colors.text} style={{ flex: 1, fontSize: 15 }}>
+                  <AppText
+                    weight={on ? 'bold' : 'medium'}
+                    color={colors.text}
+                    style={{ flex: 1, fontSize: 15 }}
+                  >
                     {n.label}
                   </AppText>
                 </Pressable>

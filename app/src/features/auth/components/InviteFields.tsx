@@ -10,13 +10,18 @@ export type InviteRow = { fullName: string; contact: string };
 type Props = { rows: InviteRow[]; onChange: (rows: InviteRow[]) => void; errors: Record<number, string> };
 
 export function InviteFields({ rows, onChange, errors }: Props) {
-  const update = (i: number, patch: Partial<InviteRow>) => onChange(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  const update = (i: number, patch: Partial<InviteRow>) =>
+    onChange(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
   return (
     <View style={{ gap: 10 }}>
       {rows.map((r, i) => (
         <View key={i} style={{ gap: 10, padding: 14, borderRadius: 14, backgroundColor: colors.background }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Icon name={r.contact.includes('@') || !r.contact ? 'mail' : 'phone'} size={15} color={colors.muted} />
+            <Icon
+              name={r.contact.includes('@') || !r.contact ? 'mail' : 'phone'}
+              size={15}
+              color={colors.muted}
+            />
             <AppText variant="label" style={{ flex: 1 }}>{`Enseignant ${i + 1}`}</AppText>
             <Pressable
               accessibilityRole="button"

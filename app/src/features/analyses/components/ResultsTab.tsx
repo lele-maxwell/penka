@@ -43,7 +43,10 @@ export function ResultsTab({ classes, sequence: s }: { classes: ClassOverview[];
       </View>
       {view === 'carte' ? (
         <Card i={3}>
-          <SectionTitle title="Carte des résultats" sub="Taux de réussite par classe et par séquence. Une baisse ou une remontée se voit d’un coup d’œil." />
+          <SectionTitle
+            title="Carte des résultats"
+            sub="Taux de réussite par classe et par séquence. Une baisse ou une remontée se voit d’un coup d’œil."
+          />
           <Heatmap
             rows={list.map((c) => ({ key: c.cls.id, label: c.cls.name, sub: c.teacher?.fullName }))}
             cols={SEQUENCES.map((n) => `Séq. ${n}`)}
@@ -57,7 +60,11 @@ export function ResultsTab({ classes, sequence: s }: { classes: ClassOverview[];
           <HBars
             items={[...list]
               .sort((a, b) => (rateOf(a.results[s])?.rate ?? -1) - (rateOf(b.results[s])?.rate ?? -1))
-              .map((c) => ({ label: c.cls.name, sub: c.teacher?.fullName, value: rateOf(c.results[s])?.rate ?? 0 }))}
+              .map((c) => ({
+                label: c.cls.name,
+                sub: c.teacher?.fullName,
+                value: rateOf(c.results[s])?.rate ?? 0,
+              }))}
           />
         </Card>
       ) : null}
@@ -69,7 +76,12 @@ export function ResultsTab({ classes, sequence: s }: { classes: ClassOverview[];
 
 function GenderView({ list, s }: { list: ClassOverview[]; s: number }) {
   const levels = levelsIn(list);
-  const per = levels.map((l) => sumOf(list.filter((c) => c.cls.level === l), s));
+  const per = levels.map((l) =>
+    sumOf(
+      list.filter((c) => c.cls.level === l),
+      s,
+    ),
+  );
   const gaps = list
     .map((c) => ({ c, r: rateOf(c.results[s]) }))
     .filter((x) => x.r)
@@ -82,14 +94,29 @@ function GenderView({ list, s }: { list: ClassOverview[]; s: number }) {
           <SectionTitle
             title="Taux de réussite filles et garçons par niveau"
             sub={`Séquence ${s}`}
-            right={<Legend items={[{ color: colors.boys, label: 'Garçons' }, { color: colors.girls, label: 'Filles' }]} />}
+            right={
+              <Legend
+                items={[
+                  { color: colors.boys, label: 'Garçons' },
+                  { color: colors.girls, label: 'Filles' },
+                ]}
+              />
+            }
           />
           <GroupedBars
             label="Taux de réussite filles et garçons par niveau"
             categories={levels}
             series={[
-              { label: 'Garçons', color: colors.boys, values: per.map((p) => (p.classes ? p.rateBoys : null)) },
-              { label: 'Filles', color: colors.girls, values: per.map((p) => (p.classes ? p.rateGirls : null)) },
+              {
+                label: 'Garçons',
+                color: colors.boys,
+                values: per.map((p) => (p.classes ? p.rateBoys : null)),
+              },
+              {
+                label: 'Filles',
+                color: colors.girls,
+                values: per.map((p) => (p.classes ? p.rateGirls : null)),
+              },
             ]}
           />
         </Card>
@@ -100,7 +127,18 @@ function GenderView({ list, s }: { list: ClassOverview[]; s: number }) {
           {gaps.map(({ c, r }) => {
             const d = r!.rateGirls - r!.rateBoys;
             return (
-              <View key={c.cls.id} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderColor: '#EEF2F7', gap: 8 }}>
+              <View
+                key={c.cls.id}
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  paddingVertical: 9,
+                  borderTopWidth: 1,
+                  borderColor: '#EEF2F7',
+                  gap: 8,
+                }}
+              >
                 <AppText weight="semibold" color={colors.text}>
                   {c.cls.name}
                 </AppText>
@@ -125,8 +163,31 @@ function CeTable({ list, s }: { list: ClassOverview[]; s: number }) {
         rows={[
           ...list.map((c) => {
             const r = rateOf(c.results[s]);
-            if (!r) return [c.cls.name, '—', '—', '—', '—', '—', '—', '—', '—', <Badge key="b" label="En attente" tone="grey" />];
-            return [c.cls.name, r.evaluatedBoys, r.evaluatedGirls, r.evaluated, r.passedBoys, r.passedGirls, r.passed, `${r.rateBoys}%`, `${r.rateGirls}%`, <Badge key="b" label={`${r.rate}%`} tone={rateTone(r.rate)} />];
+            if (!r)
+              return [
+                c.cls.name,
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                <Badge key="b" label="En attente" tone="grey" />,
+              ];
+            return [
+              c.cls.name,
+              r.evaluatedBoys,
+              r.evaluatedGirls,
+              r.evaluated,
+              r.passedBoys,
+              r.passedGirls,
+              r.passed,
+              `${r.rateBoys}%`,
+              `${r.rateGirls}%`,
+              <Badge key="b" label={`${r.rate}%`} tone={rateTone(r.rate)} />,
+            ];
           }),
           [
             <AppText key="s" weight="extrabold" color={colors.navy} style={{ fontSize: 13 }}>

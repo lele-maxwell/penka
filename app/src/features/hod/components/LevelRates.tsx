@@ -11,7 +11,10 @@ export function LevelRates({ classes, sequence: s }: { classes: ClassOverview[];
   const levels = levelsIn(classes);
   const at = (seq: number) =>
     levels.map((l) => {
-      const sum = sumOf(classes.filter((c) => c.cls.level === l), seq);
+      const sum = sumOf(
+        classes.filter((c) => c.cls.level === l),
+        seq,
+      );
       return sum.classes ? sum.rate : null;
     });
   const prev = s > 1;
@@ -20,7 +23,14 @@ export function LevelRates({ classes, sequence: s }: { classes: ClassOverview[];
       <SectionTitle
         title="Taux de réussite par niveau"
         sub={prev ? `Séquence ${s - 1} et séquence ${s}` : `Séquence ${s}`}
-        right={<Legend items={[...(prev ? [{ color: colors.sky, label: `Séq. ${s - 1}` }] : []), { color: colors.navy, label: `Séq. ${s}` }]} />}
+        right={
+          <Legend
+            items={[
+              ...(prev ? [{ color: colors.sky, label: `Séq. ${s - 1}` }] : []),
+              { color: colors.navy, label: `Séq. ${s}` },
+            ]}
+          />
+        }
       />
       <GroupedBars
         label="Taux de réussite par niveau"

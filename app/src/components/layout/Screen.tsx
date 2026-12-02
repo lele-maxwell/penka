@@ -53,7 +53,10 @@ export function Screen({ title, sub, eyebrow, actions, children, maxWidth = 1280
               {title}
             </AppText>
             {sub ? (
-              <AppText color={colors.muted} style={[{ marginTop: 4 }, n ? { fontSize: 13.5, lineHeight: 19 } : null]}>
+              <AppText
+                color={colors.muted}
+                style={[{ marginTop: 4 }, n ? { fontSize: 13.5, lineHeight: 19 } : null]}
+              >
                 {sub}
               </AppText>
             ) : null}

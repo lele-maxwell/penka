@@ -27,7 +27,11 @@ export function ProgressionScreen() {
           if (!o.classes.length) {
             return (
               <Card>
-                <EmptyState icon="route" title="Aucune classe pour l’instant" text="Votre chef de département vous affectera vos classes." />
+                <EmptyState
+                  icon="route"
+                  title="Aucune classe pour l’instant"
+                  text="Votre chef de département vous affectera vos classes."
+                />
               </Card>
             );
           }
@@ -64,11 +68,14 @@ export function ProgressionScreen() {
                   onToggle={async (lessonId, done) => {
                     const ok = await toggle.run(c.cls.id, lessonId, done);
                     const order = c.lessons.find((l) => l.id === lessonId)?.order;
-                    if (ok !== undefined) toast.show(done ? `Leçon ${order} marquée comme faite` : `Leçon ${order} décochée`);
+                    if (ok !== undefined)
+                      toast.show(done ? `Leçon ${order} marquée comme faite` : `Leçon ${order} décochée`);
                   }}
                 />
               ) : (
-                <Notice tone="warning">La fiche nationale de ce niveau n’est pas encore chargée dans Penka.</Notice>
+                <Notice tone="warning">
+                  La fiche nationale de ce niveau n’est pas encore chargée dans Penka.
+                </Notice>
               )}
             </>
           );

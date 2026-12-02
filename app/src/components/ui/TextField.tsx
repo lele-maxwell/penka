@@ -19,9 +19,7 @@ export function TextField({ label, error, hint, numeric, style, ...rest }: Props
   const border = error ? colors.red : focus ? colors.navy : colors.border;
   return (
     <View style={{ gap: 7 }}>
-      <AppText variant="label">
-        {label}
-      </AppText>
+      <AppText variant="label">{label}</AppText>
       <TextInput
         {...ds({ input: '1' })}
         accessibilityLabel={label}

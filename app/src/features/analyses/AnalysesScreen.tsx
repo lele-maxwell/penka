@@ -33,7 +33,11 @@ export function AnalysesScreen() {
   return (
     <Screen
       title="Analyses et statistiques"
-      sub={o && p ? `Département ${o.department.subjectName} · ${o.classes.length} classes · ${p.boys + p.girls} élèves` : undefined}
+      sub={
+        o && p
+          ? `Département ${o.department.subjectName} · ${o.classes.length} classes · ${p.boys + p.girls} élèves`
+          : undefined
+      }
       actions={
         <Tabs<Vue>
           tabs={[
@@ -62,7 +66,10 @@ export function AnalysesScreen() {
               {vue !== 'progression' ? (
                 <View>
                   <Chips
-                    items={SEQUENCES.filter((s) => s <= ov.currentSequence).map((s) => ({ key: String(s), label: `Séquence ${s}` }))}
+                    items={SEQUENCES.filter((s) => s <= ov.currentSequence).map((s) => ({
+                      key: String(s),
+                      label: `Séquence ${s}`,
+                    }))}
                     value={String(seq)}
                     onChange={(k) => setPicked(Number(k))}
                   />

@@ -24,7 +24,16 @@ type Props = {
 };
 type State = PressableStateCallbackType & { hovered?: boolean };
 
-export function Sidebar({ sections, isActive, onNavigate, footer, user, onSignOut, collapsed, onCollapse }: Props) {
+export function Sidebar({
+  sections,
+  isActive,
+  onNavigate,
+  footer,
+  user,
+  onSignOut,
+  collapsed,
+  onCollapse,
+}: Props) {
   return (
     <View
       style={{
@@ -57,7 +66,11 @@ export function Sidebar({ sections, isActive, onNavigate, footer, user, onSignOu
           {!collapsed ? (
             <>
               <View style={{ flex: 1 }}>
-                <AppText weight="extrabold" color={colors.white} style={{ fontSize: 17, lineHeight: 21, letterSpacing: -0.3 }}>
+                <AppText
+                  weight="extrabold"
+                  color={colors.white}
+                  style={{ fontSize: 17, lineHeight: 21, letterSpacing: -0.3 }}
+                >
                   Penka
                 </AppText>
                 <AppText color={colors.sidebarMuted} style={{ fontSize: 10.5, lineHeight: 13 }}>
@@ -104,7 +117,11 @@ export function Sidebar({ sections, isActive, onNavigate, footer, user, onSignOu
           {sections.map((s, i) => (
             <View key={s.title ?? i} style={{ marginBottom: 22 }}>
               {!collapsed && s.title ? (
-                <AppText variant="label" color={colors.sidebarMuted} style={{ paddingHorizontal: 10, marginBottom: 12 }}>
+                <AppText
+                  variant="label"
+                  color={colors.sidebarMuted}
+                  style={{ paddingHorizontal: 10, marginBottom: 12 }}
+                >
                   {s.title}
                 </AppText>
               ) : null}
@@ -141,7 +158,11 @@ export function Sidebar({ sections, isActive, onNavigate, footer, user, onSignOu
                 <AppText weight="bold" color={colors.white} style={{ fontSize: 13 }} numberOfLines={1}>
                   {user.name}
                 </AppText>
-                <AppText color={colors.sidebarMuted} style={{ fontSize: 11.5, lineHeight: 15 }} numberOfLines={1}>
+                <AppText
+                  color={colors.sidebarMuted}
+                  style={{ fontSize: 11.5, lineHeight: 15 }}
+                  numberOfLines={1}
+                >
                   {user.subtitle}
                 </AppText>
               </View>

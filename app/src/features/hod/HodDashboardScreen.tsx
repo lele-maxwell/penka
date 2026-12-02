@@ -27,8 +27,19 @@ export function HodDashboardScreen() {
   return (
     <Screen
       title={`Département ${department.subjectName}`}
-      sub={o && p ? `${department.schoolName} · ${o.classes.length} classes · ${teachers} enseignants · ${p.boys + p.girls} élèves` : undefined}
-      actions={<Button label="Ouvrir le rapport du CE" small icon="file" onPress={() => router.push('/hod/rapport')} />}
+      sub={
+        o && p
+          ? `${department.schoolName} · ${o.classes.length} classes · ${teachers} enseignants · ${p.boys + p.girls} élèves`
+          : undefined
+      }
+      actions={
+        <Button
+          label="Ouvrir le rapport du CE"
+          small
+          icon="file"
+          onPress={() => router.push('/hod/rapport')}
+        />
+      }
     >
       <QueryGate query={query}>
         {(ov) => {

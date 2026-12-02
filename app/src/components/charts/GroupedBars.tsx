@@ -22,7 +22,15 @@ type Props = {
 
 const TICKS = [0, 25, 50, 75, 100];
 
-export function GroupedBars({ categories, series, height = 240, max = 100, unit = '%', threshold, label }: Props) {
+export function GroupedBars({
+  categories,
+  series,
+  height = 240,
+  max = 100,
+  unit = '%',
+  threshold,
+  label,
+}: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const { isPhone: narrow } = useBreakpoint();
   const plotH = height - 30;
@@ -32,7 +40,12 @@ export function GroupedBars({ categories, series, height = 240, max = 100, unit 
     <View accessibilityLabel={label} style={{ height, flexDirection: 'row' }}>
       <View style={{ width: 30, height: plotH, justifyContent: 'space-between' }}>
         {[...TICKS].reverse().map((t) => (
-          <AppText key={t} mono color={colors.muted} style={{ fontSize: 10, lineHeight: 12, textAlign: 'right', paddingRight: 6, marginTop: -6 }}>
+          <AppText
+            key={t}
+            mono
+            color={colors.muted}
+            style={{ fontSize: 10, lineHeight: 12, textAlign: 'right', paddingRight: 6, marginTop: -6 }}
+          >
             {Math.round((t * max) / 100)}
           </AppText>
         ))}
@@ -40,7 +53,17 @@ export function GroupedBars({ categories, series, height = 240, max = 100, unit 
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={{ height: plotH }}>
           {TICKS.map((t) => (
-            <View key={t} style={{ position: 'absolute', left: 0, right: 0, bottom: `${t}%`, height: 1, backgroundColor: t === 0 ? '#CBD4E1' : '#EEF2F7' }} />
+            <View
+              key={t}
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: `${t}%`,
+                height: 1,
+                backgroundColor: t === 0 ? '#CBD4E1' : '#EEF2F7',
+              }}
+            />
           ))}
           {th ? (
             <View
@@ -78,7 +101,15 @@ export function GroupedBars({ categories, series, height = 240, max = 100, unit 
             {categories.map((cat, ci) => (
               <View
                 key={cat + ci}
-                style={{ flex: 1, minWidth: 0, height: '100%', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: narrow ? 2 : 3 }}
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  height: '100%',
+                  flexDirection: 'row',
+                  alignItems: 'flex-end',
+                  justifyContent: 'center',
+                  gap: narrow ? 2 : 3,
+                }}
               >
                 {series.map((s, si) => {
                   const v = s.values[ci];
@@ -112,11 +143,35 @@ export function GroupedBars({ categories, series, height = 240, max = 100, unit 
                       {hover === key ? (
                         <View
                           {...anim('pop')}
-                          style={{ position: 'absolute', bottom: '100%', left: -60, width: barW + 120, alignItems: 'center', marginBottom: 6, zIndex: 10 }}
+                          style={{
+                            position: 'absolute',
+                            bottom: '100%',
+                            left: -60,
+                            width: barW + 120,
+                            alignItems: 'center',
+                            marginBottom: 6,
+                            zIndex: 10,
+                          }}
                         >
-                          <View style={{ backgroundColor: colors.navy, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 6 }}>
-                            <AppText weight="semibold" color="#9FB3D1" style={{ fontSize: 10, lineHeight: 13 }}>{`${cat} · ${s.label}`}</AppText>
-                            <AppText mono weight="bold" color={colors.white} style={{ fontSize: 13, lineHeight: 17 }}>{`${v}${unit}`}</AppText>
+                          <View
+                            style={{
+                              backgroundColor: colors.navy,
+                              borderRadius: 8,
+                              paddingHorizontal: 9,
+                              paddingVertical: 6,
+                            }}
+                          >
+                            <AppText
+                              weight="semibold"
+                              color="#9FB3D1"
+                              style={{ fontSize: 10, lineHeight: 13 }}
+                            >{`${cat} · ${s.label}`}</AppText>
+                            <AppText
+                              mono
+                              weight="bold"
+                              color={colors.white}
+                              style={{ fontSize: 13, lineHeight: 17 }}
+                            >{`${v}${unit}`}</AppText>
                           </View>
                         </View>
                       ) : null}

@@ -21,11 +21,51 @@ export function buildAlerts(o: Overview, base = '/enseignant'): Alert[] {
     const r = rateOf(c.results[seq]);
     const st = c.progress.status;
     const name = c.cls.name;
-    if (!r && open) out.push({ tone: 'blue', cls: name, tag: 'À saisir', text: `Résultats de la séquence ${seq} pas encore saisis`, icon: 'edit', href: `${base}/sequences` });
-    if (r && r.rate < 30) out.push({ tone: 'red', cls: name, tag: `${r.rate} %`, text: 'Taux de réussite sous le seuil de 30 %', icon: 'chart', href: `${base}/statistiques` });
-    if (st.key === 'late') out.push({ tone: 'red', cls: name, tag: `${-st.gap} leçons`, text: 'En retard sur la fiche de progression', icon: 'route', href: `${base}/progression?classe=${c.cls.id}` });
-    else if (st.key === 'slightlyLate') out.push({ tone: 'amber', cls: name, tag: `${-st.gap} leçons`, text: 'Léger retard sur la fiche de progression', icon: 'clock', href: `${base}/progression?classe=${c.cls.id}` });
-    if (r && Math.abs(r.rateGirls - r.rateBoys) >= 15) out.push({ tone: 'amber', cls: name, tag: `${Math.abs(r.rateGirls - r.rateBoys)} pts`, text: 'Écart important entre filles et garçons', icon: 'users', href: `${base}/statistiques` });
+    if (!r && open)
+      out.push({
+        tone: 'blue',
+        cls: name,
+        tag: 'À saisir',
+        text: `Résultats de la séquence ${seq} pas encore saisis`,
+        icon: 'edit',
+        href: `${base}/sequences`,
+      });
+    if (r && r.rate < 30)
+      out.push({
+        tone: 'red',
+        cls: name,
+        tag: `${r.rate} %`,
+        text: 'Taux de réussite sous le seuil de 30 %',
+        icon: 'chart',
+        href: `${base}/statistiques`,
+      });
+    if (st.key === 'late')
+      out.push({
+        tone: 'red',
+        cls: name,
+        tag: `${-st.gap} leçons`,
+        text: 'En retard sur la fiche de progression',
+        icon: 'route',
+        href: `${base}/progression?classe=${c.cls.id}`,
+      });
+    else if (st.key === 'slightlyLate')
+      out.push({
+        tone: 'amber',
+        cls: name,
+        tag: `${-st.gap} leçons`,
+        text: 'Léger retard sur la fiche de progression',
+        icon: 'clock',
+        href: `${base}/progression?classe=${c.cls.id}`,
+      });
+    if (r && Math.abs(r.rateGirls - r.rateBoys) >= 15)
+      out.push({
+        tone: 'amber',
+        cls: name,
+        tag: `${Math.abs(r.rateGirls - r.rateBoys)} pts`,
+        text: 'Écart important entre filles et garçons',
+        icon: 'users',
+        href: `${base}/statistiques`,
+      });
   }
   return out;
 }
@@ -38,7 +78,11 @@ export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) 
   const alerts = buildAlerts(overview);
   return (
     <Card i={i} style={{ flex: 1 }}>
-      <SectionTitle title="Alertes" sub="Générées à partir de vos données" right={<Badge label={`${alerts.length}`} tone={alerts.length ? 'red' : 'green'} />} />
+      <SectionTitle
+        title="Alertes"
+        sub="Générées à partir de vos données"
+        right={<Badge label={`${alerts.length}`} tone={alerts.length ? 'red' : 'green'} />}
+      />
       {alerts.length === 0 ? <AppText>Aucune alerte. Tout est en ordre.</AppText> : null}
       <View style={{ gap: 10 }}>
         {alerts.slice(0, 6).map((a, k) => (
@@ -47,9 +91,27 @@ export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) 
             {...ds({ row: '1' })}
             accessibilityRole="link"
             onPress={() => router.push(a.href as never)}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: '#FAFBFC' }}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 12,
+              padding: 12,
+              borderRadius: 14,
+              borderWidth: 1,
+              borderColor: colors.border,
+              backgroundColor: '#FAFBFC',
+            }}
           >
-            <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: bg(a.tone), alignItems: 'center', justifyContent: 'center' }}>
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 10,
+                backgroundColor: bg(a.tone),
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
               <Icon name={a.icon} size={17} color={fg(a.tone)} />
             </View>
             <View style={{ flex: 1 }}>
@@ -60,7 +122,14 @@ export function Alerts({ overview, i = 6 }: { overview: Overview; i?: number }) 
                 {a.text}
               </AppText>
             </View>
-            <View style={{ backgroundColor: bg(a.tone), borderRadius: 999, paddingHorizontal: 9, paddingVertical: 4 }}>
+            <View
+              style={{
+                backgroundColor: bg(a.tone),
+                borderRadius: 999,
+                paddingHorizontal: 9,
+                paddingVertical: 4,
+              }}
+            >
               <AppText mono weight="bold" color={fg(a.tone)} style={{ fontSize: 12 }}>
                 {a.tag}
               </AppText>

@@ -1,5 +1,5 @@
 // Welcome page ("/"): the prototype's home page. White background, no texture.
-import { useRef, type ComponentRef } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -13,11 +13,10 @@ import { Method, Steps, TimesBand } from './components/Steps';
 
 export function LandingScreen() {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const pos = useRef<Partial<Record<SectionKey, number>>>({});
-  const mark = (k: SectionKey) => (y: number) => {
-    pos.current[k] = y;
-  };
-  const jump = (k: SectionKey) => scroll.current?.scrollTo({ y: Math.max(0, (pos.current[k] ?? 0) - 64), animated: true });
+  const [pos, setPos] = useState<Partial<Record<SectionKey, number>>>({});
+  const mark = (k: SectionKey) => (y: number) => setPos((p) => (p[k] === y ? p : { ...p, [k]: y }));
+  const jump = (k: SectionKey) =>
+    scroll.current?.scrollTo({ y: Math.max(0, (pos[k] ?? 0) - 64), animated: true });
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.white }}>

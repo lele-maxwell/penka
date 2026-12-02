@@ -4,7 +4,8 @@
 // React Native on phones ignores `dataSet`, so these are safe everywhere.
 type DataSet = { dataSet?: Record<string, string> };
 
-export type Anim = 'up' | 'fade' | 'panel' | 'bar' | 'barx' | 'reveal' | 'spin' | 'float' | 'toast' | 'pop' | 'blob';
+export type Anim =
+  'up' | 'fade' | 'panel' | 'bar' | 'barx' | 'reveal' | 'spin' | 'float' | 'toast' | 'pop' | 'blob';
 
 export const anim = (name: Anim, delay?: number): DataSet => ({
   dataSet: delay ? { a: name, d: String(Math.min(10, delay)) } : { a: name },

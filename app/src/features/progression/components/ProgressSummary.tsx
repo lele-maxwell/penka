@@ -10,7 +10,13 @@ import { colors } from '@/theme';
 
 import { signed } from '../../teacher/components/format';
 
-type Props = { title: string; progress: ClassProgress; lessons: NationalLesson[]; doneIds: Set<string>; week: number };
+type Props = {
+  title: string;
+  progress: ClassProgress;
+  lessons: NationalLesson[];
+  doneIds: Set<string>;
+  week: number;
+};
 
 export function ProgressSummary({ title, progress: p, lessons, doneIds, week }: Props) {
   const st = p.status;
@@ -28,11 +34,19 @@ export function ProgressSummary({ title, progress: p, lessons, doneIds, week }: 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 }}>
         <View>
           <AppText variant="small">{title}</AppText>
-          <AppText weight="extrabold" color={colors.text} style={{ fontSize: 22, lineHeight: 28, letterSpacing: -0.5, marginTop: 4 }}>
+          <AppText
+            weight="extrabold"
+            color={colors.text}
+            style={{ fontSize: 22, lineHeight: 28, letterSpacing: -0.5, marginTop: 4 }}
+          >
             {`${p.done} leçons faites sur ${p.total}`}
           </AppText>
         </View>
-        <Badge label={st.key === 'onTrack' ? st.label : `${st.label} · ${signed(st.gap)}`} tone={st.tone} dot />
+        <Badge
+          label={st.key === 'onTrack' ? st.label : `${st.label} · ${signed(st.gap)}`}
+          tone={st.tone}
+          dot
+        />
       </View>
       <View style={{ marginTop: 20 }}>
         <ProgressBar value={p.donePct} marker={p.expectedPct} height={14} color={bar} />

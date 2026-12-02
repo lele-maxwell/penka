@@ -6,16 +6,37 @@ import { AppText } from '@/components/ui';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { colors } from '@/theme';
 
-export function Inner({ children, style, max = 1200 }: { children: ReactNode; style?: ViewStyle; max?: number }) {
+export function Inner({
+  children,
+  style,
+  max = 1200,
+}: {
+  children: ReactNode;
+  style?: ViewStyle;
+  max?: number;
+}) {
   const { isPhone } = useBreakpoint();
   return (
-    <View style={[{ width: '100%', maxWidth: max, alignSelf: 'center', paddingHorizontal: isPhone ? 16 : 32 }, style]}>
+    <View
+      style={[
+        { width: '100%', maxWidth: max, alignSelf: 'center', paddingHorizontal: isPhone ? 16 : 32 },
+        style,
+      ]}
+    >
       {children}
     </View>
   );
 }
 
-export function Band({ children, grey, onLayout }: { children: ReactNode; grey?: boolean; onLayout?: (y: number) => void }) {
+export function Band({
+  children,
+  grey,
+  onLayout,
+}: {
+  children: ReactNode;
+  grey?: boolean;
+  onLayout?: (y: number) => void;
+}) {
   const { isDesktop } = useBreakpoint();
   return (
     <View
@@ -48,7 +69,12 @@ export function BigTitle({ children, style }: { children: string; style?: ViewSt
       accessibilityRole="header"
       color={colors.text}
       style={[
-        { fontSize: isDesktop ? 36 : 27, lineHeight: isDesktop ? 42 : 33, letterSpacing: isDesktop ? -1 : -0.8, marginTop: 10 },
+        {
+          fontSize: isDesktop ? 36 : 27,
+          lineHeight: isDesktop ? 42 : 33,
+          letterSpacing: isDesktop ? -1 : -0.8,
+          marginTop: 10,
+        },
         style,
       ]}
     >

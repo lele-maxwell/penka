@@ -24,12 +24,33 @@ export function Donut({ value, size = 120, color = colors.accent, label, sub }: 
         <View {...anim('spin')} style={{ position: 'absolute', top: 0, left: 0 }}>
           <Svg width={size} height={size}>
             {v > 0 ? (
-              <Path d={`M${c},${c - r} A${r},${r} 0 ${large} 1 ${x},${y}`} stroke={color} strokeWidth={10} fill="none" strokeLinecap="round" />
+              <Path
+                d={`M${c},${c - r} A${r},${r} 0 ${large} 1 ${x},${y}`}
+                stroke={color}
+                strokeWidth={10}
+                fill="none"
+                strokeLinecap="round"
+              />
             ) : null}
           </Svg>
         </View>
-        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
-          <AppText mono weight="bold" color={colors.text} style={{ fontSize: size / 5.2 }}>{`${value}%`}</AppText>
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <AppText
+            mono
+            weight="bold"
+            color={colors.text}
+            style={{ fontSize: size / 5.2 }}
+          >{`${value}%`}</AppText>
         </View>
       </View>
       {label ? (

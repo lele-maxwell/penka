@@ -20,7 +20,10 @@ export const MORE = '__plus';
 export function BottomTabs({ items, isActive, onNavigate, moreOpen, onMore }: Props) {
   const main = items.length > 5 ? items.slice(0, 4) : items;
   const extra = items.length > 5 ? items.slice(4) : [];
-  const tabs: NavItem[] = [...main, ...(extra.length ? [{ href: MORE, label: 'Plus', icon: 'menu' as const }] : [])];
+  const tabs: NavItem[] = [
+    ...main,
+    ...(extra.length ? [{ href: MORE, label: 'Plus', icon: 'menu' as const }] : []),
+  ];
   return (
     <View
       {...ds({ blur: '1' })}
@@ -38,7 +41,8 @@ export function BottomTabs({ items, isActive, onNavigate, moreOpen, onMore }: Pr
       }}
     >
       {tabs.map((n) => {
-        const on = n.href === MORE ? moreOpen || extra.some((x) => isActive(x.href)) : isActive(n.href) && !moreOpen;
+        const on =
+          n.href === MORE ? moreOpen || extra.some((x) => isActive(x.href)) : isActive(n.href) && !moreOpen;
         return (
           <Pressable
             key={n.href}
@@ -49,7 +53,14 @@ export function BottomTabs({ items, isActive, onNavigate, moreOpen, onMore }: Pr
             onPress={() => (n.href === MORE ? onMore() : onNavigate(n.href))}
             style={{ flex: 1, alignItems: 'center', paddingVertical: 4, minHeight: 52 }}
           >
-            <View style={{ paddingHorizontal: 14, paddingVertical: 4, borderRadius: 999, backgroundColor: on ? colors.light : 'transparent' }}>
+            <View
+              style={{
+                paddingHorizontal: 14,
+                paddingVertical: 4,
+                borderRadius: 999,
+                backgroundColor: on ? colors.light : 'transparent',
+              }}
+            >
               <Icon name={n.icon} size={19} color={on ? colors.navy : colors.muted} />
             </View>
             <AppText

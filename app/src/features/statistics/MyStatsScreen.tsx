@@ -36,7 +36,10 @@ export function MyStatsScreen() {
           return (
             <>
               <Chips
-                items={SEQUENCES.filter((s) => s <= ov.currentSequence).map((s) => ({ key: String(s), label: `Séquence ${s}` }))}
+                items={SEQUENCES.filter((s) => s <= ov.currentSequence).map((s) => ({
+                  key: String(s),
+                  label: `Séquence ${s}`,
+                }))}
                 value={String(seq)}
                 onChange={(k) => setPicked(Number(k))}
               />

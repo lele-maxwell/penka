@@ -12,8 +12,23 @@ import { Band, BigTitle, Eyebrow, Inner } from './Section';
 export function ReferenceStrip() {
   const { isDesktop } = useBreakpoint();
   return (
-    <View style={{ borderBottomWidth: 1, borderColor: colors.border, backgroundColor: colors.background, paddingVertical: 26 }}>
-      <Inner style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: isDesktop ? 40 : 18 }}>
+    <View
+      style={{
+        borderBottomWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.background,
+        paddingVertical: 26,
+      }}
+    >
+      <Inner
+        style={{
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: isDesktop ? 40 : 18,
+        }}
+      >
         <AppText variant="label">Construit sur</AppText>
         {REFERENCES.map((t) => (
           <AppText key={t} weight="semibold" color={colors.textSoft} style={{ fontSize: 13 }}>
@@ -32,10 +47,12 @@ export function Features({ onLayout }: { onLayout: (y: number) => void }) {
       <Inner style={{ flexDirection: wide ? 'row' : 'column', gap: 40 }}>
         <View style={{ flex: wide ? 4 : undefined, gap: 12 }}>
           <Eyebrow>Fonctionnalités</Eyebrow>
-          <BigTitle style={{ marginTop: 0 }}>Tout ce que le Conseil d’Enseignement demande, sans calcul.</BigTitle>
+          <BigTitle style={{ marginTop: 0 }}>
+            Tout ce que le Conseil d’Enseignement demande, sans calcul.
+          </BigTitle>
           <AppText color={colors.muted}>
-            Couverture des programmes, statistiques des résultats, analyse et plan d’action : chaque rubrique est
-            produite à partir de ce que l’enseignant saisit une seule fois.
+            Couverture des programmes, statistiques des résultats, analyse et plan d’action : chaque rubrique
+            est produite à partir de ce que l’enseignant saisit une seule fois.
           </AppText>
         </View>
         <View style={{ flex: wide ? 8 : undefined, flexDirection: 'row', flexWrap: 'wrap', gap: 18 }}>

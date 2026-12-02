@@ -10,7 +10,12 @@ export const rateOf = (r: SequenceResult | undefined) => (r ? summarize([r]) : n
 
 /** "Mercredi 2 décembre 2026". */
 export function todayLabel(now = new Date()) {
-  const s = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const s = now.toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 

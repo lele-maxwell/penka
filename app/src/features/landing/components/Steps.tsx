@@ -13,10 +13,22 @@ export function TimesBand() {
   const { isDesktop: wide } = useBreakpoint();
   return (
     <View {...ds({ inkBg: '1' })} style={{ backgroundColor: colors.navy }}>
-      <Inner style={{ paddingVertical: wide ? 64 : 44, flexDirection: 'row', flexWrap: 'wrap', gap: wide ? 32 : 24 }}>
+      <Inner
+        style={{
+          paddingVertical: wide ? 64 : 44,
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          gap: wide ? 32 : 24,
+        }}
+      >
         {BAND.map(([v, l]) => (
           <View key={l} style={{ flexGrow: 1, flexBasis: 220 }}>
-            <AppText mono weight="extrabold" color={colors.white} style={{ fontSize: wide ? 48 : 36, lineHeight: wide ? 56 : 44 }}>
+            <AppText
+              mono
+              weight="extrabold"
+              color={colors.white}
+              style={{ fontSize: wide ? 48 : 36, lineHeight: wide ? 56 : 44 }}
+            >
               {v}
             </AppText>
             <AppText color="rgba(255,255,255,0.7)" style={{ fontSize: 15, marginTop: 4 }}>
@@ -40,13 +52,35 @@ export function Steps() {
             <View
               key={s.title}
               {...anim('up', i + 1)}
-              style={{ flexGrow: 1, flexBasis: 260, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 20, backgroundColor: colors.white }}
+              style={{
+                flexGrow: 1,
+                flexBasis: 260,
+                borderWidth: 1,
+                borderColor: colors.border,
+                borderRadius: 18,
+                padding: 20,
+                backgroundColor: colors.white,
+              }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                <View style={{ width: 40, height: 40, borderRadius: 11, backgroundColor: colors.light, alignItems: 'center', justifyContent: 'center' }}>
+                <View
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 11,
+                    backgroundColor: colors.light,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <Icon name={s.icon} size={18} color={colors.navy} />
                 </View>
-                <AppText mono weight="extrabold" color={colors.border} style={{ fontSize: 26, lineHeight: 30 }}>
+                <AppText
+                  mono
+                  weight="extrabold"
+                  color={colors.border}
+                  style={{ fontSize: 26, lineHeight: 30 }}
+                >
                   {`0${i + 1}`}
                 </AppText>
               </View>
@@ -88,14 +122,27 @@ export function Method({ onLayout }: { onLayout: (y: number) => void }) {
             <BigTitle>Trois gestes, un rapport complet</BigTitle>
           </View>
           <AppText color={colors.muted} style={{ maxWidth: 420 }}>
-            Les taux, les synthèses par niveau et les tableaux du conseil sont calculés. L’enseignant ne saisit jamais
-            un total.
+            Les taux, les synthèses par niveau et les tableaux du conseil sont calculés. L’enseignant ne
+            saisit jamais un total.
           </AppText>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, marginTop: 34 }}>
           {METHOD.map((m, i) => (
-            <View key={m.title} {...anim('up', i + 1)} style={{ flexGrow: 1, flexBasis: 280, flexDirection: 'row', gap: 16 }}>
-              <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: colors.navy, alignItems: 'center', justifyContent: 'center' }}>
+            <View
+              key={m.title}
+              {...anim('up', i + 1)}
+              style={{ flexGrow: 1, flexBasis: 280, flexDirection: 'row', gap: 16 }}
+            >
+              <View
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
+                  backgroundColor: colors.navy,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
                 <AppText mono weight="extrabold" color={colors.white} style={{ fontSize: 18 }}>
                   {i + 1}
                 </AppText>

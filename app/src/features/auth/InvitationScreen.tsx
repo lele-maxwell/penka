@@ -39,7 +39,11 @@ export function InvitationScreen() {
   }
 
   const inv = invitation.data;
-  const value = account ?? { fullName: inv.fullName, email: inv.contact.includes('@') ? inv.contact : '', password: '' };
+  const value = account ?? {
+    fullName: inv.fullName,
+    email: inv.contact.includes('@') ? inv.contact : '',
+    password: '',
+  };
   const errors = fieldErrors(accountSchema, value);
   const firstName = inv.fullName.split(' ').slice(1).join(' ') || inv.fullName;
 
@@ -55,8 +59,20 @@ export function InvitationScreen() {
       sub={`${inv.hodName}, chef de département, vous invite à rejoindre :`}
       back={BACK}
       top={
-        <View {...anim('fade')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-          <View style={{ width: 40, height: 40, borderRadius: 11, backgroundColor: colors.light, alignItems: 'center', justifyContent: 'center' }}>
+        <View
+          {...anim('fade')}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 18 }}
+        >
+          <View
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 11,
+              backgroundColor: colors.light,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
             <Icon name="mail" size={18} color={colors.navy} />
           </View>
           <AppText variant="small" style={{ flex: 1 }}>{`Invitation envoyée à ${inv.contact}`}</AppText>
@@ -75,11 +91,24 @@ export function InvitationScreen() {
           alignItems: 'center',
         }}
       >
-        <View style={{ width: 40, height: 40, borderRadius: 11, backgroundColor: colors.navy, alignItems: 'center', justifyContent: 'center' }}>
+        <View
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 11,
+            backgroundColor: colors.navy,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <Icon name="building" size={18} color={colors.white} />
         </View>
         <View style={{ flex: 1 }}>
-          <AppText weight="bold" color={colors.text} style={{ fontSize: 15 }}>{`Département ${inv.department.subjectName}`}</AppText>
+          <AppText
+            weight="bold"
+            color={colors.text}
+            style={{ fontSize: 15 }}
+          >{`Département ${inv.department.subjectName}`}</AppText>
           <AppText color={colors.muted} style={{ fontSize: 13, marginTop: 2 }}>
             {`${inv.department.schoolName}, ${inv.department.town} · ${inv.department.schoolYear}`}
           </AppText>
@@ -89,15 +118,25 @@ export function InvitationScreen() {
         </AppText>
       </View>
       {inv.expired ? (
-        <Notice tone="warning">Cette invitation a expiré. Demandez à votre chef de département de la renvoyer.</Notice>
+        <Notice tone="warning">
+          Cette invitation a expiré. Demandez à votre chef de département de la renvoyer.
+        </Notice>
       ) : (
         <>
           <AccountFields value={value} onChange={setAccount} errors={showErrors ? errors : {}} />
           {error ? <Notice tone="error">{error}</Notice> : null}
-          <Button label="Rejoindre le département" big full icon="arrowRight" loading={busy} onPress={accept} style={{ marginTop: 8 }} />
+          <Button
+            label="Rejoindre le département"
+            big
+            full
+            icon="arrowRight"
+            loading={busy}
+            onPress={accept}
+            style={{ marginTop: 8 }}
+          />
           <AppText variant="small">
-            Vous êtes déjà dans un autre département ? Le même compte suffit : vous passerez de l’un à l’autre depuis
-            le menu.
+            Vous êtes déjà dans un autre département ? Le même compte suffit : vous passerez de l’un à l’autre
+            depuis le menu.
           </AppText>
         </>
       )}

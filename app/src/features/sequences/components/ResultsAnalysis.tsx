@@ -15,7 +15,12 @@ export function ResultsAnalysis({ classes, sequence: s }: Props) {
     <>
       <Row>
         <Col grow={2} min={420}>
-          <RatesChart classes={classes} sequence={s} title={`Taux de réussite · Séquence ${s}`} sub="Garçons, filles et total par classe" />
+          <RatesChart
+            classes={classes}
+            sequence={s}
+            title={`Taux de réussite · Séquence ${s}`}
+            sub="Garçons, filles et total par classe"
+          />
         </Col>
         <Col min={300}>
           <Card i={6} style={{ flex: 1 }}>
@@ -39,11 +44,34 @@ export function ResultsAnalysis({ classes, sequence: s }: Props) {
       <Card i={7}>
         <SectionTitle title="Tableau statistique" sub={`Séquence ${s} · format du Conseil d’Enseignement`} />
         <Table
-          head={['Classe', 'Évalués G', 'Évalués F', 'Total', '≥10 G', '≥10 F', '≥10 T', 'Taux G', 'Taux F', 'Taux T']}
+          head={[
+            'Classe',
+            'Évalués G',
+            'Évalués F',
+            'Total',
+            '≥10 G',
+            '≥10 F',
+            '≥10 T',
+            'Taux G',
+            'Taux F',
+            'Taux T',
+          ]}
           flex={[1.6, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
           rows={classes.map((c) => {
             const r = rateOf(c.results[s]);
-            if (!r) return [c.cls.name, '—', '—', '—', '—', '—', '—', '—', '—', <Badge key="b" label="À saisir" tone="grey" />];
+            if (!r)
+              return [
+                c.cls.name,
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                '—',
+                <Badge key="b" label="À saisir" tone="grey" />,
+              ];
             return [
               c.cls.name,
               r.evaluatedBoys,

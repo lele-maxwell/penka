@@ -8,7 +8,14 @@ import { anim, colors, fontFamily } from '@/theme';
 import type { Series } from './types';
 import { useChartWidth } from './useChartWidth';
 
-type Props = { labels: string[]; series: Series[]; height?: number; max?: number; unit?: string; label: string };
+type Props = {
+  labels: string[];
+  series: Series[];
+  height?: number;
+  max?: number;
+  unit?: string;
+  label: string;
+};
 
 export function LineChart({ labels, series, height = 220, max = 100, unit = '%', label }: Props) {
   const [w, onLayout] = useChartWidth(600);
@@ -29,7 +36,9 @@ export function LineChart({ labels, series, height = 220, max = 100, unit = '%',
       s.values.forEach((v, i) => {
         if (v !== null) li = i;
       });
-      return li < 0 ? null : { name: s.label, v: s.values[li] as number, x: x(li), y: y(s.values[li] as number) };
+      return li < 0
+        ? null
+        : { name: s.label, v: s.values[li] as number, x: x(li), y: y(s.values[li] as number) };
     })
     .filter((e): e is { name: string; v: number; x: number; y: number } => !!e)
     .sort((p, q) => p.y - q.y);
@@ -49,13 +58,28 @@ export function LineChart({ labels, series, height = 220, max = 100, unit = '%',
         {ticks.map((t) => (
           <G key={t}>
             <Line x1={padL} x2={w - padR} y1={y(t)} y2={y(t)} stroke={t === 0 ? '#CBD4E1' : '#EEF2F7'} />
-            <SvgText fontFamily={fontFamily.medium} x={padL - 8} y={y(t) + 4} fontSize={10} fill={colors.muted} textAnchor="end">
+            <SvgText
+              fontFamily={fontFamily.medium}
+              x={padL - 8}
+              y={y(t) + 4}
+              fontSize={10}
+              fill={colors.muted}
+              textAnchor="end"
+            >
               {`${Math.round(t)}`}
             </SvgText>
           </G>
         ))}
         {labels.map((l, i) => (
-          <SvgText key={l} fontFamily={fontFamily.medium} x={x(i)} y={height - 8} fontSize={11} fill={colors.textSoft} textAnchor="middle">
+          <SvgText
+            key={l}
+            fontFamily={fontFamily.medium}
+            x={x(i)}
+            y={height - 8}
+            fontSize={11}
+            fill={colors.textSoft}
+            textAnchor="middle"
+          >
             {l}
           </SvgText>
         ))}
@@ -63,23 +87,49 @@ export function LineChart({ labels, series, height = 220, max = 100, unit = '%',
       <View {...anim('reveal')} style={{ position: 'absolute', left: 0, top: 0 }}>
         <Svg width={w} height={height}>
           {series.map((s, si) => {
-            const pts = s.values.map((v, i) => (v === null ? null : [x(i), y(v)])).filter((p): p is number[] => !!p);
+            const pts = s.values
+              .map((v, i) => (v === null ? null : [x(i), y(v)]))
+              .filter((p): p is number[] => !!p);
             const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
-            const area = pts.length > 1 ? `${d} L${pts[pts.length - 1][0]},${y(0)} L${pts[0][0]},${y(0)} Z` : '';
+            const area =
+              pts.length > 1 ? `${d} L${pts[pts.length - 1][0]},${y(0)} L${pts[0][0]},${y(0)} Z` : '';
             return (
               <G key={s.label}>
                 {si === 0 && area ? <Path d={area} fill={`url(#lg${si})`} /> : null}
                 {pts.length > 1 ? (
-                  <Path d={d} stroke={s.color} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+                  <Path
+                    d={d}
+                    stroke={s.color}
+                    strokeWidth={2.5}
+                    fill="none"
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                  />
                 ) : null}
                 {pts.map((p, i) => (
-                  <Circle key={i} cx={p[0]} cy={p[1]} r={4.5} fill={colors.white} stroke={s.color} strokeWidth={2.5} />
+                  <Circle
+                    key={i}
+                    cx={p[0]}
+                    cy={p[1]}
+                    r={4.5}
+                    fill={colors.white}
+                    stroke={s.color}
+                    strokeWidth={2.5}
+                  />
                 ))}
               </G>
             );
           })}
           {ends.map((l) => (
-            <SvgText key={l.name} fontFamily={fontFamily.bold} x={l.x + 10} y={l.y + 4} fontSize={11} fill={colors.textSoft} textAnchor="start">
+            <SvgText
+              key={l.name}
+              fontFamily={fontFamily.bold}
+              x={l.x + 10}
+              y={l.y + 4}
+              fontSize={11}
+              fill={colors.textSoft}
+              textAnchor="start"
+            >
               {`${l.v}${unit}`}
             </SvgText>
           ))}

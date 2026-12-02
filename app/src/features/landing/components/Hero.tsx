@@ -19,7 +19,14 @@ export function Hero() {
   const { isDesktop: wide } = useBreakpoint();
   const big = { fontSize: wide ? 44 : 34, letterSpacing: wide ? -1.4 : -1 };
   return (
-    <View style={{ overflow: 'hidden', borderBottomWidth: 1, borderColor: colors.border, backgroundColor: colors.white }}>
+    <View
+      style={{
+        overflow: 'hidden',
+        borderBottomWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.white,
+      }}
+    >
       <Inner
         max={1360}
         style={{
@@ -50,7 +57,14 @@ export function Hero() {
               shadows.card,
             ]}
           >
-            <View style={{ backgroundColor: colors.accent, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 }}>
+            <View
+              style={{
+                backgroundColor: colors.accent,
+                borderRadius: 999,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+              }}
+            >
               <AppText weight="extrabold" color={colors.white} style={{ fontSize: 11 }}>
                 Nouveau
               </AppText>
@@ -76,18 +90,45 @@ export function Hero() {
               .
             </AppText>
           </View>
-          <AppText {...anim('up', 3)} color={colors.muted} style={{ fontSize: 17, lineHeight: 28, marginTop: 20, maxWidth: 580 }}>
-            Chef de département, créez votre département et invitez vos enseignants. Penka suit la progression de
-            chaque classe face au programme national, calcule les statistiques de chaque séquence et prépare le
-            rapport du Conseil d’Enseignement.
+          <AppText
+            {...anim('up', 3)}
+            color={colors.muted}
+            style={{ fontSize: 17, lineHeight: 28, marginTop: 20, maxWidth: 580 }}
+          >
+            Chef de département, créez votre département et invitez vos enseignants. Penka suit la progression
+            de chaque classe face au programme national, calcule les statistiques de chaque séquence et
+            prépare le rapport du Conseil d’Enseignement.
           </AppText>
           <View {...anim('up', 4)} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 30 }}>
-            <Button label="Créer mon département" big icon="arrowRight" full={!wide} onPress={() => router.push('/inscription')} />
-            <Button label="Se connecter" big kind="outline" icon="lock" full={!wide} onPress={() => router.push('/connexion')} />
+            <Button
+              label="Créer mon département"
+              big
+              icon="arrowRight"
+              full={!wide}
+              style={wide ? undefined : { width: '100%' }}
+              onPress={() => router.push('/inscription')}
+            />
+            <Button
+              label="Se connecter"
+              big
+              kind="outline"
+              icon="lock"
+              full={!wide}
+              style={wide ? undefined : { width: '100%' }}
+              onPress={() => router.push('/connexion')}
+            />
           </View>
           <View
             {...anim('up', 5)}
-            style={{ flexDirection: 'row', gap: wide ? 44 : 24, marginTop: 42, paddingTop: 26, borderTopWidth: 1, borderColor: colors.border, maxWidth: 520 }}
+            style={{
+              flexDirection: 'row',
+              gap: wide ? 44 : 24,
+              marginTop: 42,
+              paddingTop: 26,
+              borderTopWidth: 1,
+              borderColor: colors.border,
+              maxWidth: 520,
+            }}
           >
             {[
               ['Toutes', 'les matières'],
@@ -95,7 +136,12 @@ export function Hero() {
               ['0', 'total calculé à la main'],
             ].map(([v, l]) => (
               <View key={l} style={{ flex: wide ? undefined : 1 }}>
-                <AppText mono weight="extrabold" color={colors.navy} style={{ fontSize: wide ? 30 : 26, lineHeight: wide ? 36 : 32 }}>
+                <AppText
+                  mono
+                  weight="extrabold"
+                  color={colors.navy}
+                  style={{ fontSize: wide ? 30 : 26, lineHeight: wide ? 36 : 32 }}
+                >
                   {v}
                 </AppText>
                 <AppText variant="small" style={{ marginTop: 2 }}>
@@ -113,10 +159,19 @@ export function Hero() {
 
 function Preview({ wide }: { wide: boolean }) {
   return (
-    <View {...anim('panel')} style={{ flex: wide ? 6.4 : undefined, width: '100%', maxWidth: wide ? 900 : 640 }}>
+    <View
+      {...anim('panel')}
+      style={{ flex: wide ? 6.4 : undefined, width: '100%', maxWidth: wide ? 900 : 640 }}
+    >
       <View
         style={[
-          { backgroundColor: colors.white, borderRadius: wide ? 18 : 14, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+          {
+            backgroundColor: colors.white,
+            borderRadius: wide ? 18 : 14,
+            borderWidth: 1,
+            borderColor: colors.border,
+            overflow: 'hidden',
+          },
           shadows.raised,
         ]}
       >
@@ -166,7 +221,9 @@ function Preview({ wide }: { wide: boolean }) {
       <View
         {...ds({ a: 'float' })}
         style={[
-          wide ? { position: 'absolute', left: -30, bottom: -34 } : { marginTop: 14, alignSelf: 'flex-start' },
+          wide
+            ? { position: 'absolute', left: -30, bottom: -34 }
+            : { marginTop: 14, alignSelf: 'flex-start' },
           {
             backgroundColor: colors.white,
             borderRadius: 16,
@@ -181,7 +238,16 @@ function Preview({ wide }: { wide: boolean }) {
           shadows.raised,
         ]}
       >
-        <View style={{ width: 30, height: 30, borderRadius: 8, backgroundColor: colors.light, alignItems: 'center', justifyContent: 'center' }}>
+        <View
+          style={{
+            width: 30,
+            height: 30,
+            borderRadius: 8,
+            backgroundColor: colors.light,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <Icon name="wifi" size={16} color={colors.green} />
         </View>
         <View>

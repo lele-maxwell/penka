@@ -14,7 +14,9 @@ import { signed } from '../../teacher/components/format';
 
 const barColor = (k: string) => (k === 'late' ? colors.red : k === 'slightlyLate' ? '#F59E0B' : colors.navy);
 const statusLabel = (c: ClassOverview) =>
-  c.progress.status.key === 'onTrack' ? c.progress.status.label : `${c.progress.status.label} · ${signed(c.progress.status.gap)}`;
+  c.progress.status.key === 'onTrack'
+    ? c.progress.status.label
+    : `${c.progress.status.label} · ${signed(c.progress.status.gap)}`;
 
 export function ProgressTab({ classes, week }: { classes: ClassOverview[]; week: number }) {
   const [view, setView] = useState<'classes' | 'examens'>('classes');
@@ -35,17 +37,42 @@ export function ProgressTab({ classes, week }: { classes: ClassOverview[]; week:
           <SectionTitle
             title="Leçons faites et attendues"
             sub={`Semaine ${week} · trait foncé = position attendue aujourd’hui selon la fiche`}
-            right={<Legend items={[{ color: colors.navy, label: 'À jour / avance' }, { color: '#F59E0B', label: 'Léger retard' }, { color: colors.red, label: 'En retard' }]} />}
+            right={
+              <Legend
+                items={[
+                  { color: colors.navy, label: 'À jour / avance' },
+                  { color: '#F59E0B', label: 'Léger retard' },
+                  { color: colors.red, label: 'En retard' },
+                ]}
+              />
+            }
           />
           {classes.map((c) => {
             const p = c.progress;
-            const bar = <ProgressBar value={p.donePct} marker={p.expectedPct} color={barColor(p.status.key)} />;
-            const count = <AppText mono variant="small" weight="bold" color={colors.text}>{`${p.done}/${p.expected}`}</AppText>;
+            const bar = (
+              <ProgressBar value={p.donePct} marker={p.expectedPct} color={barColor(p.status.key)} />
+            );
+            const count = (
+              <AppText
+                mono
+                variant="small"
+                weight="bold"
+                color={colors.text}
+              >{`${p.done}/${p.expected}`}</AppText>
+            );
             if (narrow) {
               return (
-                <View key={c.cls.id} style={{ paddingVertical: 12, borderTopWidth: 1, borderColor: '#EEF2F7' }}>
+                <View
+                  key={c.cls.id}
+                  style={{ paddingVertical: 12, borderTopWidth: 1, borderColor: '#EEF2F7' }}
+                >
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 9 }}>
-                    <AppText weight="bold" color={colors.text} style={{ flex: 1, fontSize: 14 }} numberOfLines={1}>
+                    <AppText
+                      weight="bold"
+                      color={colors.text}
+                      style={{ flex: 1, fontSize: 14 }}
+                      numberOfLines={1}
+                    >
                       {`${c.cls.name} · ${c.teacher?.fullName.split(' ')[0] ?? ''}`}
                     </AppText>
                     <Badge label={statusLabel(c)} tone={p.status.tone} dot />
@@ -58,7 +85,17 @@ export function ProgressTab({ classes, week }: { classes: ClassOverview[]; week:
               );
             }
             return (
-              <View key={c.cls.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderTopWidth: 1, borderColor: '#EEF2F7' }}>
+              <View
+                key={c.cls.id}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 12,
+                  paddingVertical: 8,
+                  borderTopWidth: 1,
+                  borderColor: '#EEF2F7',
+                }}
+              >
                 <View style={{ width: 130 }}>
                   <AppText weight="bold" color={colors.text} style={{ fontSize: 13 }}>
                     {c.cls.name}
@@ -97,8 +134,15 @@ export function ProgressTab({ classes, week }: { classes: ClassOverview[]; week:
                 <View style={{ marginTop: 14 }}>
                   <ProgressBar value={p.donePct} marker={p.expectedPct} />
                 </View>
-                <AppText variant="small" style={{ marginTop: 8 }}>{`${p.done}/${p.total} leçons · ${weeksLeft} semaines avant la fin de l’année`}</AppText>
-                <AppText weight="bold" color={ok ? colors.green : colors.red} style={{ marginTop: 8, fontSize: 13 }}>
+                <AppText
+                  variant="small"
+                  style={{ marginTop: 8 }}
+                >{`${p.done}/${p.total} leçons · ${weeksLeft} semaines avant la fin de l’année`}</AppText>
+                <AppText
+                  weight="bold"
+                  color={ok ? colors.green : colors.red}
+                  style={{ marginTop: 8, fontSize: 13 }}
+                >
                   {`Rythme nécessaire : ${need} leçon(s)/semaine ${ok ? '(tenable)' : '(rattrapage requis)'}`}
                 </AppText>
               </Card>

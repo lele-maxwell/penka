@@ -28,8 +28,11 @@ export function LoginScreen() {
     if (await run(email, password)) router.replace('/departements?suivant=1');
   };
 
-  const links: [string, string, string][] = [['Chef de département sans compte ?', 'Créer mon département', '/inscription']];
-  if (isMockApi) links.push(['Vous avez reçu une invitation ?', 'Rejoindre un département', '/invitation/DEMO-KAMGA']);
+  const links: [string, string, string][] = [
+    ['Chef de département sans compte ?', 'Créer mon département', '/inscription'],
+  ];
+  if (isMockApi)
+    links.push(['Vous avez reçu une invitation ?', 'Rejoindre un département', '/invitation/DEMO-KAMGA']);
 
   return (
     <View style={{ flex: 1, flexDirection: 'row', backgroundColor: colors.white }}>
@@ -37,26 +40,51 @@ export function LoginScreen() {
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ flexGrow: 1, justifyContent: wide ? 'center' : 'flex-start', padding: wide ? 24 : 0 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: wide ? 'center' : 'flex-start',
+          padding: wide ? 24 : 0,
+        }}
       >
         {!wide ? <LoginBand /> : null}
-        <View {...anim('up', 1)} style={{ width: '100%', maxWidth: 430, alignSelf: 'center', padding: wide ? 0 : 20, paddingTop: wide ? 0 : 22, paddingBottom: wide ? 0 : 32 }}>
+        <View
+          {...anim('up', 1)}
+          style={{
+            width: '100%',
+            maxWidth: 430,
+            alignSelf: 'center',
+            padding: wide ? 0 : 20,
+            paddingTop: wide ? 0 : 22,
+            paddingBottom: wide ? 0 : 32,
+          }}
+        >
           {wide ? (
-            <Pressable accessibilityRole="link" onPress={() => router.replace('/')} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 30 }}>
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => router.replace('/')}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 30 }}
+            >
               <Icon name="arrowLeft" size={15} color={colors.muted} />
               <AppText weight="medium" color={colors.muted} style={{ fontSize: 13 }}>
                 Retour à l’accueil
               </AppText>
             </Pressable>
           ) : null}
-          <AppText weight="extrabold" accessibilityRole="header" color={colors.text} style={{ fontSize: wide ? 32 : 26, lineHeight: wide ? 40 : 32, letterSpacing: -1 }}>
+          <AppText
+            weight="extrabold"
+            accessibilityRole="header"
+            color={colors.text}
+            style={{ fontSize: wide ? 32 : 26, lineHeight: wide ? 40 : 32, letterSpacing: -1 }}
+          >
             {'Bon retour '}
             <AppText weight="extrabold" color={colors.accent} style={{ fontSize: wide ? 38 : 30 }}>
               parmi nous
             </AppText>
           </AppText>
           <AppText color={colors.muted} style={{ marginTop: 6 }}>
-            {isMockApi ? 'Choisissez un profil de démonstration, ou saisissez vos identifiants.' : 'Connectez-vous avec votre adresse e-mail.'}
+            {isMockApi
+              ? 'Choisissez un profil de démonstration, ou saisissez vos identifiants.'
+              : 'Connectez-vous avec votre adresse e-mail.'}
           </AppText>
           <View style={{ gap: 16, marginTop: wide ? 26 : 20 }}>
             <DemoAccounts
@@ -85,16 +113,43 @@ export function LoginScreen() {
             />
             {error ? <Notice tone="error">{error}</Notice> : null}
           </View>
-          <Button label="Se connecter" big icon="arrowRight" full loading={busy} onPress={submit} style={{ marginTop: 24 }} />
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'center', marginTop: 16 }}>
+          <Button
+            label="Se connecter"
+            big
+            icon="arrowRight"
+            full
+            loading={busy}
+            onPress={submit}
+            style={{ marginTop: 24 }}
+          />
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 8,
+              justifyContent: 'center',
+              marginTop: 16,
+            }}
+          >
             <Icon name="shield" size={14} color={colors.muted} />
             <AppText variant="small">
               {isMockApi ? 'Démonstration : données fictives.' : 'Aucune donnée d’élève n’est enregistrée.'}
             </AppText>
           </View>
-          <View style={{ marginTop: 22, paddingTop: 18, borderTopWidth: 1, borderColor: colors.border, gap: 10 }}>
+          <View
+            style={{ marginTop: 22, paddingTop: 18, borderTopWidth: 1, borderColor: colors.border, gap: 10 }}
+          >
             {links.map(([q, l, href]) => (
-              <View key={l} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+              <View
+                key={l}
+                style={{
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                }}
+              >
                 <AppText color={colors.muted} style={{ fontSize: 13 }}>
                   {q}
                 </AppText>

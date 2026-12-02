@@ -58,8 +58,24 @@ export function ReportScreen() {
       sub={`Séquence ${seq} · même structure que le rapport du département`}
       actions={
         <>
-          {edited ? <Button label="Revenir au texte du système" kind="outline" small icon="swap" onPress={draft.reset} /> : null}
-          {canPrint ? <Button label="Imprimer ou PDF" kind="outline" small icon="download" onPress={() => window.print()} /> : null}
+          {edited ? (
+            <Button
+              label="Revenir au texte du système"
+              kind="outline"
+              small
+              icon="swap"
+              onPress={draft.reset}
+            />
+          ) : null}
+          {canPrint ? (
+            <Button
+              label="Imprimer ou PDF"
+              kind="outline"
+              small
+              icon="download"
+              onPress={() => window.print()}
+            />
+          ) : null}
         </>
       }
     >
@@ -72,7 +88,10 @@ export function ReportScreen() {
           return (
             <>
               <Chips
-                items={SEQUENCES.filter((s) => s <= o.currentSequence).map((s) => ({ key: String(s), label: `Séquence ${s}` }))}
+                items={SEQUENCES.filter((s) => s <= o.currentSequence).map((s) => ({
+                  key: String(s),
+                  label: `Séquence ${s}`,
+                }))}
                 value={String(seq)}
                 onChange={(k) => setPicked(Number(k))}
               />

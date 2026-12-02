@@ -44,12 +44,17 @@ export function SubjectPicker({ subjects, value, onChange }: Props) {
                 justifyContent: 'center',
               }}
             >
-              {on ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent }} /> : null}
+              {on ? (
+                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent }} />
+              ) : null}
             </View>
             <AppText weight="semibold" color={colors.text} style={{ flex: 1, fontSize: 14 }}>
               {s.name}
             </AppText>
-            <Badge label={s.fichesAvailable ? 'Fiches prêtes' : 'Bientôt'} tone={s.fichesAvailable ? 'green' : 'amber'} />
+            <Badge
+              label={s.fichesAvailable ? 'Fiches prêtes' : 'Bientôt'}
+              tone={s.fichesAvailable ? 'green' : 'amber'}
+            />
           </Pressable>
         );
       })}

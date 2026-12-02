@@ -24,8 +24,19 @@ export function TeacherDashboardScreen() {
   return (
     <Screen
       title={`Bonjour, ${first}`}
-      sub={o ? `${todayLabel()} · Semaine ${o.week} · ${o.classes.length} classe${o.classes.length > 1 ? 's' : ''}` : undefined}
-      actions={<Button label="Saisir les résultats" small icon="edit" onPress={() => router.push('/enseignant/sequences')} />}
+      sub={
+        o
+          ? `${todayLabel()} · Semaine ${o.week} · ${o.classes.length} classe${o.classes.length > 1 ? 's' : ''}`
+          : undefined
+      }
+      actions={
+        <Button
+          label="Saisir les résultats"
+          small
+          icon="edit"
+          onPress={() => router.push('/enseignant/sequences')}
+        />
+      }
     >
       <QueryGate query={query}>
         {(ov) => {

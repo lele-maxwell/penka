@@ -32,11 +32,18 @@ export function EntryCard({ cls, sequence, existing, closed, i = 5 }: Props) {
   const save = useSaveResult();
   const [value, setValue] = useState<CountsInput>(() => toInput(existing));
   const parsed = parseCounts(value, cls);
-  const filled = (['evaluatedBoys', 'evaluatedGirls', 'passedBoys', 'passedGirls'] as const).every((k) => value[k].trim() !== '');
+  const filled = (['evaluatedBoys', 'evaluatedGirls', 'passedBoys', 'passedGirls'] as const).every(
+    (k) => value[k].trim() !== '',
+  );
   const errors = filled && !parsed.ok ? Object.values(parsed.errors) : [];
   const ready = filled && parsed.ok;
   const same = existing && JSON.stringify(toInput(existing)) === JSON.stringify(value);
-  const rate = parsed.ok ? pct(parsed.counts.passedBoys + parsed.counts.passedGirls, parsed.counts.evaluatedBoys + parsed.counts.evaluatedGirls) : null;
+  const rate = parsed.ok
+    ? pct(
+        parsed.counts.passedBoys + parsed.counts.passedGirls,
+        parsed.counts.evaluatedBoys + parsed.counts.evaluatedGirls,
+      )
+    : null;
 
   const submit = async () => {
     if (!parsed.ok || closed) return;
@@ -82,7 +89,11 @@ export function EntryCard({ cls, sequence, existing, closed, i = 5 }: Props) {
           </AppText>
           <AppText variant="small">{`Effectif : ${cls.boys} G · ${cls.girls} F`}</AppText>
         </View>
-        {existing && same ? <Badge label="Enregistré" tone="green" /> : <Badge label="À saisir" tone="amber" />}
+        {existing && same ? (
+          <Badge label="Enregistré" tone="green" />
+        ) : (
+          <Badge label="À saisir" tone="amber" />
+        )}
       </View>
       {FIELDS.map((row, r) => (
         <View key={r} style={{ flexDirection: 'row', gap: 10, marginTop: r ? 10 : 14 }}>
@@ -95,7 +106,12 @@ export function EntryCard({ cls, sequence, existing, closed, i = 5 }: Props) {
           <AppText variant="small" style={{ fontSize: 11 }}>
             Taux calculé
           </AppText>
-          <AppText mono weight="extrabold" color={ready && rate !== null ? rateColor(rate) : colors.muted} style={{ fontSize: 18 }}>
+          <AppText
+            mono
+            weight="extrabold"
+            color={ready && rate !== null ? rateColor(rate) : colors.muted}
+            style={{ fontSize: 18 }}
+          >
             {ready && rate !== null ? `${rate} %` : '—'}
           </AppText>
         </View>

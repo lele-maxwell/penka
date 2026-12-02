@@ -72,7 +72,11 @@ export function SignupScreen() {
     const subject = subjects.data?.find((s) => s.id === dep.subjectId)?.name ?? '';
     return (
       <AuthLayout title="" back={{ label: 'Accueil', href: '/' }}>
-        <SignupDone title={`${subject} · ${dep.schoolName}, ${dep.town}`} invites={filled.length} onOpen={() => router.replace('/hod')} />
+        <SignupDone
+          title={`${subject} · ${dep.schoolName}, ${dep.town}`}
+          invites={filled.length}
+          onOpen={() => router.replace('/hod')}
+        />
       </AuthLayout>
     );
   }

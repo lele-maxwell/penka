@@ -9,7 +9,15 @@ export const roleLabel = (r: MyDepartment['role']) => (r === 'hod' ? 'Chef de d�
 
 type State = PressableStateCallbackType & { hovered?: boolean };
 
-export function DepartmentCard({ item, onPress, active }: { item: MyDepartment; onPress: () => void; active?: boolean }) {
+export function DepartmentCard({
+  item,
+  onPress,
+  active,
+}: {
+  item: MyDepartment;
+  onPress: () => void;
+  active?: boolean;
+}) {
   const d = item.department;
   return (
     <Pressable
@@ -41,8 +49,15 @@ export function DepartmentCard({ item, onPress, active }: { item: MyDepartment; 
         <Icon name="building" size={18} color={active ? colors.white : colors.textSoft} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
-        <AppText weight="bold" color={colors.text} style={{ fontSize: 15 }}>{`Département ${d.subjectName}`}</AppText>
-        <AppText color={colors.muted} style={{ fontSize: 13 }}>{`${d.schoolName}, ${d.town} · ${d.schoolYear}`}</AppText>
+        <AppText
+          weight="bold"
+          color={colors.text}
+          style={{ fontSize: 15 }}
+        >{`Département ${d.subjectName}`}</AppText>
+        <AppText
+          color={colors.muted}
+          style={{ fontSize: 13 }}
+        >{`${d.schoolName}, ${d.town} · ${d.schoolYear}`}</AppText>
       </View>
       <Badge label={roleLabel(item.role)} tone={item.role === 'hod' ? 'blue' : 'grey'} />
       <Icon name="arrowRight" size={16} color={colors.muted} />

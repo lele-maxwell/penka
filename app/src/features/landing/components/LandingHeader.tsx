@@ -21,8 +21,13 @@ export function LandingHeader({ onJump }: { onJump: (k: SectionKey) => void }) {
   const router = useRouter();
   const { isDesktop } = useBreakpoint();
   return (
-    <View {...ds({ blur: '1' })} style={{ borderBottomWidth: 1, borderColor: colors.border, backgroundColor: 'rgba(255,255,255,0.92)' }}>
-      <Inner style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
+    <View
+      {...ds({ blur: '1' })}
+      style={{ borderBottomWidth: 1, borderColor: colors.border, backgroundColor: 'rgba(255,255,255,0.92)' }}
+    >
+      <Inner
+        style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 64 }}
+      >
         <Logo size={34} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 26 }}>
           {isDesktop

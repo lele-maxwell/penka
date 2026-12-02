@@ -41,7 +41,11 @@ export function Logo({ size = 34, onNavy = false, withName = true, tagline = tru
           <AppText
             weight="extrabold"
             color={onNavy ? colors.white : colors.navy}
-            style={{ fontSize: Math.round(size * 0.53), lineHeight: Math.round(size * 0.66), letterSpacing: -0.4 }}
+            style={{
+              fontSize: Math.round(size * 0.53),
+              lineHeight: Math.round(size * 0.66),
+              letterSpacing: -0.4,
+            }}
           >
             Penka
           </AppText>

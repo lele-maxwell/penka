@@ -18,7 +18,10 @@ export function SplitBar({ boys, girls }: { boys: number; girls: number }) {
   );
   return (
     <View>
-      <View {...anim('barx')} style={{ flexDirection: 'row', height: 12, borderRadius: 999, overflow: 'hidden', gap: 2 }}>
+      <View
+        {...anim('barx')}
+        style={{ flexDirection: 'row', height: 12, borderRadius: 999, overflow: 'hidden', gap: 2 }}
+      >
         <View style={{ flex: boys / t, backgroundColor: colors.boys }} />
         <View style={{ flex: girls / t, backgroundColor: colors.girls }} />
       </View>

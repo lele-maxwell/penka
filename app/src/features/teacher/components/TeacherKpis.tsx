@@ -15,7 +15,9 @@ export function TeacherKpis({ overview: o, sequence }: { overview: Overview; seq
   const done = o.classes.reduce((s, c) => s + c.progress.done, 0);
   const expected = o.classes.reduce((s, c) => s + c.progress.expected, 0);
   const cov = pct(done, expected);
-  const late = o.classes.filter((c) => c.progress.status.key === 'late' || c.progress.status.key === 'slightlyLate');
+  const late = o.classes.filter(
+    (c) => c.progress.status.key === 'late' || c.progress.status.key === 'slightlyLate',
+  );
   const delta = a.rate - b.rate;
   return (
     <Row>
@@ -25,7 +27,13 @@ export function TeacherKpis({ overview: o, sequence }: { overview: Overview; seq
         label={`Taux de réussite (Séq. ${sequence})`}
         value={cur.length ? a.rate : '—'}
         unit={cur.length ? '%' : undefined}
-        hint={!cur.length ? 'Aucun résultat saisi' : !prev.length ? 'Première séquence' : `${signed(delta)} pts vs Séq. ${sequence - 1}`}
+        hint={
+          !cur.length
+            ? 'Aucun résultat saisi'
+            : !prev.length
+              ? 'Première séquence'
+              : `${signed(delta)} pts vs Séq. ${sequence - 1}`
+        }
         tone={!cur.length ? 'grey' : !prev.length || delta >= 0 ? 'green' : 'red'}
       />
       <StatCard
@@ -43,7 +51,9 @@ export function TeacherKpis({ overview: o, sequence }: { overview: Overview; seq
         label={`Résultats saisis (Séq. ${sequence})`}
         value={cur.length}
         unit={`/ ${o.classes.length}`}
-        hint={cur.length === o.classes.length ? 'Toutes les classes' : `${o.classes.length - cur.length} à saisir`}
+        hint={
+          cur.length === o.classes.length ? 'Toutes les classes' : `${o.classes.length - cur.length} à saisir`
+        }
         tone={cur.length === o.classes.length ? 'green' : 'amber'}
       />
       <StatCard

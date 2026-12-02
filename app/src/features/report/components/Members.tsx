@@ -13,7 +13,17 @@ export function Members({ members, classes }: { members: Member[]; classes: Clas
       {members.map((m, i) => {
         const own = classes.filter((c) => c.cls.teacherId === m.id);
         return (
-          <View key={m.id} style={{ flexDirection: 'row', borderTopWidth: i ? 1 : 0, borderColor: '#DCE4F0', paddingVertical: 7, paddingHorizontal: 8, gap: 8 }}>
+          <View
+            key={m.id}
+            style={{
+              flexDirection: 'row',
+              borderTopWidth: i ? 1 : 0,
+              borderColor: '#DCE4F0',
+              paddingVertical: 7,
+              paddingHorizontal: 8,
+              gap: 8,
+            }}
+          >
             <AppText mono color={colors.muted} style={{ width: 20, fontSize: 12 }}>
               {i + 1}
             </AppText>
@@ -23,7 +33,10 @@ export function Members({ members, classes }: { members: Member[]; classes: Clas
             <AppText color={colors.textSoft} style={{ flex: 0.6, fontSize: 12 }}>
               {m.grade || '—'}
             </AppText>
-            <AppText color={colors.textSoft} style={{ flex: 0.6, fontSize: 12 }}>{`${own.reduce((s, c) => s + c.cls.hoursPerWeek, 0)} h`}</AppText>
+            <AppText
+              color={colors.textSoft}
+              style={{ flex: 0.6, fontSize: 12 }}
+            >{`${own.reduce((s, c) => s + c.cls.hoursPerWeek, 0)} h`}</AppText>
             <AppText color={colors.textSoft} style={{ flex: 2, fontSize: 12 }}>
               {own.map((c) => c.cls.name).join(', ') || '—'}
             </AppText>

@@ -19,7 +19,16 @@ type Props = {
   i?: number;
 };
 
-export function StatCard({ label, value, unit, hint, icon, tone = 'blue', color = colors.text, i = 0 }: Props) {
+export function StatCard({
+  label,
+  value,
+  unit,
+  hint,
+  icon,
+  tone = 'blue',
+  color = colors.text,
+  i = 0,
+}: Props) {
   const t = toneLook[tone];
   const { isPhone: n } = useBreakpoint();
   return (
@@ -74,7 +83,12 @@ export function StatCard({ label, value, unit, hint, icon, tone = 'blue', color 
           {value}
         </AppText>
         {unit ? (
-          <AppText mono weight="semibold" color={colors.muted} style={{ fontSize: n ? 13 : 15, marginLeft: 3 }}>
+          <AppText
+            mono
+            weight="semibold"
+            color={colors.muted}
+            style={{ fontSize: n ? 13 : 15, marginLeft: 3 }}
+          >
             {unit}
           </AppText>
         ) : null}
@@ -91,7 +105,12 @@ export function StatCard({ label, value, unit, hint, icon, tone = 'blue', color 
             maxWidth: '100%',
           }}
         >
-          <AppText weight="bold" color={t.fg} style={{ fontSize: n ? 11 : 11.5, lineHeight: 15 }} numberOfLines={2}>
+          <AppText
+            weight="bold"
+            color={t.fg}
+            style={{ fontSize: n ? 11 : 11.5, lineHeight: 15 }}
+            numberOfLines={2}
+          >
             {hint}
           </AppText>
         </View>

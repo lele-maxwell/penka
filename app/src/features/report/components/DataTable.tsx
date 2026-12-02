@@ -15,7 +15,16 @@ const HEAD = '#C7D5EA';
 
 function Cell({ v, w = 44, bold, bg }: { v: string | number; w?: number; bold?: boolean; bg?: string }) {
   return (
-    <View style={{ width: w, paddingVertical: 6, borderRightWidth: 1, borderColor: LINE, alignItems: 'center', backgroundColor: bg }}>
+    <View
+      style={{
+        width: w,
+        paddingVertical: 6,
+        borderRightWidth: 1,
+        borderColor: LINE,
+        alignItems: 'center',
+        backgroundColor: bg,
+      }}
+    >
       <AppText mono weight={bold ? 'extrabold' : 'medium'} color={colors.text} style={{ fontSize: 11.5 }}>
         {v}
       </AppText>
@@ -25,7 +34,17 @@ function Cell({ v, w = 44, bold, bg }: { v: string | number; w?: number; bold?: 
 
 function Head({ v, w = 44 }: { v: string; w?: number }) {
   return (
-    <View style={{ width: w, paddingVertical: 6, borderRightWidth: 1, borderColor: HEAD, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.light }}>
+    <View
+      style={{
+        width: w,
+        paddingVertical: 6,
+        borderRightWidth: 1,
+        borderColor: HEAD,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.light,
+      }}
+    >
       <AppText weight="extrabold" color={colors.navyDark} style={{ fontSize: 10.5 }}>
         {v}
       </AppText>

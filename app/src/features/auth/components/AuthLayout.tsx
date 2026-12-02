@@ -23,17 +23,50 @@ type Props = {
   top?: ReactNode;
 };
 
-export function AuthLayout({ title, accent, sub, children, footer, back = { label: 'Accueil', href: '/' }, top }: Props) {
+export function AuthLayout({
+  title,
+  accent,
+  sub,
+  children,
+  footer,
+  back = { label: 'Accueil', href: '/' },
+  top,
+}: Props) {
   const router = useRouter();
   const { isPhone } = useBreakpoint();
   const mid = !isPhone;
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.navy }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
-          <View {...ds({ inkBg: '1' })} style={{ backgroundColor: colors.navy, paddingHorizontal: mid ? 32 : 16, paddingTop: 16, paddingBottom: 96 }}>
-            <View style={{ maxWidth: 1100, width: '100%', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Pressable accessibilityRole="link" accessibilityLabel="Accueil" onPress={() => router.replace('/')}>
+        <ScrollView
+          style={{ backgroundColor: colors.background }}
+          contentContainerStyle={{ flexGrow: 1 }}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View
+            {...ds({ inkBg: '1' })}
+            style={{
+              backgroundColor: colors.navy,
+              paddingHorizontal: mid ? 32 : 16,
+              paddingTop: 16,
+              paddingBottom: 96,
+            }}
+          >
+            <View
+              style={{
+                maxWidth: 1100,
+                width: '100%',
+                alignSelf: 'center',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel="Accueil"
+                onPress={() => router.replace('/')}
+              >
                 <Logo size={34} onNavy />
               </Pressable>
               <Pressable
@@ -76,14 +109,19 @@ export function AuthLayout({ title, accent, sub, children, footer, back = { labe
           >
             {top}
             {title ? (
-            <AppText weight="extrabold" accessibilityRole="header" color={colors.text} style={{ fontSize: 26, lineHeight: 32, letterSpacing: -0.8 }}>
-              {title}
-              {accent ? (
-                <AppText weight="extrabold" color={colors.accent} style={{ fontSize: 30 }}>
-                  {` ${accent}`}
-                </AppText>
-              ) : null}
-            </AppText>
+              <AppText
+                weight="extrabold"
+                accessibilityRole="header"
+                color={colors.text}
+                style={{ fontSize: 26, lineHeight: 32, letterSpacing: -0.8 }}
+              >
+                {title}
+                {accent ? (
+                  <AppText weight="extrabold" color={colors.accent} style={{ fontSize: 30 }}>
+                    {` ${accent}`}
+                  </AppText>
+                ) : null}
+              </AppText>
             ) : null}
             {sub ? (
               <AppText color={colors.muted} style={{ marginTop: 6 }}>
@@ -91,7 +129,11 @@ export function AuthLayout({ title, accent, sub, children, footer, back = { labe
               </AppText>
             ) : null}
             <View style={{ gap: 14, marginTop: title ? 14 : 0 }}>{children}</View>
-            {footer ? <View style={{ marginTop: 22, paddingTop: 18, borderTopWidth: 1, borderColor: colors.border }}>{footer}</View> : null}
+            {footer ? (
+              <View style={{ marginTop: 22, paddingTop: 18, borderTopWidth: 1, borderColor: colors.border }}>
+                {footer}
+              </View>
+            ) : null}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

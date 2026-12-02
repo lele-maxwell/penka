@@ -35,45 +35,104 @@ const FACTS = [
 export function LoginPanel() {
   const router = useRouter();
   return (
-    <View {...ds({ inkBg: '1' })} style={{ flex: 1.05, backgroundColor: colors.navy, padding: 48, justifyContent: 'space-between', overflow: 'hidden' }}>
-      <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, right: -1, width: ZW, overflow: 'hidden', zIndex: 5 }}>
+    <View
+      {...ds({ inkBg: '1' })}
+      style={{
+        flex: 1.05,
+        backgroundColor: colors.navy,
+        padding: 48,
+        justifyContent: 'space-between',
+        overflow: 'hidden',
+      }}
+    >
+      <View
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          right: -1,
+          width: ZW,
+          overflow: 'hidden',
+          zIndex: 5,
+        }}
+      >
         <Svg width={ZW} height={ZH}>
           <Path d={ZIGZAG} fill={colors.white} />
         </Svg>
       </View>
       <View
         {...ds({ glow: '1', a: 'blob' })}
-        style={{ position: 'absolute', right: -140, top: 80, width: 420, height: 420, borderRadius: 210, backgroundColor: 'rgba(157,176,214,0.10)' }}
+        style={{
+          position: 'absolute',
+          right: -140,
+          top: 80,
+          width: 420,
+          height: 420,
+          borderRadius: 210,
+          backgroundColor: 'rgba(157,176,214,0.10)',
+        }}
       />
-      <Pressable accessibilityRole="link" accessibilityLabel="Accueil" onPress={() => router.replace('/')} style={{ alignSelf: 'flex-start' }}>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel="Accueil"
+        onPress={() => router.replace('/')}
+        style={{ alignSelf: 'flex-start' }}
+      >
         <Logo size={38} onNavy />
       </Pressable>
       <View {...anim('up', 2)}>
         <AppText weight="bold" color={colors.sky} style={{ fontSize: 13 }}>
           Espace sécurisé
         </AppText>
-        <AppText weight="extrabold" color={colors.white} style={{ fontSize: 38, lineHeight: 46, letterSpacing: -1, marginTop: 14 }}>
+        <AppText
+          weight="extrabold"
+          color={colors.white}
+          style={{ fontSize: 38, lineHeight: 46, letterSpacing: -1, marginTop: 14 }}
+        >
           Moins de tableaux à remplir.
         </AppText>
-        <AppText weight="extrabold" color={colors.white} style={{ fontSize: 38, lineHeight: 50, letterSpacing: -1 }}>
+        <AppText
+          weight="extrabold"
+          color={colors.white}
+          style={{ fontSize: 38, lineHeight: 50, letterSpacing: -1 }}
+        >
           {'Plus de temps pour '}
           <AppText weight="extrabold" color={colors.sky} style={{ fontSize: 46 }}>
             enseigner
           </AppText>
           .
         </AppText>
-        <AppText color="rgba(255,255,255,0.72)" style={{ fontSize: 15.5, lineHeight: 25, marginTop: 18, maxWidth: 440 }}>
-          Un seul compte, même si vous enseignez dans plusieurs départements. Votre rôle dans chaque département
-          détermine ce que vous voyez.
+        <AppText
+          color="rgba(255,255,255,0.72)"
+          style={{ fontSize: 15.5, lineHeight: 25, marginTop: 18, maxWidth: 440 }}
+        >
+          Un seul compte, même si vous enseignez dans plusieurs départements. Votre rôle dans chaque
+          département détermine ce que vous voyez.
         </AppText>
       </View>
       <View {...anim('up', 4)} style={{ flexDirection: 'row', gap: 12 }}>
         {FACTS.map(([l, v]) => (
-          <View key={l} style={{ flex: 1, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', backgroundColor: 'rgba(255,255,255,0.06)' }}>
+          <View
+            key={l}
+            style={{
+              flex: 1,
+              borderRadius: 16,
+              padding: 14,
+              borderWidth: 1,
+              borderColor: 'rgba(255,255,255,0.14)',
+              backgroundColor: 'rgba(255,255,255,0.06)',
+            }}
+          >
             <AppText variant="label" color="rgba(255,255,255,0.6)">
               {l}
             </AppText>
-            <AppText mono weight="bold" color={colors.white} style={{ fontSize: 20, lineHeight: 26, marginTop: 4 }}>
+            <AppText
+              mono
+              weight="bold"
+              color={colors.white}
+              style={{ fontSize: 20, lineHeight: 26, marginTop: 4 }}
+            >
               {v}
             </AppText>
           </View>
@@ -86,7 +145,16 @@ export function LoginPanel() {
 export function LoginBand() {
   const router = useRouter();
   return (
-    <View {...ds({ inkBg: '1' })} style={{ backgroundColor: colors.navy, paddingHorizontal: 20, paddingTop: 18, paddingBottom: 34, overflow: 'hidden' }}>
+    <View
+      {...ds({ inkBg: '1' })}
+      style={{
+        backgroundColor: colors.navy,
+        paddingHorizontal: 20,
+        paddingTop: 18,
+        paddingBottom: 34,
+        overflow: 'hidden',
+      }}
+    >
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Pressable accessibilityRole="link" accessibilityLabel="Accueil" onPress={() => router.replace('/')}>
           <Logo size={34} onNavy />
@@ -94,7 +162,16 @@ export function LoginBand() {
         <Pressable
           accessibilityRole="link"
           onPress={() => router.replace('/')}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 36, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' }}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 6,
+            paddingHorizontal: 12,
+            height: 36,
+            borderRadius: 999,
+            borderWidth: 1,
+            borderColor: 'rgba(255,255,255,0.18)',
+          }}
         >
           <Icon name="arrowLeft" size={14} color={colors.white} />
           <AppText weight="semibold" color={colors.white} style={{ fontSize: 12.5 }}>
@@ -105,10 +182,17 @@ export function LoginBand() {
       <AppText weight="bold" color={colors.sky} style={{ fontSize: 12.5, marginTop: 26 }}>
         Espace sécurisé
       </AppText>
-      <AppText weight="extrabold" color={colors.white} style={{ fontSize: 24, lineHeight: 30, letterSpacing: -0.6, marginTop: 8 }}>
+      <AppText
+        weight="extrabold"
+        color={colors.white}
+        style={{ fontSize: 24, lineHeight: 30, letterSpacing: -0.6, marginTop: 8 }}
+      >
         Moins de tableaux à remplir. Plus de temps pour enseigner.
       </AppText>
-      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, height: HZH, overflow: 'hidden' }}>
+      <View
+        pointerEvents="none"
+        style={{ position: 'absolute', left: 0, right: 0, bottom: -1, height: HZH, overflow: 'hidden' }}
+      >
         <Svg width={HZW} height={HZH}>
           <Path d={HZIGZAG} fill={colors.white} />
         </Svg>

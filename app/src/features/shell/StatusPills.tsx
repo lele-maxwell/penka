@@ -33,7 +33,10 @@ export function StatusPills({ department: d }: { department: Department }) {
           paddingVertical: 5,
         }}
       >
-        <View {...ds({ pulse: '1' })} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.green }} />
+        <View
+          {...ds({ pulse: '1' })}
+          style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.green }}
+        />
         <AppText weight="bold" color={colors.green} style={{ fontSize: 11.5, lineHeight: 15 }}>
           En ligne
         </AppText>
@@ -52,7 +55,11 @@ export function StatusPills({ department: d }: { department: Department }) {
         }}
       >
         <Icon name={closed ? 'lock' : 'clock'} size={14} color={closed ? colors.amber : colors.accent} />
-        <AppText weight="semibold" color={closed ? colors.amber : colors.textSoft} style={{ fontSize: 12, lineHeight: 16 }}>
+        <AppText
+          weight="semibold"
+          color={closed ? colors.amber : colors.textSoft}
+          style={{ fontSize: 12, lineHeight: 16 }}
+        >
           {`Séquence ${d.currentSequence} · ${closed ? 'clôturée' : `Trim. ${term}`}`}
         </AppText>
       </View>
@@ -83,7 +90,12 @@ export function YearCard({ department: d }: { department: Department }) {
       <View style={{ height: 5, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, marginTop: 10 }}>
         <View
           {...anim('barx')}
-          style={{ width: `${(week / YEAR_WEEKS) * 100}%`, height: 5, backgroundColor: colors.onNavySoft, borderRadius: 999 }}
+          style={{
+            width: `${(week / YEAR_WEEKS) * 100}%`,
+            height: 5,
+            backgroundColor: colors.onNavySoft,
+            borderRadius: 999,
+          }}
         />
       </View>
       <AppText color={colors.sidebarMuted} style={{ fontSize: 11, marginTop: 6 }}>

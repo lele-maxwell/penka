@@ -9,7 +9,8 @@ import { colors, ds } from '@/theme';
 
 import { useSequenceActions } from '../hooks/useManagement';
 
-const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '');
+const date = (iso: string | null) =>
+  iso ? new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '';
 
 export function SequencesTab({ periods, current }: { periods: SequencePeriod[]; current: number }) {
   const action = useSequenceActions();
@@ -40,11 +41,25 @@ export function SequencesTab({ periods, current }: { periods: SequencePeriod[]; 
               }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                <Icon name={closed ? 'lock' : 'unlock'} size={14} color={closed ? colors.amber : future ? colors.muted : colors.green} />
-                <AppText weight="bold" color={colors.text} style={{ fontSize: 13.5 }}>{`Séquence ${p.sequence}`}</AppText>
+                <Icon
+                  name={closed ? 'lock' : 'unlock'}
+                  size={14}
+                  color={closed ? colors.amber : future ? colors.muted : colors.green}
+                />
+                <AppText
+                  weight="bold"
+                  color={colors.text}
+                  style={{ fontSize: 13.5 }}
+                >{`Séquence ${p.sequence}`}</AppText>
               </View>
               <AppText color={closed ? colors.amber : colors.muted} style={{ fontSize: 12, marginTop: 3 }}>
-                {future ? 'À venir' : closed ? `Clôturée le ${date(p.closedAt)}` : p.sequence === current ? 'En cours · ouverte à la saisie' : 'Ouverte à la saisie'}
+                {future
+                  ? 'À venir'
+                  : closed
+                    ? `Clôturée le ${date(p.closedAt)}`
+                    : p.sequence === current
+                      ? 'En cours · ouverte à la saisie'
+                      : 'Ouverte à la saisie'}
               </AppText>
               {!future ? (
                 <Pressable
@@ -53,7 +68,11 @@ export function SequencesTab({ periods, current }: { periods: SequencePeriod[]; 
                   disabled={action.saving}
                   onPress={async () => {
                     if (await action.run(p.sequence, !closed))
-                      toast.show(closed ? `Séquence ${p.sequence} rouverte. Les enseignants peuvent corriger.` : `Séquence ${p.sequence} clôturée. Les saisies sont verrouillées.`);
+                      toast.show(
+                        closed
+                          ? `Séquence ${p.sequence} rouverte. Les enseignants peuvent corriger.`
+                          : `Séquence ${p.sequence} clôturée. Les saisies sont verrouillées.`,
+                      );
                   }}
                   style={{
                     marginTop: 10,

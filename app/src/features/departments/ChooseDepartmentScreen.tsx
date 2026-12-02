@@ -35,9 +35,19 @@ export function ChooseDepartmentScreen() {
     <AuthLayout
       title="Vos"
       accent="départements"
-      sub={user ? `Bonjour ${user.fullName}. Choisissez le département dans lequel vous travaillez.` : undefined}
+      sub={
+        user ? `Bonjour ${user.fullName}. Choisissez le département dans lequel vous travaillez.` : undefined
+      }
       back={{ label: 'Connexion', href: '/connexion' }}
-      footer={<Button label="Se déconnecter" kind="ghost" icon="logout" onPress={signOut} style={{ alignSelf: 'center' }} />}
+      footer={
+        <Button
+          label="Se déconnecter"
+          kind="ghost"
+          icon="logout"
+          onPress={signOut}
+          style={{ alignSelf: 'center' }}
+        />
+      }
     >
       {loading || status === 'loading' ? <LoadingState /> : null}
       {error ? <ErrorState message={error} onRetry={reload} /> : null}
@@ -62,8 +72,8 @@ export function ChooseDepartmentScreen() {
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
           <Icon name="shield" size={14} color={colors.muted} />
           <AppText variant="small" style={{ flex: 1 }}>
-            Chaque département est privé. Ses données ne sont jamais visibles depuis un autre, même dans le même
-            établissement.
+            Chaque département est privé. Ses données ne sont jamais visibles depuis un autre, même dans le
+            même établissement.
           </AppText>
         </View>
         <Button

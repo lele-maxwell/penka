@@ -37,7 +37,12 @@ export function ClassesTab({ classes, members }: { classes: SchoolClass[]; membe
               accessibilityRole="button"
               accessibilityState={{ selected: on }}
               onPress={() => setLevel(it.key)}
-              style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? colors.navy : colors.mutedBg }}
+              style={{
+                paddingHorizontal: 14,
+                paddingVertical: 8,
+                borderRadius: 999,
+                backgroundColor: on ? colors.navy : colors.mutedBg,
+              }}
             >
               <AppText weight="semibold" color={on ? colors.white : colors.textSoft} style={{ fontSize: 13 }}>
                 {it.label}
@@ -48,15 +53,40 @@ export function ClassesTab({ classes, members }: { classes: SchoolClass[]; membe
       </ScrollView>
       <Card pad={0} i={3} style={{ overflow: 'hidden' }}>
         {shown.map((c, i) => (
-          <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? 1 : 0, borderColor: colors.border }}>
+          <View
+            key={c.id}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              borderTopWidth: i ? 1 : 0,
+              borderColor: colors.border,
+            }}
+          >
             <Pressable
               {...ds({ row: '1' })}
               accessibilityRole="button"
               accessibilityLabel={`Modifier ${c.name}`}
               onPress={() => setSheet({ kind: 'edit', cls: c })}
-              style={{ flex: 1, paddingHorizontal: 16, paddingVertical: 13, minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: 12 }}
+              style={{
+                flex: 1,
+                paddingHorizontal: 16,
+                paddingVertical: 13,
+                minHeight: 60,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 12,
+              }}
             >
-              <View style={{ width: 44, height: 36, borderRadius: 10, backgroundColor: colors.mutedBg, alignItems: 'center', justifyContent: 'center' }}>
+              <View
+                style={{
+                  width: 44,
+                  height: 36,
+                  borderRadius: 10,
+                  backgroundColor: colors.mutedBg,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
                 <AppText weight="extrabold" color={colors.navy} style={{ fontSize: 12 }}>
                   {c.level}
                 </AppText>
@@ -85,7 +115,9 @@ export function ClassesTab({ classes, members }: { classes: SchoolClass[]; membe
         {!shown.length ? <AppText style={{ padding: 18 }}>Aucune classe à ce niveau.</AppText> : null}
       </Card>
       {sheet?.kind === 'add' ? <ClassSheet members={members} onClose={() => setSheet(null)} /> : null}
-      {sheet?.kind === 'edit' ? <ClassSheet cls={sheet.cls} members={members} onClose={() => setSheet(null)} /> : null}
+      {sheet?.kind === 'edit' ? (
+        <ClassSheet cls={sheet.cls} members={members} onClose={() => setSheet(null)} />
+      ) : null}
       {sheet?.kind === 'remove' ? (
         <ConfirmSheet
           title="Supprimer la classe"

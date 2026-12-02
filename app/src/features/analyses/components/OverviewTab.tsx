@@ -28,8 +28,20 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
             <SectionTitle title="Garçons et filles" sub={`Effectifs et réussite · Séq. ${s}`} />
             <SplitBar boys={p.boys} girls={p.girls} />
             <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginTop: 18 }}>
-              <Donut value={a.rateBoys} color={colors.boys} size={104} label="Garçons" sub={`${a.passedBoys}/${a.evaluatedBoys}`} />
-              <Donut value={a.rateGirls} color={colors.girls} size={104} label="Filles" sub={`${a.passedGirls}/${a.evaluatedGirls}`} />
+              <Donut
+                value={a.rateBoys}
+                color={colors.boys}
+                size={104}
+                label="Garçons"
+                sub={`${a.passedBoys}/${a.evaluatedBoys}`}
+              />
+              <Donut
+                value={a.rateGirls}
+                color={colors.girls}
+                size={104}
+                label="Filles"
+                sub={`${a.passedGirls}/${a.evaluatedGirls}`}
+              />
             </View>
           </Card>
         </Col>
@@ -38,10 +50,27 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
             <SectionTitle title="Couverture des programmes" sub="Département, à ce jour" />
             <HBars
               items={[
-                { label: 'Leçons attendues à ce jour', value: cov.rate, sub: `${cov.done}/${cov.expected}`, color: colors.navy },
-                { label: 'Fiches entières', value: cov.ofFiche, sub: `${cov.done}/${cov.total}`, color: colors.accent },
+                {
+                  label: 'Leçons attendues à ce jour',
+                  value: cov.rate,
+                  sub: `${cov.done}/${cov.expected}`,
+                  color: colors.navy,
+                },
+                {
+                  label: 'Fiches entières',
+                  value: cov.ofFiche,
+                  sub: `${cov.done}/${cov.total}`,
+                  color: colors.accent,
+                },
                 ...(exams.length
-                  ? [{ label: 'Classes d’examen', value: examCov.rate, sub: `${examCov.done}/${examCov.expected}`, color: colors.sky }]
+                  ? [
+                      {
+                        label: 'Classes d’examen',
+                        value: examCov.rate,
+                        sub: `${examCov.done}/${examCov.expected}`,
+                        color: colors.sky,
+                      },
+                    ]
                   : []),
               ]}
             />
@@ -61,9 +90,18 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
                     <AppText weight="semibold" color={colors.text} style={{ fontSize: 13 }}>
                       {m.fullName}
                     </AppText>
-                    <AppText mono variant="small" weight="bold" color={full ? colors.green : colors.amber}>{`${done}/${own.length}`}</AppText>
+                    <AppText
+                      mono
+                      variant="small"
+                      weight="bold"
+                      color={full ? colors.green : colors.amber}
+                    >{`${done}/${own.length}`}</AppText>
                   </View>
-                  <ProgressBar value={pct(done, own.length)} height={6} color={full ? colors.green : '#F59E0B'} />
+                  <ProgressBar
+                    value={pct(done, own.length)}
+                    height={6}
+                    color={full ? colors.green : '#F59E0B'}
+                  />
                 </View>
               );
             })}
@@ -75,7 +113,13 @@ export function OverviewTab({ classes, members, sequence: s }: Props) {
           </Card>
         </Col>
       </Row>
-      <Evolution classes={classes} upTo={s} title="Évolution du département" sub="Par séquence, toutes les classes" i={8} />
+      <Evolution
+        classes={classes}
+        upTo={s}
+        title="Évolution du département"
+        sub="Par séquence, toutes les classes"
+        i={8}
+      />
     </>
   );
 }

@@ -20,7 +20,10 @@ export function WeakClasses({ classes, sequence: s }: { classes: ClassOverview[]
         title="Classes en difficulté"
         sub={`Taux de réussite sous 30 % · Séq. ${s}`}
         right={
-          <Pressable accessibilityRole="link" onPress={() => router.push('/hod/analyses?vue=resultats' as never)}>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => router.push('/hod/analyses?vue=resultats' as never)}
+          >
             <AppText weight="bold" color={colors.navy} style={{ fontSize: 13 }}>
               Tout voir
             </AppText>
@@ -31,7 +34,17 @@ export function WeakClasses({ classes, sequence: s }: { classes: ClassOverview[]
       {weak.map(({ c, r, p }) => {
         const d = p ? r!.rate - p.rate : null;
         return (
-          <View key={c.cls.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderColor: '#EEF2F7', gap: 10 }}>
+          <View
+            key={c.cls.id}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingVertical: 10,
+              borderTopWidth: 1,
+              borderColor: '#EEF2F7',
+              gap: 10,
+            }}
+          >
             <View style={{ flex: 1 }}>
               <AppText weight="bold" color={colors.text}>
                 {c.cls.name}

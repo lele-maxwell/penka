@@ -8,8 +8,18 @@ import { AppText } from '@/components/ui';
 import { colors, ds } from '@/theme';
 
 const ACCOUNTS: { email: string; title: string; desc: string; icon: IconName }[] = [
-  { email: 'enseignant@penka.demo', title: 'Enseignant', desc: 'Mes classes et ma progression', icon: 'book' },
-  { email: 'hod@penka.demo', title: 'Chef de département', desc: 'Supervision du département', icon: 'users' },
+  {
+    email: 'enseignant@penka.demo',
+    title: 'Enseignant',
+    desc: 'Mes classes et ma progression',
+    icon: 'book',
+  },
+  {
+    email: 'hod@penka.demo',
+    title: 'Chef de département',
+    desc: 'Supervision du département',
+    icon: 'users',
+  },
 ];
 
 type State = PressableStateCallbackType & { hovered?: boolean };
@@ -38,11 +48,35 @@ export function DemoAccounts({ selected, onPick }: Props) {
             })}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <View style={{ width: 34, height: 34, borderRadius: 9, backgroundColor: on ? colors.accent : colors.mutedBg, alignItems: 'center', justifyContent: 'center' }}>
+              <View
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 9,
+                  backgroundColor: on ? colors.accent : colors.mutedBg,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
                 <Icon name={a.icon} size={17} color={on ? colors.white : colors.muted} />
               </View>
-              <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 1.5, borderColor: on ? colors.accent : '#C9D2DE', alignItems: 'center', justifyContent: 'center' }}>
-                {on ? <View {...ds({ a: 'pop' })} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent }} /> : null}
+              <View
+                style={{
+                  width: 18,
+                  height: 18,
+                  borderRadius: 9,
+                  borderWidth: 1.5,
+                  borderColor: on ? colors.accent : '#C9D2DE',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                {on ? (
+                  <View
+                    {...ds({ a: 'pop' })}
+                    style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent }}
+                  />
+                ) : null}
               </View>
             </View>
             <AppText variant="h3" style={{ marginTop: 12 }}>

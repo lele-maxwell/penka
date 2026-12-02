@@ -28,8 +28,8 @@ export function DepartmentFields({ value, onChange, errors, subjects }: Props) {
       {errors.subjectId ? <AppText variant="small">{errors.subjectId}</AppText> : null}
       {subject && !subject.fichesAvailable ? (
         <Notice tone="warning">
-          Les fiches nationales de {subject.name} ne sont pas encore chargées dans Penka. Vous pourrez créer le
-          département, et la progression sera disponible dès leur ajout.
+          Les fiches nationales de {subject.name} ne sont pas encore chargées dans Penka. Vous pourrez créer
+          le département, et la progression sera disponible dès leur ajout.
         </Notice>
       ) : null}
       <TextField

@@ -32,7 +32,15 @@ export function NavLink({ item, active, collapsed, onPress }: Props) {
     >
       {active ? (
         <View
-          style={{ position: 'absolute', left: -12, top: 8, bottom: 8, width: 3, borderRadius: 2, backgroundColor: colors.white }}
+          style={{
+            position: 'absolute',
+            left: -12,
+            top: 8,
+            bottom: 8,
+            width: 3,
+            borderRadius: 2,
+            backgroundColor: colors.white,
+          }}
         />
       ) : null}
       <Icon name={item.icon} size={18} color={active ? colors.white : colors.sidebarMuted} />

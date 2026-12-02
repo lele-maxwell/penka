@@ -7,7 +7,13 @@ import { Icon } from '@/components/icons/Icon';
 import { AppText } from '@/components/ui/AppText';
 import { colors, ds } from '@/theme';
 
-type Props = { title: string; subtitle: string; countLabel?: string; onSubtitle?: () => void; right?: ReactNode };
+type Props = {
+  title: string;
+  subtitle: string;
+  countLabel?: string;
+  onSubtitle?: () => void;
+  right?: ReactNode;
+};
 
 export function DesktopTopBar({ title, subtitle, countLabel, onSubtitle, right }: Props) {
   return (
@@ -27,7 +33,12 @@ export function DesktopTopBar({ title, subtitle, countLabel, onSubtitle, right }
       }}
     >
       <View style={{ flexShrink: 1 }}>
-        <AppText weight="extrabold" color={colors.text} style={{ fontSize: 15, lineHeight: 19, letterSpacing: -0.2 }} numberOfLines={1}>
+        <AppText
+          weight="extrabold"
+          color={colors.text}
+          style={{ fontSize: 15, lineHeight: 19, letterSpacing: -0.2 }}
+          numberOfLines={1}
+        >
           {title}
         </AppText>
         <Pressable

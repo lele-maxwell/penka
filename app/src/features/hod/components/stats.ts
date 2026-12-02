@@ -7,7 +7,8 @@ import type { ClassOverview } from '../../classes/hooks/useClassOverview';
 export const sumOf = (classes: ClassOverview[], seq: number) =>
   summarize(classes.map((c) => c.results[seq]).filter((r) => r !== undefined));
 
-export const enteredIn = (classes: ClassOverview[], seq: number) => classes.filter((c) => c.results[seq]).length;
+export const enteredIn = (classes: ClassOverview[], seq: number) =>
+  classes.filter((c) => c.results[seq]).length;
 
 export function coverageOf(classes: ClassOverview[]) {
   const done = classes.reduce((s, c) => s + c.progress.done, 0);
@@ -16,7 +17,8 @@ export function coverageOf(classes: ClassOverview[]) {
   return { done, expected, total, rate: Math.min(100, pct(done, expected || 1)), ofFiche: pct(done, total) };
 }
 
-export const levelsIn = (classes: ClassOverview[]) => LEVELS.filter((l) => classes.some((c) => c.cls.level === l));
+export const levelsIn = (classes: ClassOverview[]) =>
+  LEVELS.filter((l) => classes.some((c) => c.cls.level === l));
 
 export type Cycle = 'all' | 'inter' | 'exam';
 export const inCycle = (c: ClassOverview, cy: Cycle) =>

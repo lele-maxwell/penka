@@ -49,7 +49,12 @@ export function Sheet({ visible, title, onClose, children, primary }: Props) {
           ]}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', padding: 22, paddingBottom: 8 }}>
-            <AppText weight="extrabold" color={colors.text} style={{ flex: 1, fontSize: 20, lineHeight: 26, letterSpacing: -0.4 }} accessibilityRole="header">
+            <AppText
+              weight="extrabold"
+              color={colors.text}
+              style={{ flex: 1, fontSize: 20, lineHeight: 26, letterSpacing: -0.4 }}
+              accessibilityRole="header"
+            >
               {title}
             </AppText>
             <Pressable accessibilityRole="button" accessibilityLabel="Fermer" onPress={onClose} hitSlop={12}>
