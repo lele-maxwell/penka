@@ -20,7 +20,7 @@ The interface is in French. It must work offline.
 ## Where to start reading
 
 1. `docs/README.md` – the index of all documents.
-2. `docs/progress.md` – what is done and what comes next.
+2. [`docs/progress.md`](docs/progress.md) – where the project is: what is done, what comes next, and a dated log of every update.
 3. `AGENTS.md` – the rules every contributor (human or AI helper) follows.
 
 ## Running things

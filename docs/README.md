@@ -4,7 +4,7 @@ Start with `progress.md`, then read what you need below.
 
 | Document | What it answers |
 |---|---|
-| `progress.md` | What is done, what comes next |
+| `progress.md` | Where we are, decisions, roadmap, and a dated log of updates |
 | `product/vision.md` | Why Penka exists and what the first version does |
 | `product/users-and-roles.md` | Who uses Penka and what each person can do |
 | `product/glossary.md` | School and project words (séquence, HP, G/F, CE…) |
