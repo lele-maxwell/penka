@@ -51,9 +51,26 @@ export function Heading({
   );
 }
 
-type Props = { department: Department; sequence: number; hodName: string; children: ReactNode };
+type Props = {
+  department: Department;
+  sequence: number;
+  /** Name under the first signature (head of department, or the teacher). */
+  hodName: string;
+  title?: string;
+  signatures?: string[];
+  children: ReactNode;
+};
 
-export function Paper({ department: d, sequence, hodName, children }: Props) {
+const CE_SIGNATURES = ['LE CHEF DE DÉPARTEMENT', 'LE CENSEUR', 'LE CHEF D’ÉTABLISSEMENT'];
+
+export function Paper({
+  department: d,
+  sequence,
+  hodName,
+  title = 'RAPPORT DU CONSEIL D’ENSEIGNEMENT',
+  signatures = CE_SIGNATURES,
+  children,
+}: Props) {
   const { isDesktop: wide } = useBreakpoint();
   return (
     <View
@@ -94,7 +111,7 @@ export function Paper({ department: d, sequence, hodName, children }: Props) {
         align="center"
         style={{ fontSize: wide ? 20 : 17, marginTop: 26 }}
       >
-        RAPPORT DU CONSEIL D’ENSEIGNEMENT
+        {title}
       </AppText>
       <AppText weight="bold" color={colors.navy} align="center" style={{ fontSize: 15 }}>
         {`DÉPARTEMENT DE ${d.subjectName.toUpperCase()}`}
@@ -112,7 +129,7 @@ export function Paper({ department: d, sequence, hodName, children }: Props) {
           gap: 16,
         }}
       >
-        {['LE CHEF DE DÉPARTEMENT', 'LE CENSEUR', 'LE CHEF D’ÉTABLISSEMENT'].map((s, k) => (
+        {signatures.map((s, k) => (
           <View key={s} style={{ alignItems: 'center', minWidth: 160 }}>
             <AppText weight="extrabold" color={colors.textSoft} style={{ fontSize: 11 }}>
               {s}

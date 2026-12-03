@@ -30,12 +30,21 @@ export function TeacherDashboardScreen() {
           : undefined
       }
       actions={
-        <Button
-          label="Saisir les résultats"
-          small
-          icon="edit"
-          onPress={() => router.push('/enseignant/sequences')}
-        />
+        <>
+          <Button
+            label="Mon rapport"
+            small
+            kind="outline"
+            icon="file"
+            onPress={() => router.push('/enseignant/rapport')}
+          />
+          <Button
+            label="Saisir les résultats"
+            small
+            icon="edit"
+            onPress={() => router.push('/enseignant/sequences')}
+          />
+        </>
       }
     >
       <QueryGate query={query}>

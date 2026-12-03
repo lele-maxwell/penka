@@ -22,6 +22,7 @@ const teacher = {
     short: 'Stats',
     icon: 'trend',
   } as NavItem,
+  report: { href: '/enseignant/rapport', label: fr.nav.myReport, short: 'Rapport', icon: 'file' } as NavItem,
 };
 
 export function navFor(isHod: boolean): NavSection[] {
@@ -29,6 +30,7 @@ export function navFor(isHod: boolean): NavSection[] {
     return [
       { title: fr.nav.groups.pilotage, items: [teacher.home(fr.nav.teacherHome), teacher.progression] },
       { title: fr.nav.groups.analysis, items: [teacher.results, teacher.stats] },
+      { title: fr.nav.groups.reports, items: [teacher.report] },
     ];
   }
   return [
@@ -55,6 +57,7 @@ export function navFor(isHod: boolean): NavSection[] {
         teacher.progression,
         teacher.results,
         { ...teacher.stats, label: 'Mes statistiques' },
+        teacher.report,
       ],
     },
   ];

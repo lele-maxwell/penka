@@ -11,6 +11,7 @@ export const fr = {
     hodHome: 'Vue d’ensemble',
     analyses: 'Analyses et statistiques',
     report: 'Rapport du CE',
+    myReport: 'Mon rapport',
     management: 'Enseignants et classes',
     groups: { pilotage: 'Pilotage', analysis: 'Analyse', reports: 'Rapports', admin: 'Administration' },
   },
