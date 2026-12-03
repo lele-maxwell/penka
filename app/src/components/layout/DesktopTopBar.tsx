@@ -1,8 +1,11 @@
-// White bar above the page on computers: only the department selector (the page has its own title).
+// White bar above the page on computers: the department selector and the connection icon
+// (the page has its own title).
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { colors, ds } from '@/theme';
+
+import { ConnectionIcon } from './ConnectionIcon';
 
 export function DesktopTopBar({ selector }: { selector: ReactNode }) {
   return (
@@ -12,6 +15,7 @@ export function DesktopTopBar({ selector }: { selector: ReactNode }) {
         height: 64,
         flexDirection: 'row',
         alignItems: 'center',
+        gap: 12,
         paddingHorizontal: 28,
         borderBottomWidth: 1,
         borderColor: colors.border,
@@ -20,6 +24,7 @@ export function DesktopTopBar({ selector }: { selector: ReactNode }) {
       }}
     >
       {selector}
+      <ConnectionIcon />
     </View>
   );
 }

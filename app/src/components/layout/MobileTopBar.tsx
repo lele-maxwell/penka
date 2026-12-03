@@ -8,6 +8,8 @@ import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
 import { colors, ds } from '@/theme';
 
+import { ConnectionIcon } from './ConnectionIcon';
+
 type Props = { department: string; school: string; canSwitch: boolean; userName: string; onOpen: () => void };
 
 export function MobileTopBar({ department, school, canSwitch, userName, onOpen }: Props) {
@@ -56,6 +58,7 @@ export function MobileTopBar({ department, school, canSwitch, userName, onOpen }
         </View>
         {canSwitch ? <Icon name="chevronDown" size={16} color={colors.white} /> : null}
       </Pressable>
+      <ConnectionIcon onNavy />
       <Pressable
         {...ds({ press: '1' })}
         accessibilityLabel="Mon compte"
