@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { useOnline } from '@/hooks/useOnline';
-import { colors } from '@/theme';
+import { anim, colors } from '@/theme';
 
 export function ConnectionIcon({ onNavy }: { onNavy?: boolean }) {
   const online = useOnline();
@@ -20,7 +20,14 @@ export function ConnectionIcon({ onNavy }: { onNavy?: boolean }) {
       {...({ title: label } as object)}
       style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}
     >
-      <Icon name={online ? 'wifi' : 'wifiOff'} size={18} color={online ? on : off} />
+      {online ? (
+        // Soft slow pulse while online (stopped for people who ask for reduced motion, see theme/web.ts).
+        <View {...anim('wifi')}>
+          <Icon name="wifi" size={18} color={on} />
+        </View>
+      ) : (
+        <Icon name="wifiOff" size={18} color={off} />
+      )}
     </View>
   );
 }

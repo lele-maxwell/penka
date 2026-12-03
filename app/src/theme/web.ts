@@ -24,6 +24,7 @@ html, body, #root { background: #F4F5F8; }
 @keyframes pk-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes pk-toast { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes pk-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes pk-wifi { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.9); } }
 @keyframes pk-blob { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px, 20px) scale(1.08); } }
 
 [data-a="up"] { animation: pk-up 600ms var(--ease-out-expo) both; }
@@ -37,6 +38,7 @@ html, body, #root { background: #F4F5F8; }
 [data-a="toast"] { animation: pk-toast 380ms var(--ease-out-expo) both; }
 [data-a="pop"] { animation: pk-pop 320ms var(--ease-out-expo) both; }
 [data-a="blob"] { animation: pk-blob 14s ease-in-out infinite; }
+[data-a="wifi"] { animation: pk-wifi 2.4s ease-in-out infinite; }
 [data-d="1"] { animation-delay: 60ms !important; } [data-d="2"] { animation-delay: 120ms !important; }
 [data-d="3"] { animation-delay: 180ms !important; } [data-d="4"] { animation-delay: 240ms !important; }
 [data-d="5"] { animation-delay: 300ms !important; } [data-d="6"] { animation-delay: 360ms !important; }

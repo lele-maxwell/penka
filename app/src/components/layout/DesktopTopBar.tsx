@@ -1,5 +1,5 @@
-// White bar above the page on computers: the department selector and the connection icon
-// (the page has its own title).
+// White bar above the page on computers: the department selector on the left, the connection icon
+// at the far right (the page has its own title).
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
@@ -24,6 +24,7 @@ export function DesktopTopBar({ selector }: { selector: ReactNode }) {
       }}
     >
       {selector}
+      <View style={{ flex: 1 }} />
       <ConnectionIcon />
     </View>
   );

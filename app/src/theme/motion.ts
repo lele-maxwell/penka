@@ -5,7 +5,7 @@
 type DataSet = { dataSet?: Record<string, string> };
 
 export type Anim =
-  'up' | 'fade' | 'panel' | 'bar' | 'barx' | 'reveal' | 'spin' | 'float' | 'toast' | 'pop' | 'blob';
+  'up' | 'fade' | 'panel' | 'bar' | 'barx' | 'reveal' | 'spin' | 'float' | 'toast' | 'pop' | 'blob' | 'wifi';
 
 export const anim = (name: Anim, delay?: number): DataSet => ({
   dataSet: delay ? { a: name, d: String(Math.min(10, delay)) } : { a: name },
