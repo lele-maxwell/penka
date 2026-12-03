@@ -1,4 +1,4 @@
-// Small wifi icon in the top bar: navy when online, grey crossed-out when offline.
+// Small wifi icon in the top bar: green when online, grey crossed-out when offline.
 // The label ("En ligne" / "Hors ligne") is read by screen readers and shown as a tooltip on the web.
 import { View } from 'react-native';
 
@@ -9,7 +9,7 @@ import { colors } from '@/theme';
 export function ConnectionIcon({ onNavy }: { onNavy?: boolean }) {
   const online = useOnline();
   const label = online ? 'En ligne' : 'Hors ligne';
-  const on = onNavy ? colors.white : colors.navy;
+  const on = onNavy ? colors.onlineOnNavy : colors.online;
   const off = onNavy ? colors.sidebarMuted : colors.muted;
   return (
     <View

@@ -39,6 +39,9 @@ export const colors = {
   amberSolid: '#8A93A6',
   amberBg: '#EEF0F4',
   pale: '#B9C6E0',
+  // Only for the wifi icon when online (owner's choice). Lighter version on the navy phone bar.
+  online: '#2E7D4F',
+  onlineOnNavy: '#5BBE8A',
   rowHover: '#F4F6FA',
   tableHead: '#F8FAFC',
   placeholder: '#9AA2B3',
