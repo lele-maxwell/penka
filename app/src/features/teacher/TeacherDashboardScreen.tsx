@@ -1,87 +1,84 @@
-// "/enseignant": light dashboard. Key numbers, what to do, one card per class. Details are in "Mes statistiques".
+// "/enseignant": the prototype's teacher dashboard. Key numbers, rates by class, alerts,
+// and a link to the detailed statistics.
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
 
 import { QueryGate } from '@/components/feedback/QueryGate';
 import { Screen } from '@/components/layout';
-import { Card, EmptyState, Row, StatCard } from '@/components/ui';
-import { pct, summarize } from '@/domain/rates';
+import { Button, Card, Col, EmptyState, LinkCard, Row } from '@/components/ui';
 
 import { useSession } from '../auth/SessionProvider';
 import { useClassOverview } from '../classes/hooks/useClassOverview';
 
-import { ClassCard } from './components/ClassCard';
-import { TodoList } from './components/TodoList';
+import { Alerts } from './components/Alerts';
+import { todayLabel } from './components/format';
+import { RatesChart } from './components/RatesChart';
+import { TeacherKpis } from './components/TeacherKpis';
 
 export function TeacherDashboardScreen() {
   const router = useRouter();
   const { user } = useSession();
   const query = useClassOverview({ mine: true });
-  const first = user?.fullName.split(' ').slice(1).join(' ') || user?.fullName;
+  const first = user?.fullName.split(' ').slice(1).join(' ') || user?.fullName || '';
+  const o = query.data;
 
   return (
     <Screen
-      title={`Bonjour ${first ?? ''}`}
-      sub={
-        query.data
-          ? `Semaine ${query.data.week} · Séquence ${query.data.currentSequence} en cours`
+      title={`Bonjour, ${first}`}
+      details={
+        o
+          ? `${todayLabel()} · Semaine ${o.week} · ${o.classes.length} classe${o.classes.length > 1 ? 's' : ''}`
           : undefined
+      }
+      actions={
+        <>
+          <Button
+            label="Mon rapport"
+            small
+            kind="outline"
+            icon="file"
+            onPress={() => router.push('/enseignant/rapport')}
+          />
+          <Button
+            label="Saisir les résultats"
+            small
+            icon="edit"
+            onPress={() => router.push('/enseignant/sequences')}
+          />
+        </>
       }
     >
       <QueryGate query={query}>
-        {(o) => {
-          if (!o.classes.length) {
+        {(ov) => {
+          if (!ov.classes.length) {
             return (
-              <Card>
+              <Card style={{ alignItems: 'center', paddingVertical: 40 }}>
                 <EmptyState
-                  icon="layers"
+                  icon="book"
                   title="Aucune classe pour l’instant"
-                  text="Votre chef de département vous affectera vos classes."
+                  text="Votre chef de département vous affecte vos classes dans Penka. Elles apparaîtront ici avec leur fiche de progression."
                 />
               </Card>
             );
           }
-          const seq = o.currentSequence;
-          const entered = o.classes.filter((c) => c.results[seq]);
-          const done = o.classes.reduce((s, c) => s + c.progress.done, 0);
-          const total = o.classes.reduce((s, c) => s + c.progress.total, 0);
-          const rate = summarize(entered.map((c) => c.results[seq]!)).rate;
           return (
-            <View style={{ gap: 20 }}>
-              <Row gap={12}>
-                <StatCard icon="layers" label="Mes classes" value={o.classes.length} />
-                <StatCard
-                  icon="route"
-                  label="Fiches couvertes"
-                  value={pct(done, total)}
-                  unit="%"
-                  hint={`${done} leçons faites`}
-                />
-                <StatCard
-                  icon="chart"
-                  label={`Réussite séquence ${seq}`}
-                  value={entered.length ? rate : '–'}
-                  unit={entered.length ? '%' : undefined}
-                />
-                <StatCard
-                  icon="edit"
-                  label="Saisies faites"
-                  value={`${entered.length}/${o.classes.length}`}
-                  hint={`séquence ${seq}`}
-                />
+            <>
+              <TeacherKpis overview={ov} sequence={ov.currentSequence} />
+              <Row>
+                <Col grow={2} min={420}>
+                  <RatesChart classes={ov.classes} sequence={ov.currentSequence} />
+                </Col>
+                <Col min={300}>
+                  <Alerts overview={ov} />
+                </Col>
               </Row>
-              <TodoList overview={o} />
-              <Row gap={12}>
-                {o.classes.map((c) => (
-                  <ClassCard
-                    key={c.cls.id}
-                    item={c}
-                    sequence={seq}
-                    onPress={() => router.push(`/enseignant/progression?classe=${c.cls.id}` as never)}
-                  />
-                ))}
-              </Row>
-            </View>
+              <LinkCard
+                title="Analyses et statistiques"
+                text="Détail par classe, répartition garçons et filles, évolution d’une séquence à l’autre."
+                cta="Ouvrir les analyses"
+                icon="trend"
+                onPress={() => router.push('/enseignant/statistiques')}
+              />
+            </>
           );
         }}
       </QueryGate>

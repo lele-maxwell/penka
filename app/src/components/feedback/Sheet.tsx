@@ -6,7 +6,7 @@ import { Icon } from '@/components/icons/Icon';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
-import { colors, radius, shadows } from '@/theme';
+import { colors, ds, shadows } from '@/theme';
 
 type Props = {
   visible: boolean;
@@ -30,6 +30,7 @@ export function Sheet({ visible, title, onClose, children, primary }: Props) {
       >
         <Pressable accessibilityLabel="Fermer" onPress={onClose} style={{ position: 'absolute', inset: 0 }} />
         <View
+          {...ds({ a: 'toast' })}
           accessibilityViewIsModal
           style={[
             {
@@ -37,16 +38,23 @@ export function Sheet({ visible, title, onClose, children, primary }: Props) {
               maxWidth: 560,
               maxHeight: '92%',
               backgroundColor: colors.white,
-              borderTopLeftRadius: radius.xl,
-              borderTopRightRadius: radius.xl,
-              borderBottomLeftRadius: isPhone ? 0 : radius.xl,
-              borderBottomRightRadius: isPhone ? 0 : radius.xl,
+              borderTopLeftRadius: 22,
+              borderTopRightRadius: 22,
+              borderBottomLeftRadius: isPhone ? 0 : 22,
+              borderBottomRightRadius: isPhone ? 0 : 22,
+              borderWidth: 1,
+              borderColor: colors.border,
             },
             shadows.raised,
           ]}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'center', padding: 20, paddingBottom: 8 }}>
-            <AppText variant="h2" style={{ flex: 1 }} accessibilityRole="header">
+          <View style={{ flexDirection: 'row', alignItems: 'center', padding: 22, paddingBottom: 8 }}>
+            <AppText
+              weight="extrabold"
+              color={colors.text}
+              style={{ flex: 1, fontSize: 20, lineHeight: 26, letterSpacing: -0.4 }}
+              accessibilityRole="header"
+            >
               {title}
             </AppText>
             <Pressable accessibilityRole="button" accessibilityLabel="Fermer" onPress={onClose} hitSlop={12}>
@@ -70,7 +78,7 @@ export function Sheet({ visible, title, onClose, children, primary }: Props) {
                 borderColor: colors.border,
               }}
             >
-              <Button label="Annuler" kind="secondary" onPress={onClose} />
+              <Button label="Annuler" kind="outline" onPress={onClose} />
               <Button
                 label={primary.label}
                 onPress={primary.onPress}

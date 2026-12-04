@@ -14,6 +14,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ToastProvider } from '@/components/feedback/Toast';
 import { SessionProvider } from '@/features/auth/SessionProvider';
 import { DepartmentProvider } from '@/features/departments/DepartmentProvider';
+import { installWebStyles } from '@/theme';
+
+installWebStyles();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({

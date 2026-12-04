@@ -2,13 +2,17 @@
 import type { ReactNode } from 'react';
 import { View, type ViewStyle } from 'react-native';
 
+import { useBreakpoint } from '@/hooks/useBreakpoint';
+
 export function Row({ children, gap = 16, style }: { children: ReactNode; gap?: number; style?: ViewStyle }) {
-  return <View style={[{ flexDirection: 'row', flexWrap: 'wrap', gap }, style]}>{children}</View>;
+  const { isPhone } = useBreakpoint();
+  const g = isPhone && gap > 12 ? 12 : gap;
+  return <View style={[{ flexDirection: 'row', flexWrap: 'wrap', gap: g }, style]}>{children}</View>;
 }
 
 export function Col({
   children,
-  min = 300,
+  min = 280,
   grow = 1,
   style,
 }: {
@@ -18,6 +22,13 @@ export function Col({
   style?: ViewStyle;
 }) {
   return (
-    <View style={[{ flexGrow: grow, flexBasis: min, minWidth: Math.min(min, 280) }, style]}>{children}</View>
+    <View
+      style={[
+        { flexGrow: grow, flexBasis: min, flexShrink: 1, maxWidth: '100%', minWidth: Math.min(min, 260) },
+        style,
+      ]}
+    >
+      {children}
+    </View>
   );
 }

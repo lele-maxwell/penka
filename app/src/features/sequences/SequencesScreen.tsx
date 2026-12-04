@@ -1,82 +1,124 @@
-// "/enseignant/sequences": enter class counts per séquence for each of my classes.
+// "/enseignant/sequences" (Résultats): analysis of each séquence, and entry of the class counts.
 import { useState } from 'react';
+import { View } from 'react-native';
 
 import { QueryGate } from '@/components/feedback/QueryGate';
 import { Screen } from '@/components/layout';
-import { Card, Chips, EmptyState, Notice, SectionTitle } from '@/components/ui';
+import { AppText, Card, Chips, EmptyState, Row, Tabs } from '@/components/ui';
 import { SEQUENCES } from '@/domain/school-year';
+import { colors } from '@/theme';
 
 import { useClassOverview } from '../classes/hooks/useClassOverview';
 
-import { ResultRow } from './components/ResultRow';
-import { ResultSheet } from './components/ResultSheet';
+import { EntryCard } from './components/EntryCard';
+import { ResultsAnalysis } from './components/ResultsAnalysis';
+
+type Mode = 'analyse' | 'saisie';
 
 export function SequencesScreen() {
   const query = useClassOverview({ mine: true });
   const [picked, setPicked] = useState<number | null>(null);
-  const [editing, setEditing] = useState<string | null>(null);
+  const [mode, setMode] = useState<Mode | null>(null);
+  const o = query.data;
+  const seq = picked ?? o?.currentSequence ?? 1;
+  const missing = o ? o.classes.filter((c) => !c.results[seq]).length : 0;
+  // Open on "Saisie" while results of the current séquence are missing.
+  const view: Mode = mode ?? (o && missing && !o.closed.has(seq) ? 'saisie' : 'analyse');
 
   return (
     <Screen
-      title="Résultats des séquences"
-      sub="Effectifs de chaque classe : évalués et moyennes ≥ 10, garçons et filles. Aucun nom d’élève."
+      title="Résultats"
+      actions={
+        <Tabs<Mode>
+          tabs={[
+            { key: 'analyse', label: 'Analyse' },
+            { key: 'saisie', label: `Saisie${missing ? ` (${missing})` : ''}` },
+          ]}
+          value={view}
+          onChange={setMode}
+        />
+      }
     >
       <QueryGate query={query}>
-        {(o) => {
-          const seq = picked ?? o.currentSequence;
-          const closed = o.closed.has(seq);
-          const entered = o.classes.filter((c) => c.results[seq]).length;
-          const edit = o.classes.find((c) => c.cls.id === editing);
+        {(ov) => {
+          if (!ov.classes.length) {
+            return (
+              <Card>
+                <EmptyState
+                  title="Aucune classe pour l’instant"
+                  text="Votre chef de département vous affectera vos classes."
+                />
+              </Card>
+            );
+          }
+          const closed = ov.closed.has(seq);
           return (
             <>
               <Chips
-                items={SEQUENCES.map((s) => ({
+                items={SEQUENCES.filter((s) => s <= ov.currentSequence).map((s) => ({
                   key: String(s),
-                  label: `Séquence ${s}${o.closed.has(s) ? ' · clôturée' : ''}`,
+                  label: `Séquence ${s}${ov.closed.has(s) ? ' · clôturée' : ''}`,
                 }))}
                 value={String(seq)}
                 onChange={(k) => setPicked(Number(k))}
               />
-              {closed ? (
-                <Notice tone="info" icon="lock">
-                  Cette séquence est clôturée par le chef de département. Les résultats ne peuvent plus être
-                  modifiés.
-                </Notice>
-              ) : null}
-              <Card>
-                <SectionTitle
-                  title={`Séquence ${seq}`}
-                  sub={`${entered} classe${entered > 1 ? 's' : ''} sur ${o.classes.length} saisie${entered > 1 ? 's' : ''}`}
-                />
-                {o.classes.length ? (
-                  o.classes.map((c) => (
-                    <ResultRow
-                      key={c.cls.id}
-                      item={c}
-                      result={c.results[seq]}
-                      closed={closed}
-                      onEdit={() => setEditing(c.cls.id)}
-                    />
-                  ))
-                ) : (
-                  <EmptyState
-                    title="Aucune classe pour l’instant"
-                    text="Votre chef de département vous affectera vos classes."
-                  />
-                )}
-              </Card>
-              {edit ? (
-                <ResultSheet
-                  cls={edit.cls}
-                  sequence={seq}
-                  existing={edit.results[seq]}
-                  onClose={() => setEditing(null)}
-                />
-              ) : null}
+              {view === 'analyse' ? (
+                <ResultsAnalysis classes={ov.classes} sequence={seq} />
+              ) : (
+                <>
+                  {closed ? (
+                    <InfoCard tone="amber" icon="lock">
+                      {`Séquence ${seq} clôturée : lecture seule.`}
+                    </InfoCard>
+                  ) : null}
+                  <InfoCard tone="blue" icon="shield">
+                    {'4 nombres par classe. Penka calcule les taux.'}
+                  </InfoCard>
+                  <Row>
+                    {ov.classes.map((c, k) => (
+                      <EntryCard
+                        key={`${c.cls.id}-${seq}-${c.results[seq]?.updatedAt ?? ''}`}
+                        cls={c.cls}
+                        sequence={seq}
+                        existing={c.results[seq]}
+                        closed={closed}
+                        i={Math.min(10, k + 3)}
+                      />
+                    ))}
+                  </Row>
+                </>
+              )}
             </>
           );
         }}
       </QueryGate>
     </Screen>
+  );
+}
+
+function InfoCard({
+  tone,
+  icon,
+  children,
+}: {
+  tone: 'amber' | 'blue';
+  icon: 'lock' | 'shield';
+  children: string;
+}) {
+  const fg = colors.textSoft;
+  return (
+    <Card
+      i={2}
+      style={{
+        backgroundColor: tone === 'amber' ? colors.white : colors.background,
+        borderColor: colors.border,
+      }}
+    >
+      <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+        <AppText color={fg} style={{ flex: 1 }}>
+          {children}
+        </AppText>
+      </View>
+    </Card>
   );
 }

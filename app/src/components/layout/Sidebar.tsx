@@ -1,12 +1,13 @@
-// Navy side panel: logo, department switcher (passed in as `top`), links, and the signed-in person.
+// Navy side panel on computers: logo, grouped links, a small card (`footer`), and the signed-in person.
+// It can fold down to icons only.
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View, type PressableStateCallbackType } from 'react-native';
 
-import { Logo } from '@/components/brand/Logo';
+import { LogoMark } from '@/components/brand/Logo';
 import { Icon } from '@/components/icons/Icon';
 import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
-import { colors } from '@/theme';
+import { colors, ds } from '@/theme';
 
 import { NavLink } from './NavLink';
 import type { NavSection, ShellUser } from './types';
@@ -15,68 +16,172 @@ type Props = {
   sections: NavSection[];
   isActive: (href: string) => boolean;
   onNavigate: (href: string) => void;
-  top?: ReactNode;
+  footer?: ReactNode;
   user: ShellUser;
   onSignOut: () => void;
+  collapsed: boolean;
+  onCollapse: (v: boolean) => void;
 };
+type State = PressableStateCallbackType & { hovered?: boolean };
 
-export function Sidebar({ sections, isActive, onNavigate, top, user, onSignOut }: Props) {
+export function Sidebar({
+  sections,
+  isActive,
+  onNavigate,
+  footer,
+  user,
+  onSignOut,
+  collapsed,
+  onCollapse,
+}: Props) {
   return (
-    <View style={{ flex: 1, backgroundColor: colors.navy }}>
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 18 }}>
-        <View style={{ paddingHorizontal: 4, paddingTop: 4 }}>
-          <Logo size={32} onNavy />
-        </View>
-        {top}
-        {sections.map((s, i) => (
-          <View key={s.title ?? i} style={{ gap: 2 }}>
-            {s.title ? (
-              <AppText
-                variant="small"
-                color={colors.sidebarMuted}
-                style={{ paddingHorizontal: 12, marginBottom: 4 }}
-              >
-                {s.title}
-              </AppText>
-            ) : null}
-            {s.items.map((it) => (
-              <NavLink
-                key={it.href}
-                item={it}
-                active={isActive(it.href)}
-                onPress={() => onNavigate(it.href)}
-              />
-            ))}
-          </View>
-        ))}
-      </ScrollView>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 10,
-          padding: 16,
-          borderTopWidth: 1,
-          borderColor: colors.sidebarBorder,
-        }}
-      >
-        <Avatar name={user.name} onNavy />
-        <View style={{ flex: 1 }}>
-          <AppText weight="bold" color={colors.white} numberOfLines={1}>
-            {user.name}
-          </AppText>
-          <AppText variant="small" color={colors.sidebarMuted} numberOfLines={1}>
-            {user.subtitle}
-          </AppText>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Se déconnecter"
-          onPress={onSignOut}
-          hitSlop={10}
+    <View
+      style={{
+        width: collapsed ? 72 : 256,
+        backgroundColor: colors.navy,
+        borderRightWidth: 1,
+        borderColor: colors.sidebarBorder,
+        justifyContent: 'space-between',
+      }}
+    >
+      <View style={{ flex: 1 }}>
+        <View
+          style={{
+            height: 60,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 10,
+            paddingHorizontal: collapsed ? 19 : 16,
+            borderBottomWidth: 1,
+            borderColor: colors.sidebarBorder,
+          }}
         >
-          <Icon name="logout" size={18} color={colors.sidebarMuted} />
-        </Pressable>
+          <Pressable
+            disabled={!collapsed}
+            onPress={() => onCollapse(false)}
+            accessibilityLabel={collapsed ? 'Déplier le menu' : undefined}
+          >
+            <LogoMark size={34} onNavy />
+          </Pressable>
+          {!collapsed ? (
+            <>
+              <View style={{ flex: 1 }}>
+                <AppText
+                  weight="extrabold"
+                  color={colors.white}
+                  style={{ fontSize: 17, lineHeight: 21, letterSpacing: -0.3 }}
+                >
+                  Penka
+                </AppText>
+                <AppText color={colors.sidebarMuted} style={{ fontSize: 10.5, lineHeight: 13 }}>
+                  Suivi pédagogique
+                </AppText>
+              </View>
+              <Pressable
+                {...ds({ press: '1' })}
+                accessibilityLabel="Replier le menu"
+                onPress={() => onCollapse(true)}
+                style={({ hovered }: State) => ({
+                  padding: 6,
+                  borderRadius: 6,
+                  backgroundColor: hovered ? colors.sidebarActive : 'transparent',
+                })}
+              >
+                <Icon name="panel" size={16} color={colors.sidebarMuted} />
+              </Pressable>
+            </>
+          ) : null}
+        </View>
+        {collapsed ? (
+          <Pressable
+            {...ds({ press: '1' })}
+            accessibilityLabel="Déplier le menu"
+            onPress={() => onCollapse(false)}
+            style={({ hovered }: State) => ({
+              alignSelf: 'center',
+              marginTop: 12,
+              width: 40,
+              height: 36,
+              borderRadius: 10,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderWidth: 1,
+              borderColor: colors.sidebarBorder,
+              backgroundColor: hovered ? colors.sidebarActive : 'transparent',
+            })}
+          >
+            <Icon name="arrowRight" size={16} color={colors.white} />
+          </Pressable>
+        ) : null}
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 22 }}>
+          {sections.map((s, i) => (
+            <View key={s.title ?? i} style={{ marginBottom: 22 }}>
+              {!collapsed && s.title ? (
+                <AppText
+                  variant="label"
+                  color={colors.sidebarMuted}
+                  style={{ paddingHorizontal: 10, marginBottom: 12 }}
+                >
+                  {s.title}
+                </AppText>
+              ) : null}
+              {s.items.map((it) => (
+                <NavLink
+                  key={it.href}
+                  item={it}
+                  collapsed={collapsed}
+                  active={isActive(it.href)}
+                  onPress={() => onNavigate(it.href)}
+                />
+              ))}
+            </View>
+          ))}
+        </ScrollView>
+      </View>
+      <View style={{ padding: 12 }}>
+        {!collapsed ? footer : null}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: collapsed ? 'center' : 'flex-start',
+            gap: 10,
+            paddingTop: 12,
+            borderTopWidth: 1,
+            borderColor: colors.sidebarBorder,
+          }}
+        >
+          <Avatar name={user.name} />
+          {!collapsed ? (
+            <>
+              <View style={{ flex: 1 }}>
+                <AppText weight="bold" color={colors.white} style={{ fontSize: 13 }} numberOfLines={1}>
+                  {user.name}
+                </AppText>
+                <AppText
+                  color={colors.sidebarMuted}
+                  style={{ fontSize: 11.5, lineHeight: 15 }}
+                  numberOfLines={1}
+                >
+                  {user.subtitle}
+                </AppText>
+              </View>
+              <Pressable
+                {...ds({ press: '1' })}
+                accessibilityRole="button"
+                accessibilityLabel="Se déconnecter"
+                onPress={onSignOut}
+                style={({ hovered }: State) => ({
+                  padding: 7,
+                  borderRadius: 6,
+                  backgroundColor: hovered ? colors.sidebarActive : 'transparent',
+                })}
+              >
+                <Icon name="logout" size={16} color={colors.sidebarMuted} />
+              </Pressable>
+            </>
+          ) : null}
+        </View>
       </View>
     </View>
   );

@@ -1,45 +1,100 @@
-// Top of the sidebar: the department in use. Tapping it opens the list to switch (decision 0005).
+// The department menu (top bar on computers, account panel on phones): the person's departments,
+// the one in use ticked. A person can belong to several departments (decision 0005).
 import { useRouter } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { Pressable, View, type PressableStateCallbackType } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { AppText } from '@/components/ui';
-import { colors, radius } from '@/theme';
+import { colors, ds } from '@/theme';
 
-import { useDepartments } from '../DepartmentProvider';
+import { homeOf, useDepartments } from '../DepartmentProvider';
 
 import { roleLabel } from './DepartmentCard';
 
-export function DepartmentSwitcher() {
+type State = PressableStateCallbackType & { hovered?: boolean };
+
+export function DepartmentMenu({ close }: { close: () => void }) {
   const router = useRouter();
-  const { active, list } = useDepartments();
-  if (!active) return null;
-  const several = (list?.length ?? 0) > 1;
+  const { active, list, select } = useDepartments();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Changer de département"
-      onPress={() => router.push('/departements')}
-      style={({ pressed }) => ({
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 10,
-        padding: 12,
-        borderRadius: radius.md,
-        backgroundColor: pressed ? colors.sidebarActive : 'rgba(255,255,255,0.05)',
-        borderWidth: 1,
-        borderColor: colors.sidebarBorder,
+    <View>
+      <AppText variant="label" style={{ paddingHorizontal: 12, paddingTop: 8, paddingBottom: 6 }}>
+        Mes départements
+      </AppText>
+      {(list ?? []).map((d) => {
+        const on = d.department.id === active?.department.id;
+        return (
+          <Pressable
+            key={d.department.id}
+            {...ds({ press: '1' })}
+            accessibilityRole="button"
+            accessibilityState={{ selected: on }}
+            onPress={() => {
+              close();
+              if (on) return;
+              select(d.department.id);
+              router.replace(homeOf(d) as never);
+            }}
+            style={({ hovered }: State) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 12,
+              paddingHorizontal: 12,
+              paddingVertical: 10,
+              borderRadius: 12,
+              backgroundColor: on ? colors.light : hovered ? '#F6F7FA' : 'transparent',
+            })}
+          >
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <AppText weight="bold" color={colors.text} style={{ fontSize: 13.5 }} numberOfLines={1}>
+                {`${d.department.subjectName} · ${d.department.schoolName}`}
+              </AppText>
+              <AppText color={colors.muted} style={{ fontSize: 12 }} numberOfLines={1}>
+                {roleLabel(d.role)}
+              </AppText>
+            </View>
+            {on ? <Icon name="check" size={16} color={colors.navy} /> : null}
+          </Pressable>
+        );
       })}
-    >
-      <View style={{ flex: 1 }}>
-        <AppText weight="bold" color={colors.white} numberOfLines={2}>
-          {`${active.department.schoolName}`}
+      <Pressable
+        {...ds({ press: '1' })}
+        accessibilityRole="link"
+        onPress={() => {
+          close();
+          router.push('/departements');
+        }}
+        style={({ hovered }: State) => ({
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 10,
+          paddingHorizontal: 12,
+          paddingVertical: 10,
+          borderRadius: 12,
+          backgroundColor: hovered ? '#F6F7FA' : 'transparent',
+        })}
+      >
+        <AppText weight="semibold" color={colors.navy} style={{ fontSize: 13 }}>
+          Tous mes départements
         </AppText>
-        <AppText variant="small" color={colors.sidebarMuted} numberOfLines={1}>
-          {`${active.department.subjectName} · ${roleLabel(active.role)}`}
+      </Pressable>
+      <View
+        style={{
+          flexDirection: 'row',
+          gap: 8,
+          alignItems: 'flex-start',
+          paddingHorizontal: 12,
+          paddingTop: 10,
+          paddingBottom: 8,
+          marginTop: 6,
+          borderTopWidth: 1,
+          borderColor: colors.border,
+        }}
+      >
+        <AppText color={colors.muted} style={{ flex: 1, fontSize: 11.5, lineHeight: 16 }}>
+          Chaque département est privé. Ses données ne sont jamais visibles depuis un autre.
         </AppText>
       </View>
-      <Icon name={several ? 'swap' : 'chevronDown'} size={16} color={colors.sidebarMuted} />
-    </Pressable>
+    </View>
   );
 }

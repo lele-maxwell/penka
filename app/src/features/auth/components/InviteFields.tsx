@@ -1,4 +1,4 @@
-// Sign-up step 3: a short list of teachers to invite (name + e-mail or phone).
+// Sign-up step 3: a short list of teachers to invite (name + e-mail or phone), each in a grey box.
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
@@ -13,10 +13,15 @@ export function InviteFields({ rows, onChange, errors }: Props) {
   const update = (i: number, patch: Partial<InviteRow>) =>
     onChange(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
   return (
-    <View style={{ gap: 14 }}>
+    <View style={{ gap: 10 }}>
       {rows.map((r, i) => (
-        <View key={i} style={{ gap: 8, paddingBottom: 14, borderBottomWidth: 1, borderColor: colors.border }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View key={i} style={{ gap: 10, padding: 14, borderRadius: 14, backgroundColor: colors.background }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Icon
+              name={r.contact.includes('@') || !r.contact ? 'mail' : 'phone'}
+              size={15}
+              color={colors.muted}
+            />
             <AppText variant="label" style={{ flex: 1 }}>{`Enseignant ${i + 1}`}</AppText>
             <Pressable
               accessibilityRole="button"
@@ -24,7 +29,7 @@ export function InviteFields({ rows, onChange, errors }: Props) {
               onPress={() => onChange(rows.filter((_, j) => j !== i))}
               hitSlop={10}
             >
-              <Icon name="close" size={16} color={colors.muted} />
+              <Icon name="close" size={15} color={colors.muted} />
             </Pressable>
           </View>
           <TextField label="Nom" value={r.fullName} onChangeText={(v) => update(i, { fullName: v })} />
@@ -33,17 +38,18 @@ export function InviteFields({ rows, onChange, errors }: Props) {
             value={r.contact}
             onChangeText={(v) => update(i, { contact: v })}
             autoCapitalize="none"
+            placeholder="enseignant@exemple.cm"
             error={errors[i]}
           />
         </View>
       ))}
+      {rows.length === 0 ? <AppText variant="small">Aucune invitation pour l’instant.</AppText> : null}
       <Button
         label="Ajouter un enseignant"
-        kind="secondary"
+        kind="outline"
         icon="plus"
         small
         onPress={() => onChange([...rows, { fullName: '', contact: '' }])}
-        style={{ alignSelf: 'flex-start' }}
       />
     </View>
   );

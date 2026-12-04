@@ -1,14 +1,14 @@
-// "/enseignant/progression": tick the lessons taught, against the national fiche of each class.
+// "/enseignant/progression" (Ma progression): tick the lessons taught, against the national fiche.
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { View } from 'react-native';
 
 import { QueryGate } from '@/components/feedback/QueryGate';
 import { useToast } from '@/components/feedback/Toast';
 import { Screen } from '@/components/layout';
-import { Card, Chips, EmptyState, Notice } from '@/components/ui';
+import { Card, Chips, Col, EmptyState, Notice, Row } from '@/components/ui';
 
 import { useClassOverview } from '../classes/hooks/useClassOverview';
 
+import { CoverageCard } from './components/CoverageCard';
 import { LessonList } from './components/LessonList';
 import { ProgressSummary } from './components/ProgressSummary';
 import { useToggleLesson } from './hooks/useToggleLesson';
@@ -21,10 +21,7 @@ export function ProgressionScreen() {
   const toggle = useToggleLesson();
 
   return (
-    <Screen
-      title="Progression"
-      sub="Cochez les leçons faites. La fiche de progression nationale de chaque classe est déjà chargée."
-    >
+    <Screen title="Ma progression">
       <QueryGate query={query}>
         {(o) => {
           if (!o.classes.length) {
@@ -38,25 +35,40 @@ export function ProgressionScreen() {
               </Card>
             );
           }
-          const current = o.classes.find((c) => c.cls.id === classe) ?? o.classes[0];
+          const c = o.classes.find((x) => x.cls.id === classe) ?? o.classes[0];
           return (
-            <View style={{ gap: 16 }}>
+            <>
               <Chips
-                items={o.classes.map((c) => ({ key: c.cls.id, label: c.cls.name }))}
-                value={current.cls.id}
+                items={o.classes.map((x) => ({ key: x.cls.id, label: x.cls.name }))}
+                value={c.cls.id}
                 onChange={(id) => router.setParams({ classe: id })}
               />
-              <ProgressSummary name={current.cls.name} progress={current.progress} week={o.week} />
+              <Row>
+                <Col grow={2} min={420}>
+                  <ProgressSummary
+                    progress={c.progress}
+                    lessons={c.lessons}
+                    doneIds={c.doneIds}
+                    week={o.week}
+                  />
+                </Col>
+                <Col min={280}>
+                  <CoverageCard progress={c.progress} lessons={c.lessons} doneIds={c.doneIds} week={o.week} />
+                </Col>
+              </Row>
               {toggle.error ? <Notice tone="error">{toggle.error}</Notice> : null}
-              {current.lessons.length ? (
+              {c.lessons.length ? (
                 <LessonList
-                  lessons={current.lessons}
-                  doneIds={current.doneIds}
-                  expected={current.progress.expected}
+                  lessons={c.lessons}
+                  doneIds={c.doneIds}
+                  expected={c.progress.expected}
+                  level={c.cls.level}
                   busy={toggle.saving}
                   onToggle={async (lessonId, done) => {
-                    const ok = await toggle.run(current.cls.id, lessonId, done);
-                    if (ok !== undefined) toast.show(done ? 'Leçon cochée.' : 'Leçon décochée.');
+                    const ok = await toggle.run(c.cls.id, lessonId, done);
+                    const order = c.lessons.find((l) => l.id === lessonId)?.order;
+                    if (ok !== undefined)
+                      toast.show(done ? `Leçon ${order} marquée comme faite` : `Leçon ${order} décochée`);
                   }}
                 />
               ) : (
@@ -64,7 +76,7 @@ export function ProgressionScreen() {
                   La fiche nationale de ce niveau n’est pas encore chargée dans Penka.
                 </Notice>
               )}
-            </View>
+            </>
           );
         }}
       </QueryGate>

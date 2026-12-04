@@ -1,0 +1,77 @@
+// The sidebar card and the phone account line: the current séquence (or "clôturée").
+import { View } from 'react-native';
+
+import type { Department } from '@/api';
+import { Icon } from '@/components/icons/Icon';
+import { AppText } from '@/components/ui';
+import { schoolWeek, termOfSequence, YEAR_WEEKS } from '@/domain/school-year';
+import { anim, colors } from '@/theme';
+
+import { usePeriods } from '../classes/hooks/queries';
+
+function useSequenceState(d: Department) {
+  const periods = usePeriods();
+  const closed = !!periods.data?.find((p) => p.sequence === d.currentSequence)?.closed;
+  return { closed, term: termOfSequence(d.currentSequence) };
+}
+
+/** Card at the bottom of the navy sidebar: school week and how far the year has gone. */
+export function YearCard({ department: d }: { department: Department }) {
+  const week = schoolWeek(d.yearStart);
+  return (
+    <View
+      style={{
+        borderRadius: 10,
+        padding: 12,
+        marginBottom: 12,
+        borderWidth: 1,
+        borderColor: colors.sidebarBorder,
+        backgroundColor: 'rgba(255,255,255,0.04)',
+      }}
+    >
+      <AppText variant="label" color={colors.sidebarMuted}>
+        Séquence en cours
+      </AppText>
+      <AppText weight="bold" color={colors.white} style={{ fontSize: 13, marginTop: 4 }}>
+        {`Séquence ${d.currentSequence} · Trimestre ${termOfSequence(d.currentSequence)}`}
+      </AppText>
+      <View style={{ height: 5, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, marginTop: 10 }}>
+        <View
+          {...anim('barx')}
+          style={{
+            width: `${(week / YEAR_WEEKS) * 100}%`,
+            height: 5,
+            backgroundColor: colors.onNavySoft,
+            borderRadius: 999,
+          }}
+        />
+      </View>
+      <AppText color={colors.sidebarMuted} style={{ fontSize: 11, marginTop: 6 }}>
+        {`Semaine ${week} sur ${YEAR_WEEKS} · ${d.schoolYear}`}
+      </AppText>
+    </View>
+  );
+}
+
+/** Phone account panel line with the séquence state. */
+export function SequenceLine({ department: d }: { department: Department }) {
+  const { closed, term } = useSequenceState(d);
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        paddingHorizontal: 14,
+        paddingVertical: 10,
+        borderTopWidth: 1,
+        borderColor: colors.border,
+      }}
+    >
+      <Icon name={closed ? 'lock' : 'clock'} size={18} color={colors.textSoft} />
+      <AppText color={colors.text} style={{ flex: 1, fontSize: 14 }}>
+        {`Séquence ${d.currentSequence} · ${closed ? 'clôturée' : `Trimestre ${term}`}`}
+      </AppText>
+    </View>
+  );
+}

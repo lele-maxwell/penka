@@ -5,15 +5,18 @@ import { Platform, View } from 'react-native';
 import { QueryGate } from '@/components/feedback/QueryGate';
 import { useToast } from '@/components/feedback/Toast';
 import { Screen } from '@/components/layout';
-import { Button, Chips, Notice } from '@/components/ui';
+import { AppText, Button, Card, Chips } from '@/components/ui';
 import { buildReport } from '@/domain/report';
 import { SEQUENCES } from '@/domain/school-year';
+import { colors } from '@/theme';
 
+import { useMembers } from '../classes/hooks/queries';
 import { useClassOverview, type Overview } from '../classes/hooks/useClassOverview';
 import { useActiveDepartment } from '../departments/DepartmentProvider';
-import { ClassTable } from '../analyses/components/ClassTable';
 
-import { ReportHeader } from './components/ReportHeader';
+import { DataTable } from './components/DataTable';
+import { Members } from './components/Members';
+import { Heading, Paper } from './components/Paper';
 import { SectionEditor } from './components/SectionEditor';
 import { useReportDraft } from './hooks/useReportDraft';
 
@@ -40,27 +43,48 @@ const toInput = (o: Overview, sequence: number) => ({
 export function ReportScreen() {
   const { departmentId, department } = useActiveDepartment();
   const query = useClassOverview();
+  const members = useMembers();
   const [picked, setPicked] = useState<number | null>(null);
   const seq = picked ?? department.currentSequence;
   const draft = useReportDraft(departmentId, seq);
   const toast = useToast();
   const canPrint = Platform.OS === 'web' && typeof window !== 'undefined';
+  const edited = Object.keys(draft.edits).length > 0;
 
   return (
     <Screen
-      title="Rapport du CE"
-      sub="Rédigé par le système à partir des chiffres saisis. Relisez, corrigez puis imprimez."
+      title="Rapport du Conseil d’Enseignement"
       actions={
-        canPrint ? (
-          <Button label="Imprimer" icon="printer" kind="secondary" small onPress={() => window.print()} />
-        ) : null
+        <>
+          {edited ? (
+            <Button
+              label="Revenir au texte du système"
+              kind="outline"
+              small
+              icon="swap"
+              onPress={draft.reset}
+            />
+          ) : null}
+          {canPrint ? (
+            <Button
+              label="Imprimer ou PDF"
+              kind="outline"
+              small
+              icon="download"
+              onPress={() => window.print()}
+            />
+          ) : null}
+        </>
       }
     >
       <QueryGate query={query}>
         {(o) => {
           const sections = buildReport(toInput(o, seq));
+          const missing = o.classes.filter((c) => !c.results[seq]).length;
+          const m = members.data ?? [];
+          const hod = m.find((x) => x.role === 'hod')?.fullName ?? '';
           return (
-            <View style={{ gap: 16 }}>
+            <>
               <Chips
                 items={SEQUENCES.filter((s) => s <= o.currentSequence).map((s) => ({
                   key: String(s),
@@ -69,36 +93,48 @@ export function ReportScreen() {
                 value={String(seq)}
                 onChange={(k) => setPicked(Number(k))}
               />
-              {!o.closed.has(seq) ? (
-                <Notice tone="warning">
-                  Cette séquence est encore ouverte : les chiffres peuvent changer jusqu’à sa clôture.
-                </Notice>
-              ) : null}
-              <ReportHeader department={o.department} sequence={seq} />
-              {sections.map((s) => (
-                <SectionEditor
-                  key={`${seq}-${s.key}`}
-                  title={s.title}
-                  text={draft.edits[s.key] ?? s.text}
-                  edited={draft.edits[s.key] !== undefined}
-                  onSave={(t) => {
-                    draft.setText(s.key, t);
-                    toast.show('Section enregistrée.');
-                  }}
-                />
-              ))}
-              <ClassTable classes={o.classes} sequence={seq} />
-              {Object.keys(draft.edits).length ? (
-                <Button
-                  label="Revenir au texte du système"
-                  kind="ghost"
-                  icon="swap"
-                  small
-                  onPress={draft.reset}
-                  style={{ alignSelf: 'flex-start' }}
-                />
-              ) : null}
-            </View>
+              <Card i={2} style={{ backgroundColor: colors.background }}>
+                <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                  <AppText color={colors.textSoft} style={{ flex: 1 }}>
+                    {`Rédigé par le système, à relire.${missing ? ` ${missing} classe(s) sans résultats.` : ''}${o.closed.has(seq) ? '' : ' Séquence encore ouverte.'}`}
+                  </AppText>
+                </View>
+              </Card>
+              <Paper department={o.department} sequence={seq} hodName={hod}>
+                <Heading title="MEMBRES DU DÉPARTEMENT" source="auto" />
+                <Members members={m} classes={o.classes} />
+                {sections.map((s, k) =>
+                  k === 1 ? (
+                    <View key={`${seq}-data`}>
+                      <Heading n="2." title={`DONNÉES PÉDAGOGIQUES DE LA SÉQUENCE ${seq}`} source="auto" />
+                      <DataTable classes={o.classes} sequence={seq} />
+                      <SectionEditor
+                        n="3."
+                        title={s.title}
+                        text={draft.edits[s.key] ?? s.text}
+                        edited={draft.edits[s.key] !== undefined}
+                        onSave={(t) => {
+                          draft.setText(s.key, t);
+                          toast.show('Rubrique enregistrée.');
+                        }}
+                      />
+                    </View>
+                  ) : (
+                    <SectionEditor
+                      key={`${seq}-${s.key}`}
+                      n={`${k === 0 ? 1 : k + 2}.`}
+                      title={s.title}
+                      text={draft.edits[s.key] ?? s.text}
+                      edited={draft.edits[s.key] !== undefined}
+                      onSave={(t) => {
+                        draft.setText(s.key, t);
+                        toast.show('Rubrique enregistrée.');
+                      }}
+                    />
+                  ),
+                )}
+              </Paper>
+            </>
           );
         }}
       </QueryGate>

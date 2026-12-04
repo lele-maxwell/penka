@@ -200,6 +200,73 @@ export const iconPaths = {
       <Path d="M6 7l1 14h10l1-14" />
     </>
   ),
+  target: (
+    <>
+      <Circle cx="12" cy="12" r="9" />
+      <Circle cx="12" cy="12" r="5" />
+      <Circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  sparkle: (
+    <>
+      <Path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+      <Path d="M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z" />
+    </>
+  ),
+  flask: (
+    <>
+      <Path d="M9 3h6" />
+      <Path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3" />
+      <Line x1="7" y1="15" x2="17" y2="15" />
+    </>
+  ),
+  wifi: (
+    <>
+      <Path d="M5 13a10 10 0 0 1 14 0" />
+      <Path d="M8.5 16.5a5 5 0 0 1 7 0" />
+      <Path d="M2 9.5a15 15 0 0 1 20 0" />
+      <Circle cx="12" cy="20" r="0.8" />
+    </>
+  ),
+  wifiOff: (
+    <>
+      <Line x1="3" y1="3" x2="21" y2="21" />
+      <Path d="M8.5 16.5a5 5 0 0 1 7 0" />
+      <Path d="M5 13a10 10 0 0 1 5-2.7" />
+      <Path d="M19 13a10 10 0 0 0-2.4-1.7" />
+      <Circle cx="12" cy="20" r="0.8" />
+    </>
+  ),
+  search: (
+    <>
+      <Circle cx="11" cy="11" r="7" />
+      <Line x1="20" y1="20" x2="16" y2="16" />
+    </>
+  ),
+  panel: (
+    <>
+      <Rect x="3" y="4" width="18" height="16" rx="2" />
+      <Line x1="9" y1="4" x2="9" y2="20" />
+    </>
+  ),
+  phone: (
+    <>
+      <Rect x="7" y="2" width="10" height="20" rx="2" />
+      <Line x1="11" y1="18" x2="13" y2="18" />
+    </>
+  ),
+  refresh: (
+    <>
+      <Polyline points="21 4 21 10 15 10" />
+      <Path d="M20 15a8 8 0 1 1-1.9-8.3L21 10" />
+    </>
+  ),
+  bell: (
+    <>
+      <Path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" />
+      <Path d="M10 20a2 2 0 0 0 4 0" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof iconPaths;

@@ -1,6 +1,8 @@
 // School, town, subject and year of a department. Used at sign-up and for "new department".
-import { AppText, Notice, Select, TextField } from '@/components/ui';
 import type { NewDepartment, Subject } from '@/api';
+import { AppText, Notice, TextField } from '@/components/ui';
+
+import { SubjectPicker } from './SubjectPicker';
 
 type Props = {
   value: NewDepartment;
@@ -22,12 +24,7 @@ export function DepartmentFields({ value, onChange, errors, subjects }: Props) {
         error={errors.schoolName}
       />
       <TextField label="Ville" value={value.town} onChangeText={set('town')} error={errors.town} />
-      <Select
-        label="Matière"
-        value={value.subjectId}
-        onChange={set('subjectId')}
-        options={subjects.map((s) => ({ key: s.id, label: s.name }))}
-      />
+      <SubjectPicker subjects={subjects} value={value.subjectId} onChange={set('subjectId')} />
       {errors.subjectId ? <AppText variant="small">{errors.subjectId}</AppText> : null}
       {subject && !subject.fichesAvailable ? (
         <Notice tone="warning">

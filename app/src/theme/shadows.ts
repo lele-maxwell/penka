@@ -9,9 +9,21 @@ export const shadows = {
   },
   raised: {
     shadowColor: '#0B1A33',
-    shadowOpacity: 0.12,
+    shadowOpacity: 0.1,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 8 },
     elevation: 4,
+  },
+  button: {
+    shadowColor: '#0B1A33',
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+  },
+  popover: {
+    shadowColor: '#0B1A33',
+    shadowOpacity: 0.14,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 8 },
   },
 } as const;

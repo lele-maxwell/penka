@@ -10,7 +10,17 @@ export function initialsOf(name: string) {
   return ((p[1]?.[0] ?? '') + (p[0]?.[0] ?? '')).toUpperCase() || '?';
 }
 
-export function Avatar({ name, size = 36, onNavy }: { name: string; size?: number; onNavy?: boolean }) {
+/** Steel-blue circle with initials. `soft` is the light version used in lists. */
+export function Avatar({
+  name,
+  size = 34,
+  soft,
+}: {
+  name: string;
+  size?: number;
+  soft?: boolean;
+  onNavy?: boolean;
+}) {
   return (
     <View
       accessibilityLabel={name}
@@ -18,12 +28,14 @@ export function Avatar({ name, size = 36, onNavy }: { name: string; size?: numbe
         width: size,
         height: size,
         borderRadius: size / 2,
-        backgroundColor: onNavy ? colors.accent : colors.light,
+        backgroundColor: soft ? colors.light : '#3B4A6B',
+        borderWidth: soft ? 0 : 2,
+        borderColor: 'rgba(255,255,255,0.18)',
         alignItems: 'center',
         justifyContent: 'center',
       }}
     >
-      <AppText weight="bold" color={onNavy ? colors.white : colors.navy} style={{ fontSize: size * 0.36 }}>
+      <AppText weight="bold" color={soft ? colors.navy : colors.white} style={{ fontSize: size / 2.9 }}>
         {initialsOf(name)}
       </AppText>
     </View>

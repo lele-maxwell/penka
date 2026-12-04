@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { TextInput, View, type TextInputProps } from 'react-native';
 
-import { colors, fontFamily, radius, touch } from '@/theme';
+import { colors, ds, fontFamily, touch } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -16,15 +16,14 @@ type Props = Omit<TextInputProps, 'onChange'> & {
 
 export function TextField({ label, error, hint, numeric, style, ...rest }: Props) {
   const [focus, setFocus] = useState(false);
-  const border = error ? colors.red : focus ? colors.accent : colors.border;
+  const border = error ? colors.red : focus ? colors.navy : colors.border;
   return (
-    <View style={{ gap: 6 }}>
-      <AppText variant="label" color={colors.textSoft}>
-        {label}
-      </AppText>
+    <View style={{ gap: 7 }}>
+      <AppText variant="label">{label}</AppText>
       <TextInput
+        {...ds({ input: '1' })}
         accessibilityLabel={label}
-        placeholderTextColor={colors.muted}
+        placeholderTextColor={colors.placeholder}
         keyboardType={numeric ? 'number-pad' : rest.keyboardType}
         inputMode={numeric ? 'numeric' : rest.inputMode}
         onFocus={() => setFocus(true)}
@@ -33,14 +32,15 @@ export function TextField({ label, error, hint, numeric, style, ...rest }: Props
         style={[
           {
             minHeight: touch,
-            borderWidth: 1.5,
+            borderWidth: 1,
             borderColor: border,
-            borderRadius: radius.md,
+            borderRadius: 14,
             paddingHorizontal: 14,
+            paddingVertical: 12,
             backgroundColor: colors.white,
             color: colors.text,
             fontFamily: fontFamily.medium,
-            fontSize: 15,
+            fontSize: 14.5,
           },
           style,
         ]}

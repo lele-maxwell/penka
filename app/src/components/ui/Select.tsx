@@ -1,8 +1,7 @@
-// Pick one option from a short list, shown as tappable rows (phone friendly, no dropdown).
+// Pick one option from a short list, shown as pills (prototype "Pick"): the chosen one is navy.
 import { Pressable, View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
-import { colors, radius, touch } from '@/theme';
+import { colors, ds } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -17,38 +16,38 @@ type Props<K extends string> = {
 
 export function Select<K extends string>({ label, options, value, onChange }: Props<K>) {
   return (
-    <View style={{ gap: 6 }}>
-      <AppText variant="label" color={colors.textSoft}>
-        {label}
-      </AppText>
+    <View style={{ gap: 8 }}>
+      <AppText variant="label">{label}</AppText>
       <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {options.map((o) => {
           const on = o.key === value;
           return (
             <Pressable
               key={o.key}
+              {...ds({ press: '1' })}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
               onPress={() => onChange(o.key)}
               style={{
-                minHeight: touch - 4,
                 flexDirection: 'row',
                 alignItems: 'center',
                 gap: 6,
-                paddingHorizontal: 12,
-                borderRadius: radius.md,
-                borderWidth: 1.5,
+                paddingHorizontal: 13,
+                paddingVertical: 8,
+                borderRadius: 999,
+                borderWidth: 1,
                 borderColor: on ? colors.navy : colors.border,
-                backgroundColor: on ? colors.light : colors.white,
+                backgroundColor: on ? colors.navy : colors.white,
               }}
             >
-              {on ? <Icon name="check" size={14} color={colors.navy} /> : null}
-              <View>
-                <AppText weight={on ? 'bold' : 'medium'} color={on ? colors.navy : colors.textSoft}>
-                  {o.label}
+              <AppText weight="semibold" color={on ? colors.white : colors.textSoft} style={{ fontSize: 13 }}>
+                {o.label}
+              </AppText>
+              {o.sub ? (
+                <AppText color={on ? colors.sidebarText : colors.muted} style={{ fontSize: 12 }}>
+                  {o.sub}
                 </AppText>
-                {o.sub ? <AppText variant="small">{o.sub}</AppText> : null}
-              </View>
+              ) : null}
             </Pressable>
           );
         })}

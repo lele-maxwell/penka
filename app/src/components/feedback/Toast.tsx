@@ -3,7 +3,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
-import { colors, radius, shadows } from '@/theme';
+import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { colors, ds } from '@/theme';
 
 type ToastApi = { show: (text: string) => void };
 
@@ -12,6 +13,7 @@ const ToastContext = createContext<ToastApi>({ show: () => {} });
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [text, setText] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { isDesktop } = useBreakpoint();
 
   const show = useCallback((t: string) => {
     if (timer.current) clearTimeout(timer.current);
@@ -27,23 +29,40 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {text ? (
         <View
           pointerEvents="none"
-          style={{ position: 'absolute', left: 16, right: 16, bottom: 24, alignItems: 'center' }}
+          style={{
+            position: 'absolute',
+            left: 16,
+            right: 16,
+            bottom: isDesktop ? 28 : 92,
+            alignItems: 'center',
+            zIndex: 50,
+          }}
         >
           <View
+            key={text}
+            {...ds({ a: 'toast' })}
             accessibilityRole="alert"
             accessibilityLiveRegion="polite"
-            style={[
-              {
-                backgroundColor: colors.navy,
-                borderRadius: radius.pill,
-                paddingHorizontal: 18,
-                paddingVertical: 12,
-                maxWidth: 520,
-              },
-              shadows.raised,
-            ]}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 10,
+              backgroundColor: colors.navy,
+              borderRadius: 12,
+              paddingHorizontal: 16,
+              paddingVertical: 12,
+              maxWidth: 520,
+              shadowColor: '#0B1A33',
+              shadowOpacity: 0.25,
+              shadowRadius: 24,
+              shadowOffset: { width: 0, height: 10 },
+            }}
           >
-            <AppText weight="semibold" color={colors.white} align="center">
+            <View
+              {...ds({ pulse: '1' })}
+              style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.pale }}
+            />
+            <AppText weight="semibold" color={colors.white} style={{ fontSize: 13.5 }}>
               {text}
             </AppText>
           </View>
