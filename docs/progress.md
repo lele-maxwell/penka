@@ -2,7 +2,7 @@
 
 This file is the one place to see **where Penka is**: what we are building, what we decided, what is done, what comes next, and a dated log of every step.
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-04.
 
 ## How to update this file
 
@@ -18,7 +18,7 @@ Keep it short and simple. No real student results, no real school names and no p
 ## Where we are now
 
 - The **design and rules** are written down (`docs/`), and the **automatic checks** (CI/CD) run on every pull request.
-- The **first version of the app** (all screens, working on fake data) is built. It is split into 4 pull requests (#16 to #19). All their checks pass. They are waiting for the owner's review, to be merged **in order**.
+- The **first version of the app** (all screens, working on fake data) is merged into `develop` (#16 to #19), and its look now matches the prototype (#21). It shows an online / offline icon in the top bar.
 - **Next big step**: the Rust server (backend), then connecting it to Supabase so the app uses real data instead of fake data.
 
 ## What Penka is
@@ -74,21 +74,22 @@ Work on the first unchecked item. Tick it (`[x]`) when it is merged into `develo
 - [ ] Data model written in `architecture/data-model.md`
 
 ### Phase 1 – Teacher basics
-- [ ] Set up the Expo app in `app/` (in review: #16)
-- [ ] Teacher: tick lessons done against the fiches de progression (on fake data, in review: #18)
-- [ ] Teacher: enter class counts per séquence (on fake data, in review: #18)
+- [x] Set up the Expo app in `app/` (Expo Router, interface kit, welcome page) (#16)
+- [x] Teacher: tick lessons done against the fiches de progression (on fake data) (#18)
+- [x] Teacher: enter class counts per séquence (on fake data) (#18)
+- [x] Teacher: "Mon rapport", written from their own classes (on fake data) (#21)
 
 ### Phase 2 – Server and real data
-- [ ] Sign-in, HOD sign-up, department creation, teacher invitations, department switcher (screens on fake data, in review: #17)
+- [x] Sign-in, HOD sign-up, invitations and department switcher (screens on fake data) (#17)
 - [ ] Set up the Rust backend in `backend/`, following the same contract as the fake API (`app/src/api/contract.ts`)
 - [ ] Create the Supabase project and connect it to the backend
 - [ ] Load national fiches (SVTEEHB first)
 - [ ] Switch the app from fake data to the real backend
 
 ### Phase 3 – HOD and reports
-- [ ] HOD dashboard (on fake data, in review: #19)
-- [ ] "Analyses et statistiques" tab (on fake data, in review: #19)
-- [ ] Generated Rapport du Conseil d'Enseignement (on fake data, in review: #19)
+- [x] HOD dashboard (on fake data; server part comes with the backend) (#19)
+- [x] "Analyses et statistiques" tab (on fake data; server part comes with the backend) (#19)
+- [x] Generated Rapport du Conseil d'Enseignement (on fake data; server part comes with the backend) (#19)
 
 ### Phase 4 – Offline (postponed, near the end)
 - [ ] Local storage on the device (SQLite)
@@ -104,8 +105,11 @@ Work on the first unchecked item. Tick it (`[x]`) when it is merged into `develo
 
 Newest first. One line per step.
 
+- **2026-12-04** – The app now matches the prototype (#21): theme, home, sign-in and sign-up pages, teacher space, HOD dashboard, analyses, CE report and department management. Calmer colours, less text (details on tap), no sideways scrolling on phones, one clear department selector, an online / offline icon in the top bar, and "Mon rapport" for teachers. Merged into `develop`.
+- **2026-12-02** – Pull requests #16 to #19 merged into `develop`, in order.
+- **2026-12-02** – Updated `pin-project-lite` in the backend, because the old version was withdrawn from crates.io and the dependency check failed.
 - **2026-12-02** – Added this progress summary, the "how to update" note and this log.
-- **2026-12-02** – First version of the app built on fake data, as 4 pull requests to merge in order: #16 base (navigation, colours, interface kit, welcome page), #17 sign-in, HOD sign-up, invitations and department switcher, #18 teacher screens (dashboard, progression, séquence counts, statistics), #19 HOD screens (dashboard, analyses, CE report, management). All checks pass; waiting for review.
+- **2026-12-02** – First version of the app built on fake data, as 4 pull requests to merge in order: #16 base (navigation, colours, interface kit, welcome page), #17 sign-in, HOD sign-up, invitations and department switcher, #18 teacher screens (dashboard, progression, séquence counts, statistics), #19 HOD screens (dashboard, analyses, CE report, management). All checks passed.
 - **2026-12-01** – Moved to Node 26 and Rust 1.100; Dependabot now groups its updates (#15). Merged the safe Dependabot updates (#7 to #12).
 - **2026-12-01** – First release from `develop` to `main` (#4).
 - **2026-12-01** – Docker images, and publishing them to ghcr.io on every merge to `main` (#3).

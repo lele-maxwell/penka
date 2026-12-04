@@ -20,7 +20,7 @@ Keep it short: if a rule is only about one folder, put it in that folder's `READ
 
 ## 3. Design and wording rules
 
-- Colours: deep navy `#172440` and white. Accent steel blue `#34548F`. Charts: boys `#3A5FA8`, girls ochre `#B8860B`, total grey `#A3ABBB`.
+- Colours: deep navy `#172440`, pale blue-grey `#B9C6E0`, greys and white. Charts: boys navy, girls pale blue-grey, total grey `#8A93A6`. One muted red `#8E3B3B` only for real problems (under 30 %, "En retard"), as text or a small dot. No green, orange or ochre, except one exception: the top-bar wifi icon is muted green `#2E7D4F` when online.
 - **Never** bright blue, **never** pink, no background texture on the home page.
 - **Never write "IA" or "l'IA"** in the interface. Write "Rédigé par le système" or "automatiquement".
 - Dashboards stay light. Detailed charts go in the "Analyses et statistiques" tab.
